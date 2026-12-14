@@ -1,72 +1,104 @@
 # Current Project State
 
-**Last updated:** 2026-12-14  
+**Last updated:** 2026-12-15  
 **Updated by:** ChatGPT — Council Coordinator  
-**Current milestone:** Council governance approved; Git baseline is the active prerequisite before product implementation.  
-**Overall status:** Implementation blocked pending Gate 0 completion.
+**Current milestone:** Existing background-removal inference paths have completed single-image smoke tests on the development laptop; visual comparison and Git Gate 0 remain outstanding.  
+**Overall status:** Background-removal backend smoke tests complete for one large image. No professional-quality or standardized performance conclusion has been accepted. Git baseline task remains the governance prerequisite before further implementation.
 
 ## Verified repository state
 
-- Repository path/branch/commit: Not inspected in this council session; requires Qwen repository access/owner-provided local path.
-- Git initialized/history/remote: Unknown; not to be assumed.
-- Backup: Not yet created or verified.
-- Baseline commit/tag: Not yet created or verified.
-- Task branch: Not yet created or verified.
-- Python/environment/dependency versions: Historical project handover records Python 3.11; current environment not re-verified.
-- UI/backend: Historical handover reports Gradio and BiRefNet with OpenVINO GPU default; current runtime not re-verified.
+- GitHub repository: `Hamara-Jillo/AI-PHOTO-STUDIO`.
+- Latest GitHub default-branch commit observed: `84f7964022f58e965c36be7d15500bc169a789bf` — “Removed double init of the models” (2026-12-14 20:58:59 UTC).
+- Previous GitHub commit: `777ba3fd3a78df68edd81f91204d0aa32eaadcee` — “Updated AI Council”.
+- Last locally reported checkout: branch `main`, HEAD `777ba3fd3a78df68edd81f91204d0aa32eaadcee`, clean worktree, one commit ahead of `origin/main`. This local status predates the latest GitHub commit and must be rechecked; do not assume the local checkout includes `84f7964`.
+- The latest GitHub commit appears to address duplicate model initialization, but the exact updated source has not yet been verified locally or tested. Do not claim the fix is confirmed.
+- Git Gate 0 is **not complete**: a verified restorable backup, baseline tag, dedicated task branch and independent verification have not been evidenced.
+- The local `.gitignore` was previously found to contain malformed PowerShell wrapper lines around otherwise valid ignore patterns. This still requires safe correction under COUNCIL-2026-002; do not assume it has been fixed.
+- Model weights are local and untracked; do not commit large weights or private images without an explicit decision.
 
-## Completed and verified in the council workflow
+## Verified development environment
 
-- Owner-approved mixed-photography direction: a local-first photo-editing studio for portrait, wedding/event, fashion/beauty, family and commercial photography through a shared engine and configurable workflows.
-- Owner-approved rotational AI council: ChatGPT coordinator, Claude independent reviewer, Qwen primary implementer, DeepSeek QA, Gemini visual QA and Grok product innovation.
-- Owner-approved governance amendments on 2026-12-14: transparent preservation of Claude's original review; privacy restrictions for external image review; deterministic risk classification and audit triggers; pre-approval licensing checks; Git rollback baseline; two-round QA cap and standardized benchmarking.
-- DEC-2026-005 through DEC-2026-008 recorded as approved.
-- Revised orchestration, session instructions, role definitions, prompts, templates and task records prepared.
+- OS: Windows; project path last supplied as `C:\Users\Administrator\OneDrive\Documents\Hubby's Stuff\Projects\product-bg-remover`.
+- Hardware: Intel Core i5-1145G7, 16 GB RAM, Intel Iris Xe integrated graphics; no NVIDIA CUDA GPU.
+- Python: 3.14.7 64-bit in the active virtual environment.
+- Key packages reported: PyTorch 2.15.0+cpu, OpenVINO 2026.5.0, Transformers 5.25.1, timm 1.0.31, Pillow 13.0.0, OpenCV 5.1.0.95, NumPy 2.5.5, Gradio 6.33.0, Hugging Face Hub 2.5.0.
+- `pip check` reported no broken requirements; required imports were successful.
+- OpenVINO devices reported: CPU and GPU. CUDA unavailable.
+- Local BiRefNet PyTorch checkpoint and OpenVINO IR files are present. Clean-install reproducibility and dependency pinning remain unverified.
 
-## Existing application state — historical, not re-verified
+## Completed inference smoke tests — 2026-12-15
 
-The original handover reported a completed e-commerce background-removal MVP using BiRefNet, OpenVINO, Gradio, single/bulk processing, quality checks and a catalog downloader. Treat these as historical handover facts until the actual repository is inspected and the application is run.
+All three backends successfully processed the same large benchmark photograph:
 
-## Current task
+- Input: `input/benchmark/joey-zhou-7C7aPOaP8_k-unsplash.jpg`
+- Original dimensions: 6336 × 9504 (approximately 60.2 megapixels).
+- Each output preserved the original dimensions and was saved as an RGBA PNG.
+- Transparency verification passed for all three outputs.
+
+| Backend | Reported processing time | Fully transparent | Fully opaque | Partially opaque |
+|---|---:|---:|---:|---:|
+| OpenVINO GPU | 16.21 s | 85.47% | 1.15% | 13.38% |
+| OpenVINO CPU | 33.35 s | 85.47% | 1.17% | 13.36% |
+| PyTorch CPU | 62.94 s | 85.47% | 1.17% | 13.36% |
+
+### Interpretation and limitations
+
+- These are successful single-image smoke tests, not the council's standardized benchmark.
+- OpenVINO GPU was fastest in these observed runs; the GPU result was about 2.06× faster than OpenVINO CPU and 3.88× faster than PyTorch CPU. Treat these ratios as preliminary, not as reproducible performance claims.
+- Alpha-channel distributions are very close across the three outputs. Similar alpha percentages do **not** prove pixel-level equivalence, identical edge quality or professional retouching quality.
+- The terminal showed model-initialization messages twice during each backend run. The latest GitHub commit is titled “Removed double init of the models”; whether it resolves the observed behavior must be verified using the updated local source and a controlled rerun.
+- No visual side-by-side comparison has yet been completed. Hair, fine edges, clothing boundaries, halos and retained subject detail still require inspection.
+
+### Output locations
+
+- OpenVINO GPU: `output/joey-zhou-7C7aPOaP8_k-unsplash_removed.png`
+- OpenVINO CPU: `output/backend-tests/openvino-cpu/joey-zhou-7C7aPOaP8_k-unsplash_removed.png`
+- PyTorch CPU: `output/backend-tests/pytorch-cpu/joey-zhou-7C7aPOaP8_k-unsplash_removed.png`
+
+## Existing product direction
+
+- Local-first AI Photography Studio for portrait/headshot, wedding/event, fashion/beauty, family/maternity and commercial photography.
+- Shared editing engine with workflow profiles/presets; background removal remains one module.
+- Priority capability remains the Facial Intelligence POC: detect all visible faces, face boxes, landmarks and facial-region masks; inspect each face; handle no-face, low-confidence and occlusion cases; benchmark on actual hardware.
+- Candidate technologies remain unselected. Any new model/dependency/download requires the four-part licence review (code, weights, dataset provenance/licence, redistribution/commercial use) and owner Gate A approval.
+- Preserve originals, use non-destructive recipes, maintain human control and prioritize identity/skin-texture preservation.
+- No client photographs may be sent to external AI services without verified provider/plan terms, written permission and explicit owner authorization.
+
+## AI Council governance
+
+The owner-approved rotational council remains in force: ChatGPT coordinates and synthesizes; Claude independently reviews; Qwen implements approved tasks; DeepSeek performs independent QA; Gemini performs visual QA where relevant; Grok challenges product assumptions. The owner retains final authority.
+
+Approved decisions:
+- DEC-2026-001 — Rotational AI collaboration.
+- DEC-2026-002 — Qwen as primary implementer.
+- DEC-2026-003 — Sequential ChatGPT–Claude technical review.
+- DEC-2026-004 — Shared handover and decision log.
+- DEC-2026-005 — Deterministic risk classes and mandatory audit triggers.
+- DEC-2026-006 — Review transparency and privacy safeguards.
+- DEC-2026-007 — Git rollback baseline, pre-approval licensing, bounded QA and benchmark method.
+- DEC-2026-008 — Owner approval of the revised council operating framework.
+
+## Current active task
 
 - **Task ID:** COUNCIL-2026-002
 - **Title:** Establish verified Git baseline, backup and task-branch workflow.
 - **Assigned implementer:** Qwen.
-- **Status:** Owner-approved task; awaiting actual repository inspection/access.
-- **Implementation gate:** No application feature work until Gate 0 passes.
+- **Status:** Owner-approved; Gate 0 execution and independent verification remain outstanding.
+- **Constraint:** No new application feature implementation until Gate 0 passes and the owner accepts it.
 
-## Known issues / blockers
+## Immediate next steps
 
-- Actual project repository path and Git state are unverified.
-- No current rollback baseline, backup, annotated tag or task branch has been evidenced in this council session.
-- Photographer sample images, formats, batch sizes and highest-value editing tasks still need to be gathered.
-- Face detector, landmark, parsing and retouching model choices remain unapproved and unbenchmarked in the repository.
+1. Visually compare the three output PNGs at 100% zoom, using the same crops for hair, clothing boundaries and other fine edges. Record defects and whether any backend differs visibly.
+2. Verify the local checkout against the latest GitHub commit `84f7964`; do not overwrite local changes or assume it is safe to pull.
+3. Complete COUNCIL-2026-002 Gate 0: inspect repository state, create and verify a restorable backup, repair `.gitignore` safely, review staging, establish baseline commit/tag and task branch, and obtain DeepSeek verification.
+4. After Gate 0 owner acceptance, prepare the Facial Intelligence POC task brief for council review and separate Gate A approval.
+5. For formal backend performance claims, use the approved protocol: fixed permission-cleared dataset/settings, one separately reported cold-start run, three measured warm runs and median, exact environment/model/backend/precision, per-image and total time, and peak process RAM.
 
-## Hardware / performance observations
+## Not yet established
 
-- Recorded development target: Windows 10/11, Intel Core i5-1145G7, 16 GB RAM and Intel Iris Xe integrated graphics; no dedicated NVIDIA GPU.
-- Historical BiRefNet figures in the original handover: PyTorch CPU approximately 82 seconds/image, OpenVINO CPU approximately 672 seconds/image and OpenVINO GPU approximately 11 seconds/image. These are historical figures only; methodology has not been standardized/reproduced here.
-- Future performance claims must use the approved benchmark protocol: fixed permission-cleared image set; one separate cold-start measurement; three measured warm runs with all results and median; exact hardware/software/model/backend/precision; total and per-image time; peak process RAM.
-
-## Approved governance decisions
-
-- DEC-2026-001 — Rotational AI collaboration.
-- DEC-2026-002 — Qwen as primary implementer.
-- DEC-2026-003 — Joint ChatGPT–Claude technical recommendations, sequentially relayed.
-- DEC-2026-004 — Shared handover and decision log.
-- DEC-2026-005 — Deterministic risk classes and fixed audit triggers.
-- DEC-2026-006 — Review transparency and privacy safeguards.
-- DEC-2026-007 — Git baseline, pre-approval licensing, bounded QA and benchmark method.
-- DEC-2026-008 — Owner approval of the amended council operating framework.
-
-## Next approved step
-
-Complete COUNCIL-2026-002 Gate 0: verify repository, create backup, establish baseline commit/tag and task branch, then independently verify the report. Only after owner Gate B acceptance should the council prepare and seek Gate A approval for the Facial Intelligence POC.
-
-## Not yet verified
-
-- Repository path, Git history, remotes, ignore rules and worktree.
-- Backup completeness/restorability.
-- Current source tree and application behaviour.
-- Current Python/package/model versions and OpenVINO device availability.
-- Reproducibility of historical performance figures.
+- Visual equivalence or professional edge quality across backends.
+- Standardized comparative throughput, memory usage or batch reliability.
+- Whether the latest GitHub duplicate-initialization change resolves the repeated initialization messages.
+- A verified local Git baseline, restorable backup, annotated tag and task branch.
+- Clean-install reproducibility and dependency compatibility outside the current environment.
+- Any Facial Intelligence implementation or validated face-analysis capability.
