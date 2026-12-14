@@ -2,19 +2,20 @@
 
 **Last updated:** 2026-12-15  
 **Updated by:** ChatGPT — Council Coordinator  
-**Current milestone:** Existing background-removal inference paths have completed single-image smoke tests on the development laptop; visual comparison and Git Gate 0 remain outstanding.  
-**Overall status:** Background-removal backend smoke tests complete for one large image. No professional-quality or standardized performance conclusion has been accepted. Git baseline task remains the governance prerequisite before further implementation.
+**Current milestone:** Backend smoke tests and initial hair-extraction visual QA completed; focused root-cause investigation remains open. Git Gate 0 remains the prerequisite for code implementation.  
+**Overall status:** The three backend paths produce valid full-resolution RGBA outputs. A hair-boundary quality defect has been identified from owner visual inspection. Alpha statistics on the original outputs have been reverified. No pipeline fix or professional-quality acceptance has been approved.
 
 ## Verified repository state
 
 - GitHub repository: `Hamara-Jillo/AI-PHOTO-STUDIO`.
-- Latest GitHub default-branch commit observed: `84f7964022f58e965c36be7d15500bc169a789bf` — “Removed double init of the models” (2026-12-14 20:58:59 UTC).
-- Previous GitHub commit: `777ba3fd3a78df68edd81f91204d0aa32eaadcee` — “Updated AI Council”.
-- Last locally reported checkout: branch `main`, HEAD `777ba3fd3a78df68edd81f91204d0aa32eaadcee`, clean worktree, one commit ahead of `origin/main`. This local status predates the latest GitHub commit and must be rechecked; do not assume the local checkout includes `84f7964`.
-- The latest GitHub commit appears to address duplicate model initialization, but the exact updated source has not yet been verified locally or tested. Do not claim the fix is confirmed.
-- Git Gate 0 is **not complete**: a verified restorable backup, baseline tag, dedicated task branch and independent verification have not been evidenced.
-- The local `.gitignore` was previously found to contain malformed PowerShell wrapper lines around otherwise valid ignore patterns. This still requires safe correction under COUNCIL-2026-002; do not assume it has been fixed.
-- Model weights are local and untracked; do not commit large weights or private images without an explicit decision.
+- Local Windows checkout reported on 2026-12-15: branch `main`, HEAD `bb12e038aec2a9ea85770200d3e2eb52c9efa625`, clean working tree, tracking `origin/main`.
+- Local remote: `origin https://github.com/Hamara-Jillo/AI-PHOTO-STUDIO.git` for fetch and push.
+- GitHub `main` was independently checked and points to the same commit `bb12e038aec2a9ea85770200d3e2eb52c9efa625`; the local checkout is therefore synchronized with the remote at the time checked.
+- The latest commit is `Update project state with backend smoke-test results` (2026-12-15 00:29:33 +0300). Its parent is `84f7964022f58e965c36be7d15500bc169a789bf` — `Removed double init of the models`. The current terminal output does not show a separate later application-source commit; do not describe `bb12e03` as a source-code commit.
+- The latest GitHub history includes the duplicate-initialization change, but its effect has not been confirmed by a controlled local rerun.
+- Git Gate 0 is **not complete**: a verified restorable backup, annotated baseline tag, dedicated task branch and independent verification have not been evidenced.
+- The local `.gitignore` was previously found to contain malformed PowerShell wrapper lines around otherwise valid ignore patterns. Its current correction status has not been demonstrated.
+- Model weights are local and should not be committed without an explicit decision. Do not commit private/client photographs, secrets, virtual environments, caches or generated outputs.
 
 ## Verified development environment
 
@@ -45,15 +46,66 @@ All three backends successfully processed the same large benchmark photograph:
 
 - These are successful single-image smoke tests, not the council's standardized benchmark.
 - OpenVINO GPU was fastest in these observed runs; the GPU result was about 2.06× faster than OpenVINO CPU and 3.88× faster than PyTorch CPU. Treat these ratios as preliminary, not as reproducible performance claims.
-- Alpha-channel distributions are very close across the three outputs. Similar alpha percentages do **not** prove pixel-level equivalence, identical edge quality or professional retouching quality.
+- Similar alpha distributions do **not** prove pixel-level equivalence, identical edge quality or professional retouching quality.
 - The terminal showed model-initialization messages twice during each backend run. The latest GitHub commit is titled “Removed double init of the models”; whether it resolves the observed behavior must be verified using the updated local source and a controlled rerun.
-- No visual side-by-side comparison has yet been completed. Hair, fine edges, clothing boundaries, halos and retained subject detail still require inspection.
 
 ### Output locations
 
 - OpenVINO GPU: `output/joey-zhou-7C7aPOaP8_k-unsplash_removed.png`
 - OpenVINO CPU: `output/backend-tests/openvino-cpu/joey-zhou-7C7aPOaP8_k-unsplash_removed.png`
 - PyTorch CPU: `output/backend-tests/pytorch-cpu/joey-zhou-7C7aPOaP8_k-unsplash_removed.png`
+
+## Visual QA finding — QA-HAIR-001
+
+**Title:** Crown and perimeter extraction defect  
+**Severity:** High  
+**Status:** Visual defect reported by the owner as present in the inspected output sample; root cause unverified.  
+**Disposition:** Return for focused technical investigation. No implementation authorized.
+
+Reported visible concerns in the close-up:
+- Grey/wispy region above the auburn crown creating an unnatural second outline (reported as severe crown contamination).
+- Greyish fringe around upper and side hair boundaries (reported as significant perimeter halo).
+- Individual hair strands remain visible, but preservation of all original flyaways is inconclusive.
+- Ear and neck transitions may also require inspection.
+
+The original unprocessed photograph paired with the exact corresponding output is required to distinguish genuine subject detail from retained background pixels. The current close-up alone does not establish that distinction.
+
+### Alpha-channel verification and discrepancy
+
+The owner reran `inspect_output.py` against all three exact original full-resolution output PNGs on the Windows project. Results reproduced the earlier measurements:
+
+| Output | Fully transparent | Fully opaque | Partially opaque |
+|---|---:|---:|---:|
+| OpenVINO GPU | 85.47% | 1.15% | 13.38% |
+| OpenVINO CPU | 85.47% | 1.17% | 13.36% |
+| PyTorch CPU | 85.47% | 1.17% | 13.36% |
+
+All three files were PNG, RGBA, 6336 × 9504, and passed the existing transparency verification.
+
+A separate audit of a supplied close-up reported 2.03% fully transparent, 97.97% fully opaque and 0% partial alpha. That close-up is a separate artifact; its reported alpha values do not override the measurements from the original full-resolution PNGs. Whether the close-up was cropped, flattened, converted or otherwise transformed before inspection is unknown.
+
+**Conclusion:** The original full-resolution outputs have substantial intermediate alpha. The claim that those exact outputs are binary-alpha is disproven by the reproducible Windows diagnostics. Soft alpha does not establish a correct hair matte: segmentation leakage, halos and edge-colour contamination can remain.
+
+## COUNCIL-2026-003 — Hair extraction root-cause investigation
+
+- Qwen's read-only investigation ran in `/workspace` at a separate initial-commit sandbox with no remotes.
+- The six requested local engine/pipeline files and the three original output PNGs were unavailable in that sandbox.
+- Consequently, Qwen could not verify the actual local pipeline, inspect original output pixels or independently resolve alpha statistics.
+- Qwen reported a pipeline description involving fixed stretch resize, no padding and ICC profile discard. This conflicts with the earlier direct inspection of GitHub `engine/inference.py`, which showed aspect-ratio-preserving resize into a 1024 × 1024 canvas, padding, crop of padding and LANCZOS mask resize. Since Qwen lacked the target source files, its alternative pipeline description is **not accepted as verified**.
+- Qwen's suggestions about resolution limits, missing matting and edge decontamination are investigation hypotheses, not established root causes.
+- The owner subsequently verified the original Windows output alpha statistics, confirming soft alpha on the three full-resolution PNGs.
+- No code, model, dependency, configuration or project file was changed by the Qwen read-only investigation.
+
+### Next diagnostic requirements
+
+1. Inspect the actual Windows checkout and exact local source at the verified commit.
+2. Obtain and pair the original unprocessed photograph with its exact output PNG and identify the hair crop coordinates.
+3. Trace raw model output → mask processing/resizing → alpha generation → RGB compositing/edge treatment → PNG export.
+4. Determine whether the unwanted crown region is already present in the raw prediction, introduced by mask processing, or appears as RGB colour contamination despite a plausible alpha mask.
+5. If raw predictions are not persisted, propose a separate owner-approved diagnostic instrumentation task. Do not modify the pipeline during read-only inspection.
+6. Have Claude independently review the evidence and proposed single-variable experiment before any implementation.
+
+Do not replace BiRefNet, add matting, change inference resolution, install dependencies or refactor the pipeline without a separate owner-approved Gate A decision. Image-processing changes trigger mandatory Claude final audit under the council protocol.
 
 ## Existing product direction
 
@@ -78,27 +130,33 @@ Approved decisions:
 - DEC-2026-007 — Git rollback baseline, pre-approval licensing, bounded QA and benchmark method.
 - DEC-2026-008 — Owner approval of the revised council operating framework.
 
-## Current active task
+## Current active task and implementation gate
 
 - **Task ID:** COUNCIL-2026-002
 - **Title:** Establish verified Git baseline, backup and task-branch workflow.
 - **Assigned implementer:** Qwen.
-- **Status:** Owner-approved; Gate 0 execution and independent verification remain outstanding.
-- **Constraint:** No new application feature implementation until Gate 0 passes and the owner accepts it.
+- **Status:** Owner-approved; local repository is now confirmed clean and synchronized with `origin/main`, but Gate 0 remains incomplete.
+- **Outstanding Gate 0 evidence:** restorable backup and location/scope; safe `.gitignore`; reviewed tracked/untracked/staged files; annotated baseline tag; dedicated task branch; independent DeepSeek verification.
+- **Constraint:** No new application feature implementation until Gate 0 passes and the owner accepts it. Read-only investigation and planning may continue.
 
 ## Immediate next steps
 
-1. Visually compare the three output PNGs at 100% zoom, using the same crops for hair, clothing boundaries and other fine edges. Record defects and whether any backend differs visibly.
-2. Verify the local checkout against the latest GitHub commit `84f7964`; do not overwrite local changes or assume it is safe to pull.
-3. Complete COUNCIL-2026-002 Gate 0: inspect repository state, create and verify a restorable backup, repair `.gitignore` safely, review staging, establish baseline commit/tag and task branch, and obtain DeepSeek verification.
-4. After Gate 0 owner acceptance, prepare the Facial Intelligence POC task brief for council review and separate Gate A approval.
-5. For formal backend performance claims, use the approved protocol: fixed permission-cleared dataset/settings, one separately reported cold-start run, three measured warm runs and median, exact environment/model/backend/precision, per-image and total time, and peak process RAM.
+1. Complete remaining COUNCIL-2026-002 Gate 0 items and obtain DeepSeek verification; do not mistake a clean synchronized `main` branch for a completed rollback baseline.
+2. Continue QA-HAIR-001 as a bounded read-only diagnostic using the actual Windows source and original/output image pair. Keep this separate from the Facial Intelligence POC.
+3. Have Claude independently review the source trace and evidence; ChatGPT then reconciles the actual review with the diagnostic findings.
+4. Only after evidence and review, present one controlled experiment for explicit owner approval. No implementation or new dependency until approval.
+5. After Gate 0 owner acceptance, prepare the Facial Intelligence POC task brief for council review and separate Gate A approval.
+6. For formal backend performance claims, use the approved protocol: fixed permission-cleared dataset/settings, one separately reported cold-start run, three measured warm runs and median, exact environment/model/backend/precision, per-image and total time, and peak process RAM.
 
 ## Not yet established
 
+- Exact source of the crown contamination, perimeter halo or any fine-strand loss.
+- Whether the close-up's binary alpha was introduced by cropping, conversion, screenshot capture or another transformation.
+- Whether the original RGB edge pixels are contaminated despite the full-resolution output's soft alpha.
+- Whether higher-resolution inference or alpha refinement materially improves hair quality.
 - Visual equivalence or professional edge quality across backends.
 - Standardized comparative throughput, memory usage or batch reliability.
 - Whether the latest GitHub duplicate-initialization change resolves the repeated initialization messages.
-- A verified local Git baseline, restorable backup, annotated tag and task branch.
+- A verified restorable backup, annotated baseline tag, dedicated task branch and independent Gate 0 verification.
 - Clean-install reproducibility and dependency compatibility outside the current environment.
 - Any Facial Intelligence implementation or validated face-analysis capability.
