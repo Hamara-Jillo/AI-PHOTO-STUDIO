@@ -96,16 +96,11 @@ A separate audit of a supplied close-up reported 2.03% fully transparent, 97.97%
 - The owner subsequently verified the original Windows output alpha statistics, confirming soft alpha on the three full-resolution PNGs.
 - No code, model, dependency, configuration or project file was changed by the Qwen read-only investigation.
 
-### Next diagnostic requirements
+### Disposition of the initial hair investigation
 
-1. Inspect the actual Windows checkout and exact local source at the verified commit.
-2. Obtain and pair the original unprocessed photograph with its exact output PNG and identify the hair crop coordinates.
-3. Trace raw model output → mask processing/resizing → alpha generation → RGB compositing/edge treatment → PNG export.
-4. Determine whether the unwanted crown region is already present in the raw prediction, introduced by mask processing, or appears as RGB colour contamination despite a plausible alpha mask.
-5. If raw predictions are not persisted, propose a separate owner-approved diagnostic instrumentation task. Do not modify the pipeline during read-only inspection.
-6. Have Claude independently review the evidence and proposed single-variable experiment before any implementation.
+The read-only source/image investigation described above is historical. COUNCIL-2026-004 subsequently ran two isolated RGB-only decontamination experiments on a matched original/output pair. Those experiments failed the no-new-fringing criterion and the owner accepted the negative result. The apex crop correction also refuted the separate crown-hole interpretation for the inspected region. See the COUNCIL-2026-004 section below for the evidence and limitations.
 
-Do not replace BiRefNet, add matting, change inference resolution, install dependencies or refactor the pipeline without a separate owner-approved Gate A decision. Image-processing changes trigger mandatory Claude final audit under the council protocol.
+The halo thread is parked. Do not continue the investigation, run further un-mix variants, or modify the pipeline or quality gate without a new owner-approved task. Image-processing changes remain subject to mandatory Claude final audit.
 
 ## COUNCIL-2026-004 — BiRefNet hair halo experiments (complete; negative result)
 
@@ -194,12 +189,13 @@ Approved decisions:
 
 ## Immediate next steps
 
-1. Complete remaining COUNCIL-2026-002 Gate 0 items and obtain DeepSeek verification; do not mistake a clean synchronized `main` branch for a completed rollback baseline.
-2. Continue QA-HAIR-001 as a bounded read-only diagnostic using the actual Windows source and original/output image pair. Keep this separate from the Facial Intelligence POC.
-3. Have Claude independently review the source trace and evidence; ChatGPT then reconciles the actual review with the diagnostic findings.
-4. Only after evidence and review, present one controlled experiment for explicit owner approval. No implementation or new dependency until approval.
-5. After Gate 0 owner acceptance, prepare the Facial Intelligence POC task brief for council review and separate Gate A approval.
-6. For formal backend performance claims, use the approved protocol: fixed permission-cleared dataset/settings, one separately reported cold-start run, three measured warm runs and median, exact environment/model/backend/precision, per-image and total time, and peak process RAM.
+1. Complete remaining COUNCIL-2026-002 Gate 0 items and obtain DeepSeek verification; a clean synchronized `main` branch alone is not a completed rollback baseline.
+2. The COUNCIL-2026-005 Facial Intelligence POC baseline assessment brief has been prepared. Qwen's read-only assessment execution has not yet been claimed; the handoff should use the actual Windows checkout, and Qwen must stop if it cannot access the real source/environment.
+3. Do not install MediaPipe or other packages, download model weights, alter the environment or implement POC code during the baseline assessment.
+4. Have Claude review material licensing, privacy, compatibility and risk claims; have DeepSeek independently verify factual inventory/results where applicable. ChatGPT then reconciles the actual reviews and prepares a proposed Gate A packet.
+5. After Gate 0 owner acceptance and completion/review of the POC assessment, present a separate Gate A proposal. No POC implementation or new dependency/model download before owner approval.
+6. Keep the BiRefNet halo thread parked. Edge-colour extension and RGB-contamination metrics in `edge_metrics.py` require separate proposals and explicit owner approval.
+7. For formal backend performance claims, use the approved protocol: fixed permission-cleared dataset/settings, one separately reported cold-start measurement, three warm measured runs and median, exact environment/model/backend/precision, per-image and total time, and peak process RAM.
 
 ## Not yet established
 
