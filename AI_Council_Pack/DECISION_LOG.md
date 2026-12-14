@@ -109,3 +109,22 @@ This file records decisions explicitly approved by the project owner. AI proposa
 ## Future decisions
 
 Append new decisions below. Do not reuse IDs. Mark older entries `SUPERSEDED` only when a new owner-approved decision explicitly replaces them.
+
+
+### DEC-2026-009: Close and park BiRefNet hair decontamination experiments; authorize Facial Intelligence baseline assessment
+- **Date proposed:** 2026-12-15
+- **Date decided:** 2026-12-15
+- **Status:** APPROVED
+- **Decision owner:** Project owner
+- **Task ID:** COUNCIL-2026-004
+- **Context/problem:** Two isolated RGB-only foreground-colour decontamination experiments were performed on the same verified original/output pair. The global background estimate produced a blue-fringe artifact. The per-row estimate produced warm/orange speckling and a thin bright apex rim; the edge colour-spread regression guard increased from 52.33 to 73.15. Alpha, dimensions and ICC integrity were preserved in both experiments. The evidence did not support an acceptable decontamination result.
+- **Options considered:** (1) Accept the negative result and park the hair-halo work; (2) open a separate edge-colour-extension experiment; (3) continue trying variants of constant-background un-mixing.
+- **AI recommendations:** 
+  - ChatGPT: accept and park the tested un-mixing approach; defer edge-colour extension and quality-metric changes; return priority to the Facial Intelligence POC.
+  - Claude: Not supplied as a separate review in this decision record.
+  - Other relevant roles: The consolidated experiment report supplied by the owner records the two failed experiments and their limitations.
+- **Evidence considered:** The verified matched pair `input\\benchmark\\joey-zhou-7C7aPOaP8_k-unsplash.jpg` → `output\\joey-zhou-7C7aPOaP8_k-unsplash_removed.png` (6336 × 9504, ICC present); both experiment JSON/results; alpha and dimensions integrity checks; preserved ICC profile; the band-colour-spread regression; and the crown crop coordinate correction. The inspected apex is a normal soft edge, not evidence of a separate segmentation hole. Full-frame visual validation remained incomplete, and LANCZOS ringing was not isolated.
+- **Owner's decision:** Accept COUNCIL-2026-004 as complete with a negative experimental result and park the halo/decontamination thread. Do not run another constant-background un-mix variant. Do not open an edge-colour-extension experiment now. Defer changes to `edge_metrics.py`. Authorize preparation of the read-only Facial Intelligence POC baseline assessment documented in `COUNCIL-2026-005_FACIAL_INTELLIGENCE_POC_BASELINE_ASSESSMENT.md`.
+- **Reason:** Both tested un-mixing variants failed the no-new-fringing criterion. The project should not spend further effort on an unproven correction to the preserved e-commerce module while the next product milestone is Facial Intelligence.
+- **Consequences / follow-up:** No production source, model, dependency or configuration changes are authorized by this decision. Record the two experiments as negative findings. Keep edge-colour extension and RGB-contamination metrics deferred. COUNCIL-2026-002 remains the active Gate 0 prerequisite; code implementation remains blocked until Gate 0 is completed and accepted. The Facial Intelligence baseline assessment may proceed read-only, but any implementation or new model/dependency download requires its own Gate A approval and the four-part licence review.
+- **Supersedes:** The open diagnostic disposition for the hair-halo thread under COUNCIL-2026-003; it does not alter DEC-2026-001 through DEC-2026-008.
