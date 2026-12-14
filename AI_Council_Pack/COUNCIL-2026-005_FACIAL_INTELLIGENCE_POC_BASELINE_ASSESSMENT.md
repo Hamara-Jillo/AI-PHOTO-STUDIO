@@ -1,6 +1,6 @@
 # COUNCIL-2026-005 — Facial Intelligence POC Baseline Assessment
 
-**Status:** Authorized for read-only preparation; implementation not authorized  
+**Status:** Brief prepared under owner authorization; Qwen assessment execution not yet started; implementation not authorized  
 **Owner approval:** 2026-12-15  
 **Milestone:** Phase 2 — Facial Intelligence Proof of Concept  
 **Coordinator:** ChatGPT — Council Coordinator and Technical Synthesis  
@@ -123,7 +123,7 @@ Every statement must be labelled or clearly distinguishable as **verified**, **s
 ## 6. Handover and review sequence
 
 1. ChatGPT prepares and coordinates this bounded assessment.
-2. Qwen performs the read-only inventory from the actual Windows checkout; if it cannot access that checkout, it must stop and report the limitation.
+2. When the owner directs the handoff, Qwen performs the read-only inventory from the actual Windows checkout; if it cannot access that checkout, it must stop and report the limitation.
 3. Claude reviews material licensing, privacy, compatibility and risk claims; preserve its original review verbatim beside ChatGPT's reconciliation.
 4. DeepSeek independently checks the factual inventory and any reproducible commands/results where appropriate.
 5. ChatGPT reconciles findings and prepares a proposed Gate A packet.
