@@ -2,8 +2,8 @@
 
 **Last updated:** 2026-12-15  
 **Updated by:** ChatGPT — Council Coordinator  
-**Current milestone:** Backend smoke tests and initial hair-extraction visual QA completed; focused root-cause investigation remains open. Git Gate 0 remains the prerequisite for code implementation.  
-**Overall status:** The three backend paths produce valid full-resolution RGBA outputs. A hair-boundary quality defect has been identified from owner visual inspection. Alpha statistics on the original outputs have been reverified. No pipeline fix or professional-quality acceptance has been approved.
+**Current milestone:** COUNCIL-2026-004 hair decontamination experiments completed with a negative result and parked by owner decision. Facial Intelligence POC baseline assessment brief prepared; Gate 0 remains the prerequisite for implementation.  
+**Overall status:** Backend smoke tests are complete. Two isolated RGB-only hair decontamination experiments failed the no-new-fringing criterion; no production changes were made. The owner has authorized preparation of a read-only Facial Intelligence POC baseline assessment. No POC implementation, dependency installation or model download is authorized.
 
 ## Verified repository state
 
@@ -55,12 +55,12 @@ All three backends successfully processed the same large benchmark photograph:
 - OpenVINO CPU: `output/backend-tests/openvino-cpu/joey-zhou-7C7aPOaP8_k-unsplash_removed.png`
 - PyTorch CPU: `output/backend-tests/pytorch-cpu/joey-zhou-7C7aPOaP8_k-unsplash_removed.png`
 
-## Visual QA finding — QA-HAIR-001
+## Initial visual report — QA-HAIR-001 (historical; superseded by COUNCIL-2026-004)
 
 **Title:** Crown and perimeter extraction defect  
 **Severity:** High  
-**Status:** Visual defect reported by the owner as present in the inspected output sample; root cause unverified.  
-**Disposition:** Return for focused technical investigation. No implementation authorized.
+**Status:** Historical initial owner report. Subsequent COUNCIL-2026-004 analysis revised the crown interpretation and tested two RGB-only halo-removal hypotheses.  
+**Disposition:** Superseded by the COUNCIL-2026-004 negative experimental result and DEC-2026-009. No production implementation was authorized.
 
 Reported visible concerns in the close-up:
 - Grey/wispy region above the auburn crown creating an unnatural second outline (reported as severe crown contamination).
@@ -86,7 +86,7 @@ A separate audit of a supplied close-up reported 2.03% fully transparent, 97.97%
 
 **Conclusion:** The original full-resolution outputs have substantial intermediate alpha. The claim that those exact outputs are binary-alpha is disproven by the reproducible Windows diagnostics. Soft alpha does not establish a correct hair matte: segmentation leakage, halos and edge-colour contamination can remain.
 
-## COUNCIL-2026-003 — Hair extraction root-cause investigation
+## COUNCIL-2026-003 — Initial hair extraction investigation (historical limitations)
 
 - Qwen's read-only investigation ran in `/workspace` at a separate initial-commit sandbox with no remotes.
 - The six requested local engine/pipeline files and the three original output PNGs were unavailable in that sandbox.
@@ -106,6 +106,59 @@ A separate audit of a supplied close-up reported 2.03% fully transparent, 97.97%
 6. Have Claude independently review the evidence and proposed single-variable experiment before any implementation.
 
 Do not replace BiRefNet, add matting, change inference resolution, install dependencies or refactor the pipeline without a separate owner-approved Gate A decision. Image-processing changes trigger mandatory Claude final audit under the council protocol.
+
+## COUNCIL-2026-004 — BiRefNet hair halo experiments (complete; negative result)
+
+**Owner disposition:** Accepted and parked under DEC-2026-009 on 2026-12-15.
+
+The following findings are recorded from the consolidated experiment report supplied by the owner. ChatGPT has not independently rerun the scripts or re-inspected the local image files.
+
+### Matched image pair and isolation
+
+- Original: `input\\benchmark\\joey-zhou-7C7aPOaP8_k-unsplash.jpg`.
+- Processed: `output\\joey-zhou-7C7aPOaP8_k-unsplash_removed.png`.
+- Both images are reported as a matched 6336 × 9504 pair; ICC profile was present.
+- Both experiments operated on this same pair and changed RGB only.
+- Alpha integrity, dimensions integrity and ICC preservation passed in both experiments.
+- Diagnostic scripts and outputs were kept under `temp\\`; no production files under `engine\\`, `services\\` or the project root were changed. The report states the Git worktree was clean at verification time.
+
+### Experiment results
+
+| Signal | Experiment 1 — global background estimate | Experiment 2 — per-row estimate |
+|---|---:|---:|
+| Ring-vs-core ΔE on black | -14.67 | -3.06 |
+| Ring-vs-core ΔE on white | -23.49 | -3.86 |
+| Edge colour spread | Not reported | 52.33 → 73.15 |
+
+- Experiment 1's apparent ΔE improvement was accompanied by a visible blue-fringe artifact; the metric did not establish halo removal.
+- Experiment 2 produced warm/orange speckling around stray hairs and the bun, plus a thin bright apex rim. The edge colour-spread regression guard increased, so the no-new-fringing acceptance criterion failed.
+- The white-canvas ring-vs-core measurement is confounded by legitimate hair translucency and cannot independently certify success.
+- The per-row estimator used a row-local median of `alpha == 0` pixels. The report found that this population can include transparent subject regions and that the studio background varies vertically in colour. These observations explain why a single global or row-local background estimate may be unsuitable, but the sole causal contribution of each factor has not been independently isolated.
+
+### Crown finding correction
+
+- The initial crown-hole interpretation is refuted for the supplied apex crop.
+- The reported minimum subject y-coordinate was 4073 in a 9504-pixel-high image; the upper frame region was empty wall, not missing head content.
+- The corrected apex crop showed a normal soft hair boundary rather than a distinct segmentation hole.
+- This does not establish that every hair region is free of segmentation error; it removes the evidence for a separate crown hole in this inspected sample.
+
+### Final disposition and limitations
+
+- The two tested constant-background un-mixing variants are rejected for this image. Do not run another un-mix variant as a continuation of this task.
+- The perimeter halo is consistent with background colour remaining in partially transparent RGB edge pixels, but the experiments do not prove that one mechanism fully explains every visible edge artifact or that the halo is universally unavoidable.
+- LANCZOS ringing was not isolated and remains untested as a possible contributor to halo width.
+- Full-frame visual validation was incomplete; the report's visual assessment relied on the supplied crop and available metrics.
+- No model replacement, alpha modification, resolution change, dependency change or production code change is authorized.
+- Edge-colour extension is deferred and would require a new task and explicit owner approval.
+- An RGB-contamination metric for `edge_metrics.py` is deferred; do not modify the quality gate under this decision.
+
+### Authorized next planning task
+
+The owner authorized preparation of the read-only Facial Intelligence POC baseline assessment. The brief is:
+
+`AI_Council_Pack/COUNCIL-2026-005_FACIAL_INTELLIGENCE_POC_BASELINE_ASSESSMENT.md`.
+
+Preparation is complete; no Qwen assessment has been executed or claimed in this update. COUNCIL-2026-002 remains the active Git Gate 0 task. The POC baseline brief does not authorize code changes, package installation, model downloads or implementation. The POC requires separate Gate A approval after Gate 0 owner acceptance.
 
 ## Existing product direction
 
@@ -150,10 +203,9 @@ Approved decisions:
 
 ## Not yet established
 
-- Exact source of the crown contamination, perimeter halo or any fine-strand loss.
-- Whether the close-up's binary alpha was introduced by cropping, conversion, screenshot capture or another transformation.
-- Whether the original RGB edge pixels are contaminated despite the full-resolution output's soft alpha.
-- Whether higher-resolution inference or alpha refinement materially improves hair quality.
+- The relative contribution of original RGB edge-colour contamination, model alpha uncertainty and interpolation to the observed perimeter halo.
+- Whether LANCZOS interpolation materially increases halo width; it was not isolated.
+- Whether a different foreground-matting or edge-colour method would improve hair cutouts without introducing artifacts; no such method has been approved or tested.
 - Visual equivalence or professional edge quality across backends.
 - Standardized comparative throughput, memory usage or batch reliability.
 - Whether the latest GitHub duplicate-initialization change resolves the repeated initialization messages.
