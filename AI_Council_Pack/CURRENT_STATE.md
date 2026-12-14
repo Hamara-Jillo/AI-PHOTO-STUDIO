@@ -1,69 +1,72 @@
 # Current Project State
 
-Last updated: 2026-12-13  
-Updated by: Initial AI Council pack preparation  
-Current milestone: Photographer-focused pivot — Facial Intelligence Proof of Concept is the proposed next technical milestone.  
-Overall status: Awaiting owner review of the AI Council operating pack; repository state has not been re-inspected as part of this document preparation.
+**Last updated:** 2026-12-14  
+**Updated by:** ChatGPT — Council Coordinator  
+**Current milestone:** Council governance approved; Git baseline is the active prerequisite before product implementation.  
+**Overall status:** Implementation blocked pending Gate 0 completion.
 
 ## Verified repository state
 
-- Repository path/branch/commit: Not inspected in this task.
-- Current source tree: Not re-verified. Use the original project handover/charter as historical context only.
-- Python/environment version: Python 3.11 was recorded in the original handover; active environment not re-verified.
-- Relevant installed dependency versions: Not re-verified.
-- Active inference backend: Original handover reports OpenVINO GPU as the default for BiRefNet; current backend not re-verified.
-- UI entry point: Original handover reports `app.py` using Gradio; current entry point not re-verified.
+- Repository path/branch/commit: Not inspected in this council session; requires Qwen repository access/owner-provided local path.
+- Git initialized/history/remote: Unknown; not to be assumed.
+- Backup: Not yet created or verified.
+- Baseline commit/tag: Not yet created or verified.
+- Task branch: Not yet created or verified.
+- Python/environment/dependency versions: Historical project handover records Python 3.11; current environment not re-verified.
+- UI/backend: Historical handover reports Gradio and BiRefNet with OpenVINO GPU default; current runtime not re-verified.
 
-## Completed and verified
+## Completed and verified in the council workflow
 
-- Original e-commerce background-removal MVP was reported complete in the project handover.
-- BiRefNet-to-OpenVINO conversion and a reported Intel Iris Xe benchmark were recorded in the original handover.
-- Photographer-focused product direction and mixed-photography target were discussed and selected as the current direction.
-- Owner selected a rotational AI collaboration model, Qwen as primary implementer, joint ChatGPT–Claude technical recommendations, and shared handover/decision-log documentation.
-- AI council role, orchestration, prompt and log documents have been prepared for owner approval.
+- Owner-approved mixed-photography direction: a local-first photo-editing studio for portrait, wedding/event, fashion/beauty, family and commercial photography through a shared engine and configurable workflows.
+- Owner-approved rotational AI council: ChatGPT coordinator, Claude independent reviewer, Qwen primary implementer, DeepSeek QA, Gemini visual QA and Grok product innovation.
+- Owner-approved governance amendments on 2026-12-14: transparent preservation of Claude's original review; privacy restrictions for external image review; deterministic risk classification and audit triggers; pre-approval licensing checks; Git rollback baseline; two-round QA cap and standardized benchmarking.
+- DEC-2026-005 through DEC-2026-008 recorded as approved.
+- Revised orchestration, session instructions, role definitions, prompts, templates and task records prepared.
 
-## Implemented but not fully verified
+## Existing application state — historical, not re-verified
 
-- The AI Council pack is drafted; its detailed role definitions, gate mechanics and templates remain subject to owner approval.
-- The existing application and its current functionality have not been re-inspected in this council-setup task.
+The original handover reported a completed e-commerce background-removal MVP using BiRefNet, OpenVINO, Gradio, single/bulk processing, quality checks and a catalog downloader. Treat these as historical handover facts until the actual repository is inspected and the application is run.
 
-## Current work
+## Current task
 
-- Task ID: COUNCIL-2026-001
-- Task title: Review and approve the AI Engineering Council operating pack
-- Assigned AI: ChatGPT — Council Coordinator
-- Status: Awaiting owner review
+- **Task ID:** COUNCIL-2026-002
+- **Title:** Establish verified Git baseline, backup and task-branch workflow.
+- **Assigned implementer:** Qwen.
+- **Status:** Owner-approved task; awaiting actual repository inspection/access.
+- **Implementation gate:** No application feature work until Gate 0 passes.
 
-## Known issues / technical debt
+## Known issues / blockers
 
-- Actual repository state must be inspected before assigning the first implementation task.
-- Photographer sample images, batch sizes, RAW formats and highest-value editing tasks still need to be gathered and documented.
-- New face detection, landmarking, face parsing and retouching models have not been selected or benchmarked in the project repository.
+- Actual project repository path and Git state are unverified.
+- No current rollback baseline, backup, annotated tag or task branch has been evidenced in this council session.
+- Photographer sample images, formats, batch sizes and highest-value editing tasks still need to be gathered.
+- Face detector, landmark, parsing and retouching model choices remain unapproved and unbenchmarked in the repository.
 
 ## Hardware / performance observations
 
-- Recorded development target: Windows 10/11, Intel Core i5-1145G7, 16 GB RAM, Intel Iris Xe integrated graphics, no dedicated NVIDIA GPU.
-- Historical BiRefNet benchmark reported in original handover: approximately 11 seconds/image using OpenVINO GPU. This is not a benchmark for new facial models or the end-to-end photographer workflow.
-- No new performance tests were run during council document preparation.
+- Recorded development target: Windows 10/11, Intel Core i5-1145G7, 16 GB RAM and Intel Iris Xe integrated graphics; no dedicated NVIDIA GPU.
+- Historical BiRefNet figures in the original handover: PyTorch CPU approximately 82 seconds/image, OpenVINO CPU approximately 672 seconds/image and OpenVINO GPU approximately 11 seconds/image. These are historical figures only; methodology has not been standardized/reproduced here.
+- Future performance claims must use the approved benchmark protocol: fixed permission-cleared image set; one separate cold-start measurement; three measured warm runs with all results and median; exact hardware/software/model/backend/precision; total and per-image time; peak process RAM.
 
-## Approved decisions that affect current work
+## Approved governance decisions
 
-- Owner-selected collaboration mode: rotational.
-- Owner-selected primary implementer: Qwen.
-- Owner-selected technical coordination: joint ChatGPT–Claude recommendations, relayed sequentially.
-- Owner-selected shared documentation: current-state handover and decision log.
-- The owner and primary ChatGPT collaboration form the final review partnership; the owner retains ultimate approval. Claude contributes technical review, not approval.
+- DEC-2026-001 — Rotational AI collaboration.
+- DEC-2026-002 — Qwen as primary implementer.
+- DEC-2026-003 — Joint ChatGPT–Claude technical recommendations, sequentially relayed.
+- DEC-2026-004 — Shared handover and decision log.
+- DEC-2026-005 — Deterministic risk classes and fixed audit triggers.
+- DEC-2026-006 — Review transparency and privacy safeguards.
+- DEC-2026-007 — Git baseline, pre-approval licensing, bounded QA and benchmark method.
+- DEC-2026-008 — Owner approval of the amended council operating framework.
 
-See `DECISION_LOG.md` for the initial decision records.
+## Next approved step
 
-## Next proposed step
-
-After the owner approves or amends the AI Council pack, assign the first task: inspect the actual repository and reconcile its state with the charter before beginning the Facial Intelligence Proof of Concept.
+Complete COUNCIL-2026-002 Gate 0: verify repository, create backup, establish baseline commit/tag and task branch, then independently verify the report. Only after owner Gate B acceptance should the council prepare and seek Gate A approval for the Facial Intelligence POC.
 
 ## Not yet verified
 
-- Current repository structure and Git state.
-- Installed package/model versions and OpenVINO device availability.
-- Current Gradio UI and bulk pipeline behaviour.
-- Whether the historical benchmark remains reproducible.
-- Which photography genres and editing tasks dominate the photographers' real workloads.
+- Repository path, Git history, remotes, ignore rules and worktree.
+- Backup completeness/restorability.
+- Current source tree and application behaviour.
+- Current Python/package/model versions and OpenVINO device availability.
+- Reproducibility of historical performance figures.

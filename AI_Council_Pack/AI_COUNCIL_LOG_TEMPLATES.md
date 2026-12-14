@@ -1,6 +1,6 @@
 # AI Photography Studio — Council Logs and Handover Templates
 
-Use these templates inside the project's `AI_CONTEXT/` folder. Keep them short and factual. The owner or designated coordinator updates the shared versions after a decision or milestone.
+Use these templates in `AI_CONTEXT/`. Keep records concise, factual and evidence-linked. Only the project owner can mark decisions approved or accept milestones.
 
 ---
 
@@ -8,51 +8,53 @@ Use these templates inside the project's `AI_CONTEXT/` folder. Keep them short a
 
 ```markdown
 # Current Project State
-
 Last updated: YYYY-MM-DD
 Updated by: [Owner / AI role]
 Current milestone: [Milestone]
 Overall status: [Not started / In progress / Blocked / Awaiting owner decision]
 
 ## Verified repository state
-- Repository path/branch/commit:
-- Python/environment version:
-- Relevant installed dependency versions:
-- Confirmed active inference backend:
-- Confirmed UI entry point:
+- Repository path / branch / commit:
+- Backup location and scope:
+- Baseline commit and annotated tag:
+- Active task branch:
+- Working-tree status:
+- Python/environment and dependencies:
+- Inference backend/device:
 
 ## Completed and verified
-- [Feature] — [evidence/test or commit]
+- [Feature] — evidence/test/commit
 
 ## Implemented but not fully verified
-- [Feature] — [what exists and what remains untested]
+- [Feature] — remaining verification
 
-## Current work
-- Task ID:
-- Task title:
-- Assigned AI:
-- Status:
+## Current task
+- Task ID / title / assigned AI / status:
+- Gate 0 status:
+- Gate A status:
+- Correction round (0/1/2):
 
-## Known issues / technical debt
-- [Issue] — severity and evidence
+## Known issues / blockers
+- [Issue] — severity, evidence and owner decision needed
 
 ## Hardware / performance observations
-- Machine:
-- Model/version:
-- Backend/precision:
-- Test image dimensions:
-- Warm/cold timing:
-- Peak memory:
-- Notes:
+- Hardware / OS:
+- Model/version/backend/precision:
+- Fixed test dataset and image dimensions:
+- Cold-start timing:
+- Warm runs (all three) and median:
+- Peak process RAM / GPU memory measurement method:
 
-## Approved decisions that affect current work
-- [Decision ID] — [short description]
+## Privacy / licensing
+- Provider/plan terms checked and date:
+- Image-sharing authorization status:
+- Code / weights / dataset / redistribution licence status:
+
+## Approved decisions
+- [Decision ID] — summary
 
 ## Next approved step
-- [Single next step]
-
-## Not yet verified
-- [Claim or feature that must not be treated as complete]
+- [One next step]
 ```
 
 ---
@@ -61,64 +63,78 @@ Overall status: [Not started / In progress / Blocked / Awaiting owner decision]
 
 ```markdown
 # Active Council Task
-
-Task ID: PHOTO-YYYY-NNN
+Task ID:
 Title:
 Created:
 Owner:
-Current role in rotation:
-Current status: Proposed / Awaiting Gate A / Approved / In progress / QA / Awaiting Gate B / Accepted / Blocked
+Assigned implementer:
+Status: Proposed / Awaiting Gate A / Approved / In progress / QA / Awaiting Gate B / Accepted / Blocked
 
-## Problem and user value
-[What problem does this solve for photographers?]
+## Problem and intended value
 
 ## Scope
 ### In scope
-- ...
-
 ### Explicitly out of scope
-- ...
 
 ## Relevant project context
 - Current milestone:
 - Relevant modules/files:
 - Constraints:
-- Related decisions:
+- Related approved decisions:
 
-## Acceptance criteria
-- [ ] ...
-- [ ] ...
+## Risk and audit
+- Initial risk class (ChatGPT): Low / Medium / High
+- Rationale:
+- Any reviewer-raised risk:
+- Owner-approved downgrade (if any) and reason:
+- Fixed Claude audit triggers present:
 
-## Required evidence
-- [ ] Unit/integration tests
-- [ ] Negative/edge-case tests
-- [ ] Visual comparison (if applicable)
-- [ ] Performance/memory benchmark (if applicable)
-- [ ] Licence/privacy review (if applicable)
+## Gate 0 / repository safety
+- Backup:
+- Baseline commit/tag:
+- Task branch:
+- Working-tree status:
+- `.gitignore` review:
+
+## Gate A evidence
+- Claude original review attached verbatim:
+- ChatGPT reconciliation:
+- Claude rebuttal (if any):
+- Four-part licence note (code/weights/dataset/redistribution):
+- Privacy/data-flow note:
+- Acceptance criteria:
+- Owner approval/date/conditions:
+
+## QA and benchmark criteria
+- Tests and expected results:
+- Fixed benchmark set/settings (if applicable):
+- Cold-start measurement:
+- Three warm measured runs and median:
+- Peak process RAM / measurable GPU memory:
+- Maximum correction rounds: 2
 
 ## Council rotation and handovers
-| Order | AI / Role | Status | Handover link or summary |
+| Order | Role | Status | Handover/evidence |
 |---|---|---|---|
 | 1 | ChatGPT — task frame | Pending | |
-| 2 | Grok — innovation challenge | Pending / N/A with reason | |
+| 2 | Grok — challenge | Pending / N/A with reason | |
 | 3 | Claude — independent review | Pending / N/A with reason | |
-| 4 | ChatGPT — technical synthesis | Pending | |
+| 4 | ChatGPT — reconciliation | Pending | |
 | 5 | Owner — Gate A | Pending | |
-| 6 | Qwen — implementation | Pending | |
-| 7 | DeepSeek — QA | Pending | |
-| 8 | Gemini — visual QA | Pending / N/A with reason | |
-| 9 | Claude — final audit | Pending / N/A with reason | |
-| 10 | ChatGPT — final synthesis | Pending | |
-| 11 | Owner — Gate B | Pending | |
+| 6 | Gate 0/task branch check | Pending | |
+| 7 | Qwen — implementation | Pending | |
+| 8 | DeepSeek — QA | Pending | |
+| 9 | Gemini — visual QA | Pending / N/A with reason | |
+| 10 | Claude — mandatory audit if triggered | Pending / N/A with reason | |
+| 11 | ChatGPT — final synthesis | Pending | |
+| 12 | Owner — Gate B | Pending | |
 
-## Approved design / Gate A record
-[Owner's explicit approval, date and conditions. Do not fill before approval.]
+## Correction rounds
+- Round 1 defect list / fix / retest:
+- Round 2 defect list / fix / retest:
+- Escalation if still failing:
 
-## Change requests during implementation
-- [Request, reason, impact, approval status]
-
-## Final outcome / Gate B record
-[Owner decision, date, limitations and follow-up task.]
+## Final owner decision
 ```
 
 ---
@@ -126,92 +142,54 @@ Current status: Proposed / Awaiting Gate A / Approved / In progress / QA / Await
 # Template 3 — `DECISION_LOG.md`
 
 ```markdown
-# AI Photography Studio — Decision Log
-
-This file records decisions explicitly approved by the project owner. Proposals and AI recommendations belong in task handovers until approved.
-
-## Decision entry template
-
-### DEC-[YYYY]-[NNN]: [Short title]
-- **Date proposed:** YYYY-MM-DD
-- **Date decided:** YYYY-MM-DD
-- **Status:** PROPOSED / APPROVED / REJECTED / SUPERSEDED
-- **Decision owner:** Project owner
-- **Task ID:** PHOTO-YYYY-NNN
-- **Context/problem:**
-- **Options considered:**
-- **AI recommendations:**
-  - ChatGPT:
-  - Claude:
-  - Other relevant roles:
-- **Evidence considered:**
-- **Owner's decision:**
-- **Reason:**
-- **Consequences / follow-up:**
-- **Supersedes:** None / DEC-...
-
----
-
-## Initial council configuration decisions
-
-### DEC-2026-001: Rotational AI collaboration
-- **Date decided:** 2026-12-13
-- **Status:** APPROVED — collaboration mode selected by owner
-- **Owner's decision:** Use a rotational workflow in which AI roles receive sequential task handovers rather than independently implementing the same task.
-- **Implementation details:** The fixed sequence and exception rules are defined in `AI_COUNCIL_ORCHESTRATION.md` and remain subject to owner approval.
-
-### DEC-2026-002: Qwen as primary implementer
-- **Date decided:** 2026-12-13
-- **Status:** APPROVED — primary implementation assignment selected by owner
-- **Owner's decision:** Qwen handles the majority of approved implementation work.
-- **Boundary:** Qwen does not independently approve scope or consequential architecture changes. Other models may propose focused patches only when explicitly assigned.
-
-### DEC-2026-003: Joint ChatGPT–Claude technical coordination
-- **Date decided:** 2026-12-13
-- **Status:** APPROVED — joint recommendation model selected by owner
-- **Owner's decision:** ChatGPT and Claude jointly develop technical recommendations through sequential review and reconciliation.
-- **Boundary:** They do not automatically share sessions. Actual outputs must be relayed. The owner remains final decision-maker.
-
-### DEC-2026-004: Shared handover and decision log
-- **Date decided:** 2026-12-13
-- **Status:** APPROVED — shared documentation requirement selected by owner
-- **Owner's decision:** Maintain a current-state snapshot, active task packet and owner-approved decision log.
-- **Implementation details:** Use the templates in `AI_COUNCIL_LOG_TEMPLATES.md`.
+### DEC-[YYYY]-[NNN]: [Title]
+- Date proposed:
+- Date decided:
+- Status: PROPOSED / APPROVED / REJECTED / SUPERSEDED
+- Decision owner:
+- Task ID:
+- Context:
+- Options:
+- ChatGPT recommendation:
+- Claude original review reference:
+- ChatGPT reconciliation:
+- Other AI inputs:
+- Evidence:
+- Owner decision and rationale:
+- Consequences/follow-up:
+- Supersedes:
 ```
 
 ---
 
-# Template 4 — AI role handover
+# Template 4 — AI handover
 
 ```text
 PROJECT: AI Photography Studio
 TASK ID:
-AI NAME / ROLE:
+AI ROLE:
 HANDOVER TO:
 STATUS: Complete / Partial / Blocked / N/A
-
 WHAT I WAS ASKED TO DO:
-
 WHAT I FOUND:
-
 WHAT I DID:
-
 FILES / SOURCES INSPECTED:
-
-FILES CREATED OR MODIFIED:
-
+FILES CREATED / MODIFIED:
+COMMANDS RUN:
 TESTS / EVIDENCE:
-
 VERIFIED FACTS:
-
 ASSUMPTIONS / UNVERIFIED ITEMS:
-
-RISKS / OPEN ISSUES:
-
+RISK CLASS / AUDIT TRIGGERS:
+GATE 0 STATUS:
+LICENCE NOTE (if applicable):
+PRIVACY NOTE (if applicable):
+CLAUDE ORIGINAL REVIEW (reference/attachment):
+CHATGPT RECONCILIATION:
+HIGH-SEVERITY FINDINGS (original text/evidence):
+CORRECTION ROUND (0 / 1 / 2):
+OPEN ISSUES:
 DECISIONS REQUIRED FROM OWNER:
-
 EXACT REQUEST TO NEXT ROLE:
-
 RECOMMENDED NEXT STEP:
 ```
 
@@ -222,32 +200,96 @@ RECOMMENDED NEXT STEP:
 ```text
 DEFECT ID:
 TASK ID:
-SEVERITY: Blocker / Critical / Major / Minor
+SEVERITY: Blocker / Critical / Major / Minor / Advisory
 AFFECTED FILE / FEATURE:
 EXPECTED RESULT:
 ACTUAL RESULT:
 REPRODUCTION STEPS:
 TEST ENVIRONMENT:
-EVIDENCE (traceback, screenshot, output file, metric):
+EVIDENCE:
 LIKELY CAUSE (if known):
 RECOMMENDED CORRECTION:
 RETEST REQUIRED:
-STATUS: Open / Fixed awaiting retest / Verified / Accepted risk
+CORRECTION ROUND: 1 / 2
+STATUS: Open / Fixed awaiting retest / Verified / Escalated to owner / Accepted risk
 ```
 
 ---
 
-# Template 6 — Change request
+# Template 6 — Four-part licence note
+
+```text
+TASK / MODEL / DEPENDENCY:
+VERSION / COMMIT:
+SOURCE URL:
+DATE CHECKED:
+CODE LICENCE and obligations:
+PRETRAINED WEIGHTS LICENCE and restrictions:
+TRAINING DATASET provenance/licence/known limitations:
+REDISTRIBUTION / MODIFICATION / COMMERCIAL USE rights:
+ATTRIBUTION / SOURCE DISCLOSURE / FIELD-OF-USE obligations:
+STATUS: Confirmed / Restricted / Unknown
+UNRESOLVED QUESTIONS:
+OWNER APPROVAL:
+```
+
+---
+
+# Template 7 — Provider privacy verification
+
+```text
+PROVIDER:
+EXACT PLAN / TIER:
+TERMS / PRIVACY URL:
+DATE VERIFIED:
+Image retention:
+Use for training:
+Human review/access:
+Deletion controls:
+Relevant account settings:
+Data region / subprocessors if material:
+Metadata stripped before upload:
+Photograph ownership/permission:
+Written client consent (if client images):
+OWNER AUTHORIZATION FOR THIS USE:
+STATUS: Not verified / Verified with restrictions / Approved for specified use / Blocked
+```
+
+---
+
+# Template 8 — Benchmark report
+
+```text
+TASK / MODEL / VERSION:
+HARDWARE / OS:
+PYTHON / PACKAGE VERSIONS:
+BACKEND / DEVICE / PRECISION:
+PREPROCESS / POSTPROCESS SETTINGS:
+FIXED IMAGE SET (IDs, count, dimensions, formats):
+COLD-START RUN (include model load where applicable):
+WARM RUN 1:
+WARM RUN 2:
+WARM RUN 3:
+MEDIAN WARM TIME:
+TOTAL TIME / PER-IMAGE TIME / THROUGHPUT:
+PEAK PROCESS RAM:
+GPU MEMORY (method or not measurable):
+FAILURES / SKIPPED IMAGES:
+DEVIATIONS / LIMITATIONS:
+```
+
+---
+
+# Template 9 — Change request
 
 ```text
 CHANGE REQUEST ID:
 TASK ID:
 REQUESTED BY:
 CHANGE:
-WHY THE APPROVED PLAN IS INSUFFICIENT:
+WHY APPROVED PLAN IS INSUFFICIENT:
 AFFECTED MODULES / DEPENDENCIES:
-IMPACT ON SCOPE:
-IMPACT ON QUALITY / PERFORMANCE / LICENSING / PRIVACY:
+SCOPE / QUALITY / PERFORMANCE / LICENSING / PRIVACY IMPACT:
 OPTIONS:
 RECOMMENDATION:
 OWNER DECISION: Pending / Approved / Rejected
@@ -256,9 +298,10 @@ DATE:
 
 ## Logging rules
 
-1. Only the owner can set a decision status to `APPROVED`.
-2. AI outputs must be recorded as recommendations, not decisions.
-3. Keep entries append-only where practical; supersede old decisions rather than silently rewriting history.
-4. Record why a consequential decision was made, not just what was selected.
-5. Do not place credentials, API keys, passwords, private client data or identifiable customer photographs in these logs.
-6. Keep `CURRENT_STATE.md` concise and current; archive old task details in the task handover or Git history.
+1. Only the owner may set a decision to `APPROVED`, accept a milestone or lower a High finding/risk class.
+2. Preserve original Claude reviews and High DeepSeek findings in the relevant task packet; do not replace them with paraphrases.
+3. Record source URLs and dates for licence and provider-term checks.
+4. Keep decision records append-only where practical; supersede instead of silently rewriting.
+5. Never store credentials, private client images or unnecessary personal information in council logs.
+6. Update `CURRENT_STATE.md` after verified state changes, not merely after proposed work.
+7. Stop the Qwen–DeepSeek correction loop after two rounds and escalate unresolved failures to the owner.

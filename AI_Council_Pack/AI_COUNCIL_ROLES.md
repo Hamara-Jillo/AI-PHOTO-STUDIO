@@ -1,6 +1,6 @@
 # AI Photography Studio — Council Roles
 
-**Status:** Proposed role definitions for owner approval  
+**Status:** Owner-approved role definitions (2026-12-14)  
 **Applies to:** ChatGPT, Claude, Qwen, DeepSeek, Gemini and Grok
 
 ## 1. Council purpose
@@ -213,17 +213,29 @@ A brief innovation note with no more than three recommendations, a strongest cou
 
 ## 8. Joint technical coordination: ChatGPT + Claude
 
-The owner selected joint ChatGPT–Claude technical recommendations. This means:
+The owner approved joint ChatGPT–Claude technical recommendations on 2026-12-13, with transparency safeguards approved on 2026-12-14. This means:
 
 1. ChatGPT prepares the task frame and initial technical options.
 2. Claude independently reviews the problem and may agree, disagree or propose a third option.
 3. The actual Claude response is supplied to ChatGPT (or the relevant findings are relayed by the owner).
-4. ChatGPT prepares a reconciliation that explicitly states agreement, disagreement and unresolved questions.
+4. ChatGPT prepares a reconciliation that explicitly states agreement, disagreement and unresolved questions, while attaching Claude's actual original review verbatim as a separate section.
 5. The owner receives a recommendation with evidence and alternatives.
-6. Only the owner approves a consequential decision.
+6. If Claude disputes a material interpretation, allow one rebuttal round and preserve the response. Only the owner approves a consequential decision or lowers a High finding/risk class.
 
 **Important:** The AI services do not share a live conversation by default. “Joint” means sequential, evidence-backed synthesis of their actual outputs. It must never be represented as direct model-to-model communication.
 
-## 9. Role reassignment
+## 9. Governance duties shared by every role
 
-Roles may be changed if free-tier limits, model capabilities or project needs change. A role change is a governance decision and must be recorded in `DECISION_LOG.md` with the reason and date. Until then, the assignments above remain the proposed default.
+- Respect Gate 0: no application-code edits until a restorable backup, baseline commit/tag and task branch are verified.
+- Respect Gate A: no substantial implementation before explicit owner approval.
+- Preserve Claude's original review verbatim in the Gate A packet. Do not paraphrase away disagreements or High findings.
+- Any reviewer may raise a risk class or finding severity. Only the owner may lower a risk class or downgrade a High finding, with the reason recorded.
+- Check fixed Claude audit triggers in `AI_COUNCIL_ORCHESTRATION.md`; a Medium task may still require the audit.
+- Require the four-part licence note before a new model/dependency download or approval.
+- Follow privacy controls: no client photographs to external AI until current plan terms, written consent and owner authorization are recorded.
+- Do not let the Qwen–DeepSeek correction loop exceed two rounds. Escalate unresolved failures.
+- Use the standardized benchmark protocol for every performance claim.
+
+## 10. Role reassignment
+
+Roles may be changed if free-tier limits, model capabilities or project needs change. A role change is a governance decision and must be recorded in `DECISION_LOG.md` with the reason and date. Until then, the assignments above remain the approved defaults.

@@ -2,7 +2,7 @@
 
 **Document purpose:** Persistent context for any AI assistant working on this project. Attach this file at the start of a new AI session to reduce repeated explanations and preserve project decisions.
 
-**Last updated:** 13 December 2026  
+**Last updated:** 14 December 2026  
 **Working product name:** AI Photography Studio (provisional; not a final brand decision)  
 **Original repository/project name:** `product-bg-remover`  
 **Project owner / final decision-maker:** User  
@@ -522,11 +522,13 @@ You are an engineering assistant working under the project owner. Read this docu
 
 ---
 
-## 12. Immediate next task
+## 12. Immediate next tasks and implementation gates
 
-**Build the Facial Intelligence Proof of Concept.** Do not start with body reshaping, AI makeup, advanced generative edits or a full UI rewrite.
+**First: complete COUNCIL-2026-002 — Git rollback baseline.** The project repository's current Git state has not been verified in this council session. Before application-code implementation, inspect the actual repository, create a restorable backup, verify or create a baseline commit and annotated tag, review `.gitignore`, and create a dedicated task branch. The owner approved this as the immediate prerequisite on 2026-12-14 (DEC-2026-007/008). Do not claim it is complete until command output and an independent check verify it.
 
-Before coding, inspect the current repository and establish a clean baseline. Then:
+**Second: prepare the Facial Intelligence Proof of Concept task and submit it for its own Gate A approval.** Do not start with body reshaping, AI makeup, advanced generative edits or a full UI rewrite.
+
+After Gate 0 passes and the POC receives Gate A approval:
 
 1. Confirm the active Python environment and installed versions.
 2. Create or identify the permission-cleared mixed-genre test set.
@@ -541,7 +543,26 @@ Before coding, inspect the current repository and establish a clean baseline. Th
 
 ---
 
-## 13. Session handover template
+## 13. Approved AI Council governance
+
+The project owner approved the rotational AI Engineering Council framework and Claude's six governance findings with ChatGPT's refinements on 2026-12-14. The authoritative operating rules are in `AI_COUNCIL_ORCHESTRATION.md`, `AI_SESSION_INSTRUCTIONS.md`, `AI_COUNCIL_ROLES.md`, `AI_COUNCIL_PROMPTS.md` and `DECISION_LOG.md`.
+
+The mandatory controls are:
+
+- Gate 0: restorable backup, verified Git baseline commit/tag and one task branch before code edits.
+- Gate A: owner approval of scope/design, acceptance criteria, privacy/data flow, risk and dependencies. New models/dependencies require a four-part pre-approval licence note covering code, weights, dataset provenance/licence and redistribution/commercial use.
+- Review transparency: preserve Claude's original review verbatim beside ChatGPT's reconciliation. High findings from Claude or DeepSeek remain visible in original form; only the owner may downgrade them.
+- Privacy: synthetic or owner-owned test images for external AI review; strip EXIF/GPS/IPTC/XMP and identifying metadata. Client images remain blocked from external providers until exact provider/plan terms are verified and logged, written permission exists and the owner authorizes the use.
+- Deterministic review: fixed Claude audit triggers are separate from risk class. ChatGPT assigns the initial risk; any reviewer may raise it; only the owner may lower it.
+- QA: maximum two Qwen–DeepSeek correction rounds, then owner escalation.
+- Benchmarks: fixed image set, one separate cold-start measurement, three warm measured runs and median, exact environment and peak RAM.
+- Gate B: only the owner accepts work or a milestone.
+
+See DEC-2026-005 through DEC-2026-008 for the approved records. The council does not automatically connect AI services; handovers are relayed between sessions.
+
+---
+
+## 14. Session handover template
 
 Update this section after a substantial milestone. Keep it brief and factual.
 

@@ -1,68 +1,103 @@
 # Active Council Task
 
-Task ID: COUNCIL-2026-001  
-Title: Review and approve the AI Engineering Council operating pack  
-Created: 2026-12-13  
-Owner: Project owner  
-Current role in rotation: ChatGPT — Council Coordinator  
-Current status: Awaiting owner review
+**Task ID:** COUNCIL-2026-002  
+**Title:** Establish verified Git baseline, backup and task-branch workflow  
+**Created:** 2026-12-14  
+**Owner:** Project owner  
+**Assigned implementer:** Qwen  
+**Current status:** APPROVED TASK — awaiting actual repository inspection/access  
+**Governance authority:** DEC-2026-007 and DEC-2026-008
 
 ## Problem and user value
 
-The project owner wants to distribute project work across six free-tier AI services to reduce token usage while maintaining engineering quality and human control. The services do not share memory, so the project needs defined roles, a rotational workflow and persistent handover/decision records.
+The project must have a verified rollback point before any further application-code implementation. The current repository path and Git state have not been inspected in this council task. The Git baseline is therefore not yet confirmed and blocks implementation of the Facial Intelligence POC or other code features.
 
 ## Scope
 
 ### In scope
 
-- Define roles for ChatGPT, Claude, Qwen, DeepSeek, Gemini and Grok.
-- Define the standard rotational handoff order.
-- Make Qwen the primary implementation engineer.
-- Establish sequential joint ChatGPT–Claude technical recommendations.
-- Establish owner approval gates.
-- Define reusable prompts, handovers and decision-log templates.
+1. Locate the actual `product-bg-remover` / AI Photography Studio project directory and confirm it is the correct working copy.
+2. Inspect Git status, branch, commit history, remotes, tracked/untracked files and existing ignore rules.
+3. Create a restorable backup before changing repository state.
+4. Review and update `.gitignore` safely, excluding secrets, private/client photographs, virtual environments, caches, temporary outputs and large model weights unless explicitly approved for versioning.
+5. Preserve existing Git history if present. If no Git repository exists, initialize one only after backup and inspection.
+6. Review the staging list; create a baseline commit if needed, and an annotated baseline tag.
+7. Create a dedicated task branch according to the repository's conventions.
+8. Verify commit hash, tag, branch and working-tree status.
+9. Produce an auditable report of commands run, backup location, files tracked/excluded, tag and branch.
 
 ### Explicitly out of scope
 
-- Automatically connecting the six AI services.
-- Building an API-based multi-agent orchestrator.
-- Changing the product architecture or implementing photo-editing features.
-- Assuming the free-tier capabilities or limits will remain static.
+- Any application feature implementation.
+- Refactoring or changing runtime code.
+- Deleting files, resetting history or cleaning generated files.
+- Pushing to a remote, changing remote URLs or publishing the repository.
+- Uploading photographs, source code or model assets to external services.
+- Committing credentials, client images, virtual environments, caches or model weight binaries without a separate owner decision.
+
+## Safety constraints
+
+- Start with read-only inspection.
+- Do not assume a historical path is current; verify it.
+- If the repository path is not available to the AI session, stop and request the exact local path or access method.
+- If the working tree contains unexplained or user changes, preserve them and ask before staging/committing.
+- Do not overwrite/reinitialize an existing Git repository.
+- Do not run `git reset --hard`, `git clean -fdx`, force-push or history rewriting.
+- Do not push to a remote.
+- If secrets or identifiable photographs are discovered in history, do not rewrite history automatically; report the exposure and recommend a separate owner-approved remediation.
 
 ## Acceptance criteria
 
-- [ ] Owner approves or amends the role assignments.
-- [ ] Owner approves or amends the fixed rotational sequence.
-- [ ] Qwen's primary implementation responsibility and approval boundaries are clear.
-- [ ] ChatGPT–Claude joint recommendation process is accurately described as sequential, not automatic direct communication.
-- [ ] Owner approval gates are clear.
-- [ ] Reusable task prompts and handover templates are available.
-- [ ] Current-state and decision-log files are ready for ongoing use.
+- [ ] Correct project directory is confirmed.
+- [ ] Pre-change backup exists and its location/content are reported.
+- [ ] Existing Git history is preserved, or Git is initialized only if absent.
+- [ ] `.gitignore` safely excludes secrets, virtual environments, temporary outputs, private/client images and large model weights unless approved otherwise.
+- [ ] Baseline commit exists or an existing clean commit is identified as the baseline.
+- [ ] Annotated baseline tag exists and points to the reported commit.
+- [ ] A dedicated task branch exists and is active.
+- [ ] Working-tree status is reported; preferably clean, otherwise every remaining change is explained.
+- [ ] No remote push or destructive history operation occurred.
+- [ ] Qwen provides exact commands, commit hash, tag, branch, backup location and file inclusion/exclusion summary.
 
-## Council rotation and handovers
+## Required council rotation
 
-| Order | AI / Role | Status | Handover link or summary |
+This is a tightly scoped infrastructure-safety task, already authorized by the owner. Read-only checks and the baseline operation itself are in scope. If a material ambiguity or destructive action is encountered, stop and escalate rather than improvise.
+
+| Order | AI / Role | Status | Handover |
 |---|---|---|---|
-| 1 | ChatGPT — task frame | Complete | Prepared council pack for owner review |
-| 2 | Grok — innovation challenge | Pending owner approval of council process | |
-| 3 | Claude — independent review | Pending owner approval of council process | |
-| 4 | ChatGPT — technical synthesis | Pending | |
-| 5 | Owner — Gate A | Pending | |
-| 6 | Qwen — implementation | N/A — this task creates governance documents, not project code | |
-| 7 | DeepSeek — QA | N/A — no application code changed | |
-| 8 | Gemini — visual QA | N/A — no visual artifact produced | |
-| 9 | Claude — final audit | Pending owner approval; optional review of governance docs | |
-| 10 | ChatGPT — final synthesis | Complete | Pack and individual files prepared |
+| 1 | ChatGPT — task definition | Complete | Task and safeguards prepared |
+| 2 | Grok — innovation review | N/A | No product decision or feature design |
+| 3 | Claude — risk review | Required if repository has existing history, sensitive files or risky state; otherwise focused review of Qwen plan | Pending |
+| 4 | ChatGPT — reconciliation | Pending | Preserve Claude's original wording if supplied |
+| 5 | Owner — Gate A / task authorization | Approved 2026-12-14 for this defined baseline task | DEC-2026-007/008 |
+| 6 | Qwen — repository inspection and baseline | Pending repository access | |
+| 7 | DeepSeek — verify Git/ignore/backup report | Pending | |
+| 8 | Gemini — visual QA | N/A | No visual artifact |
+| 9 | Claude — final audit | Required if audit trigger or High finding arises | Pending / N/A with reason |
+| 10 | ChatGPT — final synthesis | Pending | |
 | 11 | Owner — Gate B | Pending | |
 
-## Proposed council configuration
+## Owner approval record
 
-- Collaboration: rotational.
-- Primary implementation: Qwen.
-- Technical coordination: ChatGPT + Claude recommendations through sequential review and reconciliation.
-- Final authority: project owner; ChatGPT is the primary coordinator and final synthesis partner.
-- Shared documentation: `CURRENT_STATE.md`, `ACTIVE_TASK.md` and `DECISION_LOG.md`.
+Approved by the project owner on **2026-12-14**: establish the Git baseline and rollback process before any further application-code implementation. This approval does not authorize deleting files, rewriting history, pushing to remotes or including sensitive/large files in Git.
 
-## Owner decision
+## Gate 0 completion record
 
-Pending. The owner may approve the pack as a whole or request changes to individual documents.
+Do not fill until actual repository evidence is supplied:
+
+- Repository path:
+- Backup path and scope:
+- Existing Git state:
+- Baseline commit hash:
+- Annotated tag:
+- Task branch:
+- `.gitignore` changes:
+- Files tracked/excluded:
+- Final `git status`:
+- Commands run:
+- DeepSeek verification:
+- Owner Gate B decision:
+
+## Next task after acceptance
+
+Prepare the Facial Intelligence Proof of Concept task brief. It must undergo the standard council review, include a four-part licence note for any proposed model/dependency/download, and receive a separate Gate A approval before implementation.

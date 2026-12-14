@@ -1,292 +1,253 @@
 # AI Photography Studio — Council Orchestration Protocol
 
-**Status:** Proposed operating protocol for owner approval  
-**Selected collaboration mode:** Rotational  
+**Status:** APPROVED by project owner on 2026-12-14  
+**Collaboration:** Rotational  
 **Primary implementer:** Qwen  
-**Technical coordination:** ChatGPT + Claude jointly  
-**Final review partnership:** Project owner + primary ChatGPT collaboration  
-**Ultimate approval:** Project owner
+**Joint technical recommendation:** ChatGPT + Claude, sequential and evidence-backed  
+**Final acceptance:** Project owner; ChatGPT coordinates the review  
+**Ultimate authority:** Project owner
 
-## 1. Operating model
+## 1. Purpose and authority
 
-The council works as a sequential engineering pipeline. Each AI performs a distinct role, returns a structured handover and passes the same task packet plus its findings to the next role.
+The council is a sequential engineering workflow for using six AI services efficiently without allowing them to change the product direction or approve their own work. It is not a democracy and does not use majority voting. Each model contributes its assigned expertise; evidence, repeatable tests and explicit owner decisions determine outcomes.
 
-The council is not a democracy. A majority vote does not determine architecture or product direction. Decisions are based on evidence, tests and trade-offs. The project owner and primary ChatGPT collaboration conduct the final review; the owner has ultimate approval authority. Claude contributes the independent technical challenge and joint recommendation, not a separate approval.
+The six services do not automatically share sessions. The owner or coordinator must relay each handover. No model may claim another model has agreed unless that model's actual response was supplied and considered.
 
-### Non-negotiable rules
+### Binding rules
 
-- The owner approves scope and consequential technical decisions.
-- Qwen is the primary implementer for approved tasks.
-- ChatGPT and Claude jointly recommend technical direction; neither can approve on the owner's behalf.
-- DeepSeek verifies implementation; Qwen does not self-certify.
-- Gemini reviews visual outputs when a task produces images, masks or UI changes.
-- No two AIs edit the same working tree concurrently unless the owner explicitly establishes separate branches/worktrees and assigns integration responsibility.
-- Each handoff must contain the task, current state, decisions, changed files (if any), evidence and unresolved items.
-- The council must distinguish **proposed**, **approved**, **implemented**, **tested** and **accepted** states.
+- The project owner retains final authority over product direction, scope, architecture, risk acceptance and milestone acceptance.
+- Qwen is the primary implementation engineer for owner-approved tasks.
+- ChatGPT and Claude jointly develop technical recommendations through sequential review. Their original outputs and disagreements must remain visible.
+- DeepSeek independently verifies implementation; Qwen cannot self-certify.
+- Gemini performs visual QA when visual artifacts exist.
+- Grok challenges product assumptions and explores alternatives; its ideas do not enter the roadmap without approval.
+- Every material task must have a task ID, approved scope, acceptance criteria, handover record and outcome.
+- No two AIs may edit the same working tree concurrently. Separate worktrees/branches require explicit assignment and an integration owner.
+- Distinguish **proposed**, **owner-approved**, **implemented**, **tested**, **accepted** and **released**. These states are not interchangeable.
 
----
+## 2. Gate 0 — repository safety and rollback baseline
 
-## 2. Fixed rotation for a substantial feature or milestone
+**Gate 0 is a mandatory prerequisite to code implementation.** Read-only inspection and planning may occur before it. No AI may modify application code, perform broad refactoring, run destructive cleanup or begin a feature implementation until Gate 0 passes.
 
-The default rotation is:
+For the initial project setup, Gate 0 is Task `COUNCIL-2026-002` and is explicitly authorized by the owner's approval dated 2026-12-14.
 
-**ChatGPT → Grok → Claude → ChatGPT synthesis → Owner Gate A → Qwen → DeepSeek → Gemini → Claude review (risk-based) → ChatGPT synthesis → Owner Gate B**
+### Gate 0 checklist
 
-The fixed rotation is sequential. Do not run all models simultaneously on the same task. The owner relays the handover from one service to the next.
+1. Locate and verify the actual project repository. Do not assume the historical path or directory tree is current.
+2. Inspect the existing Git state, current branch, latest commits, remotes, uncommitted changes and `.gitignore`. Do not overwrite or reinitialize an existing repository.
+3. Create a restorable backup before changing Git configuration or staging files. Record its location and what it includes/excludes.
+4. Review untracked and modified files. Never blindly stage everything.
+5. Ensure secrets (`.env`, API keys, credentials), private/client photographs, generated outputs, caches, temporary files, virtual environments and large model weights are excluded unless there is an explicit, justified, owner-approved versioning decision. Track source code, dependency manifests and configuration templates as appropriate.
+6. If the repository has no Git history, initialize Git and create an initial baseline commit after reviewing the staged file list. If Git already exists, preserve its history and create a baseline commit only for intentionally reviewed changes; if it is already clean, tag the verified baseline commit rather than manufacturing a needless commit.
+7. Create an annotated baseline tag, for example `baseline/pre-photo-studio-pivot-2026-12-14`, adjusted if an existing tag or repository convention conflicts.
+8. Create a dedicated task branch for the next task, following `task/<TASK-ID>` naming unless the repository already has an established convention.
+9. Verify the final commit hash, tag target, active branch and clean working-tree status. Do not push to a remote unless separately approved.
+10. Report commands run, files included/excluded, backup location, commit hash, tag, branch and any unresolved concern.
 
-### Stage 0 — Owner defines the need
+**Gate 0 passes only when** a restorable backup is recorded, a verified baseline commit and tag exist, a task branch exists, sensitive/large files have been reviewed, and the working tree is in the reported state. If any condition cannot be met safely, stop and escalate. Never use `git reset --hard`, `git clean -fdx`, force-push or history rewriting as a shortcut.
 
-The owner describes the outcome or problem. ChatGPT clarifies it using existing project context and opens an `ACTIVE_TASK.md` record.
+For every subsequent code task, confirm the baseline still exists and create one isolated branch per task before Qwen edits. A task branch does not replace Gate A approval.
 
-### Stage 1 — ChatGPT: frame the task
+## 3. Standard rotation and owner gates
 
-Deliver:
+For a substantial feature, the default rotation is:
 
-- Problem statement and user value.
-- Scope and explicit non-goals.
-- Existing project components to inspect or reuse.
-- Proposed options and initial recommendation.
-- Risks, unknowns and required research.
-- Acceptance criteria and test evidence required.
-- Exact question for Grok and Claude.
+**ChatGPT task framing → Grok product challenge → Claude independent review → ChatGPT reconciliation (with Claude review verbatim) → Owner Gate A → Gate 0/task-branch check → Qwen implementation → DeepSeek QA → Gemini visual QA (when applicable) → Claude final audit (when triggered) → ChatGPT final synthesis → Owner Gate B.**
 
-Do not write a large implementation at this stage.
+The initial Git baseline is established first as Task `COUNCIL-2026-002`. After that, the Gate 0 check for each task consists of verifying the baseline and creating the task branch.
 
-### Stage 2 — Grok: product and alternative exploration
+### Stage 1 — ChatGPT: task framing
 
-Grok receives the same task brief and is asked to:
+Create or update `ACTIVE_TASK.md`. Include:
 
-- Challenge whether the feature solves a real photographer problem.
-- Identify a simpler or more differentiated alternative.
-- Give up to three practical ideas.
-- Identify the strongest objection and a cheap validation experiment.
+- Problem and intended photographer value.
+- In-scope work and explicit non-goals.
+- Existing components to inspect (mark unverified until inspected).
+- Constraints, alternatives, unknowns and evidence needed.
+- Acceptance criteria and test plan.
+- Initial risk class: Low, Medium or High, with reasons.
+- Exact Grok and Claude review requests.
 
-Grok's ideas are options, not roadmap changes. If it has no meaningful contribution, it must say so briefly.
+Do not start implementation or represent a recommendation as approved.
 
-### Stage 3 — Claude: independent engineering review
+### Stage 2 — Grok: product challenge
 
-Claude receives the original task brief and Grok's note, but should form an independent technical judgment. It reviews:
+Grok receives the same task brief and returns no more than three useful alternatives, the strongest counterargument, any unverified market assumptions and one low-cost validation experiment. Grok cannot change scope or roadmap.
 
-- Feasibility and architecture fit.
-- Model/library options and licensing concerns.
-- Failure modes and data flow.
-- Performance implications on the documented Intel hardware.
-- Scope, maintainability and testability.
+### Stage 3 — Claude: independent technical review
 
-Claude should state whether it agrees with ChatGPT's initial recommendation, disagrees or proposes an alternative. It must give reasons and evidence needs.
+Claude receives the original task brief and Grok note. It forms an independent assessment covering feasibility, architecture fit, model/library choices, performance, licensing, privacy, failure modes and testability. Claude must identify findings with severity, supporting evidence, proposed fix and rationale. Claude must not merely paraphrase ChatGPT.
 
-### Stage 4 — ChatGPT + Claude technical reconciliation
+### Stage 4 — ChatGPT/Claude reconciliation and transparency packet
 
-ChatGPT receives Claude's actual review and Grok's note. It prepares a reconciliation that includes:
+ChatGPT receives Claude's actual review, not a summary alone. The Gate A packet must preserve:
 
-- Areas of agreement.
-- Areas of disagreement.
-- Which claims can be verified through documentation, code inspection or experiments.
-- Recommended option and why.
-- Alternatives rejected and reasons.
-- Risks that remain.
-- Exact approval request for the owner.
+1. Claude's full original review verbatim (unaltered; attach or paste the actual response).
+2. ChatGPT's reconciliation, clearly separated from Claude's words.
+3. Areas of agreement and disagreement, with disputed claims stated precisely.
+4. Which claims need documentation, repository inspection or experiments.
+5. Claude's response to the reconciliation if Claude disputes a material interpretation. One rebuttal round is the default; unresolved issues are shown to the owner rather than debated indefinitely.
+6. Risk classification, proposed fixes, unresolved items and the explicit approval request.
 
-Do not describe this as direct ChatGPT–Claude communication. It is a documented sequential review.
+A paraphrase is not a substitute for the original review. No AI may silently omit, soften or downgrade a finding. Any **High** finding from Claude or DeepSeek must be shown to the owner in its original wording/evidence. Only the owner may lower a High finding, and the reason must be recorded in `DECISION_LOG.md` or the task record.
 
-### Stage 5 — Owner Gate A: approve design before implementation
+### Gate A — owner design approval
 
-The owner approves, rejects or requests revision of:
+Before substantial implementation, the owner approves or rejects:
 
-- Feature scope.
-- Architecture/model/library choices with material consequences.
-- New dependencies or large model downloads.
-- Data/privacy implications.
-- Acceptance criteria.
+- Task scope and non-goals.
+- Architecture, model, runtime and library choices with material consequences.
+- New dependencies and model downloads, including the required four-part licence note.
+- Data flows, privacy controls and external services.
+- Risk level and any High findings or explicit risk acceptance.
+- Acceptance criteria, tests and benchmark method.
 
-**Qwen must not begin substantial implementation until Gate A is approved.** Small reversible investigation or a prototype explicitly requested by the owner may proceed without treating it as production approval.
+If licensing, privacy or other required evidence is unknown, the relevant dependency/model/data flow is not approved. Qwen may perform only the specific safe investigation the owner authorizes; no production integration proceeds.
 
-### Stage 6 — Qwen: implement
+### Gate 0/task branch check before Qwen edits
 
-Qwen receives the approved design, acceptance criteria, current repository state and relevant files. It must:
+Verify that the Gate 0 baseline and tag exist, the working tree is safe, and a dedicated branch for the task is active. If not, stop and complete Gate 0. No code edits before this check.
 
-- Inspect before editing.
-- Implement only the approved scope.
-- Preserve existing behaviour unless a change is approved.
-- Add tests and documentation.
-- Record files changed and commands actually run.
-- Produce an implementation handover for DeepSeek.
+### Stage 5 — Qwen: implementation
 
-If a material issue requires changing the approved design, Qwen pauses and raises a change request instead of silently improvising.
+Qwen implements only the approved scope. It must inspect the repository before editing, preserve existing behaviour unless explicitly changed, add tests and documentation, report exact files/commands/results and raise a change request if the approved plan proves inadequate. Qwen must not silently add dependencies, download models, alter data flows or broaden scope.
 
-### Stage 7 — DeepSeek: technical QA
+### Stage 6 — DeepSeek: independent technical QA
 
-DeepSeek receives the approved acceptance criteria, Qwen's handover, changed files and test results. It independently checks:
+DeepSeek verifies acceptance criteria, normal and edge cases, error handling, image integrity, regressions and performance claims where applicable. It returns a severity-ranked report with exact test methods, evidence and reproduction steps. DeepSeek may raise a risk class or defect severity; it cannot lower a High finding on its own.
 
-- Functional behaviour and edge cases.
-- Error handling and failure recovery.
-- Image integrity and metadata where applicable.
-- Regression risks and test completeness.
-- Resource use and performance evidence where applicable.
+#### Correction-round limit
 
-DeepSeek returns a severity-ranked QA report. If defects are found, Qwen receives the reproduction steps and makes a focused correction, then DeepSeek retests. This correction loop continues until the agreed criteria pass or the task is marked blocked/partially complete.
+The Qwen → DeepSeek correction loop is limited to **two correction rounds per task** after the initial implementation. Each round must have a focused defect list and a retest result. If acceptance criteria still fail after two rounds, stop the loop and escalate to the owner with evidence, options and remaining risk. Do not continue consuming tokens in an unbounded cycle or silently expand scope.
 
-### Stage 8 — Gemini: visual QA
+### Stage 7 — Gemini: visual QA
 
-Gemini inspects actual output images, masks, previews or UI screenshots when the task has a visual result.
+For image, mask, preview or UI tasks, Gemini evaluates supplied permission-cleared samples and reports visible findings with sample identifiers, severity and confidence. For non-visual tasks, record **N/A — no meaningful visual artifact** and explain briefly. Gemini does not certify code correctness, privacy terms or performance from visual evidence.
 
-For a non-visual task, Gemini must return **N/A — no meaningful visual artifact** with a short reason. This preserves the rotational record without wasting tokens on irrelevant image review.
+### Stage 8 — Claude final audit (fixed triggers)
 
-For image/retouching work, provide representative originals and outputs with permission. Gemini reports visible defects, not code correctness.
+Claude final audit is **mandatory** whenever one or more triggers below applies. It is not left to an AI's informal judgment. If no trigger applies, Claude may be marked N/A with the relevant checklist recorded.
 
-### Stage 9 — Claude: risk-based final audit
-
-Claude performs a focused final review for substantial changes, model integrations, architecture changes, image-processing algorithms, security/privacy changes or new dependencies. For a trivial low-risk patch, record this stage as **N/A — low-risk change**, with a reason.
-
-### Stage 10 — ChatGPT: final synthesis and owner handover
-
-ChatGPT combines Qwen's implementation record, DeepSeek's QA report, Gemini's visual report and Claude's audit. It identifies any disagreement and recommends one of:
-
-- Accept for owner review.
-- Return to implementation.
-- Partially accept with documented limitations.
-- Block pending a decision or missing evidence.
-
-### Stage 11 — Owner Gate B: accept the result
-
-The owner decides whether the work is accepted, needs correction, or remains incomplete. No AI may mark a milestone owner-accepted without that approval.
-
-After acceptance, update `CURRENT_STATE.md` and append the decision/result to `DECISION_LOG.md`.
-
----
-
-## 3. Lightweight tasks and rotation discipline
-
-The owner selected a rotational process, but not every small task deserves full-length reports from six models. Preserve the role order while scaling the depth of each handoff:
-
-| Task size | Rotation treatment |
+| Fixed audit trigger | Examples |
 |---|---|
-| Major feature, model integration, architecture change | Full rotation and both owner approval gates. |
-| Medium change across several modules | ChatGPT brief → Grok short challenge → Claude review → owner approval → Qwen → DeepSeek → Gemini if visual → ChatGPT result. Claude final audit if risk warrants. |
-| Small isolated bug fix | ChatGPT or owner provides concise task → Qwen → DeepSeek → Gemini N/A if non-visual → ChatGPT result. Grok and Claude receive explicit N/A entries unless the fix exposes a design risk. |
-| Research-only task | ChatGPT frame → Grok alternatives → Claude technical review → ChatGPT synthesis → owner decision. No Qwen implementation until separately approved. |
+| Image-processing algorithm or pixel-output change | Retouching, segmentation, masks, colour processing, background removal, alpha, resize, sharpening, blur, inpainting, rendering, compression or output metadata behaviour |
+| Model/runtime/dependency change | Adding/replacing a model, weights, inference backend, runtime, significant package dependency or model-loading path |
+| RAW and colour pipeline change | RAW decoding, demosaicing, colour profiles, bit depth, working colour space, export profiles or format conversion |
+| Batch/data integrity/performance change | Queueing, concurrency, caching, retries, file association, project storage or export orchestration where data loss, corruption or materially different performance is possible |
+| External data flow or privacy change | Network calls, cloud APIs, telemetry, uploads, remote storage or any movement of image/client data outside the local application |
+| Security, identity or access change | Credentials, secrets, authentication, update mechanism, permissions or local data protection |
+| Persistence or architecture change | Database/schema migration, broad refactor, destructive data migration, removing existing functionality or changing core module boundaries |
+| Commercial distribution/licensing change | Installer/packaging, redistribution, model bundling, licence obligations or commercial-use claims |
 
-A stage may be marked **N/A** only when its role is genuinely irrelevant or the task is low-risk. State the reason. Do not silently skip an AI and pretend the rotation occurred.
+The risk class and audit trigger are separate. For example, a contained image-processing function may be Medium risk but still triggers Claude's final audit. ChatGPT assigns the initial risk class in the task brief. Any reviewer may raise it. **Only the owner may lower it**, with the rationale recorded.
 
----
+### Stage 9 — ChatGPT final synthesis
 
-## 4. Task risk levels and approval requirements
+ChatGPT combines Qwen's implementation handover, DeepSeek's QA, Gemini's visual report and Claude's audit. Include original high-severity findings and do not hide disagreements. Recommend: Accept for owner review / Return to Qwen / Partially complete / Blocked.
 
-### Low risk
+### Gate B — owner acceptance
 
-Examples: typo fix, isolated UI label change, unit test addition, documentation correction.
+The owner decides whether the task is accepted, returned, partially accepted with limitations or blocked. No AI may mark a milestone accepted or released without explicit owner approval. After the decision, update `CURRENT_STATE.md`, `ACTIVE_TASK.md` and `DECISION_LOG.md` as appropriate.
 
-- Owner or ChatGPT may assign directly to Qwen.
-- DeepSeek verifies the change where code is affected.
-- No design gate needed if the task is clearly scoped and reversible.
+## 4. Privacy and external AI use
 
-### Medium risk
+The default is local-first. Until a provider's current plan-specific data terms have been verified and logged:
 
-Examples: new editing control, service module, image-processing function, batch workflow change.
+- Use only synthetic or owner-owned test photographs for external AI image review.
+- Strip EXIF, GPS, IPTC, XMP and other identifying metadata before any approved external image upload.
+- Do not send client photographs to any external AI provider.
+- Client photographs may be used in the local application only where the photographer has the appropriate permission and the project owner authorizes the test.
 
-- Use the defined rotational review in compact form.
-- Owner approves approach before implementation.
-- DeepSeek tests; Gemini reviews when visual output changes.
+Client photographs remain blocked from third-party AI services until **both** conditions are met: (1) current terms for that exact provider and plan are checked and logged (including retention, training use, human review, deletion controls and relevant settings), and (2) written permission/consent covering that external processing exists. The owner must also explicitly authorize the specific use. A free tier must not be assumed private or excluded from training by default.
 
-### High risk
+Record provider, plan/tier, terms URL, verification date, relevant settings and approval status in the task privacy note. Do not put private images or personal information into shared handover documents.
 
-Examples: changing the model/inference backend, schema/database migration, major architecture changes, RAW workflow, client-data handling, cloud dependency, commercial model integration, deletion or migration of existing functionality.
+## 5. Licensing gate for dependencies and models
 
-- Full rotation is mandatory.
-- Gate A approval is mandatory.
-- Claude performs a final audit.
-- DeepSeek tests with explicit rollback/failure cases.
-- Gate B approval is mandatory before release/merge/distribution.
+Before Gate A approves a new dependency or model download, attach a four-part licence note:
 
----
+1. **Code licence:** repository/package licence, version and obligations.
+2. **Weights licence:** exact pretrained-weight licence and restrictions.
+3. **Dataset provenance/licence:** known training-data source, licence/consent basis and any restrictions or unknowns.
+4. **Redistribution/commercial use:** whether the application may bundle, distribute, modify or commercially use the code and weights, including attribution, source disclosure, field-of-use and downstream restrictions.
 
-## 5. Handoff packet standard
+Record source URLs, version/commit, date checked and status (`Confirmed`, `Restricted`, or `Unknown`). `Unknown` is not approval. Do not download/integrate a model or dependency for the product until the required licence note is complete and the owner approves it. Do not infer weight or dataset rights from the code repository's licence.
 
-Every AI-to-AI handoff must contain these fields:
+## 6. Risk classification and fixed audit logic
+
+### Risk classes
+
+- **Low:** documentation, labels or isolated presentation-only changes with no behavioural, data, dependency, security or image-output impact.
+- **Medium:** bounded code/features with limited blast radius and no High trigger. A contained image-processing function may be Medium but still requires Claude audit under the fixed trigger table.
+- **High:** architectural or inference-backend changes; model/dependency integration; RAW/colour pipeline changes; schema/data migrations; destructive changes; client-data/external processing; security/credential changes; commercial distribution/licensing issues; or any task where failure could corrupt or expose user/client data.
+
+ChatGPT assigns the initial class; any council reviewer may raise it; only the owner may lower it. Record every change to classification and the reason. A High class requires full rotation, Gate A, Gate 0/task-branch verification, mandatory Claude audit, explicit QA and Gate B.
+
+### Mandatory review vs. risk class
+
+A fixed audit trigger always requires Claude's audit, even when the overall task class is Medium. This removes the earlier ambiguity about image-processing functions versus image-processing algorithms.
+
+## 7. Benchmark protocol
+
+Any performance claim must be supported by a reproducible benchmark using:
+
+- The same fixed, permission-cleared image set and identical image dimensions/settings for compared configurations.
+- Exact hardware, OS, Python/package versions, model/version, backend, device, precision and preprocessing/postprocessing settings.
+- One separately reported cold-start measurement (including model-load time where applicable).
+- Three measured warm runs on the same dataset after any stated warm-up. Report all three and the median; do not report only the best run.
+- Total time, per-image time/throughput and peak process RAM. Report GPU memory only if a reliable measurement is available; otherwise state that it was not measured.
+- Any failures, skipped images, thermal/power conditions or deviations from the protocol.
+
+The recorded historical BiRefNet timings are not comparable proof by themselves. Re-run the baseline under the same protocol before claiming a speedup or extrapolating to new models. Target-machine benchmarks must identify the Intel Core i5-1145G7, 16 GB RAM and Iris Xe when that remains the active hardware.
+
+## 8. Lightweight tasks and rotational discipline
+
+| Task | Required path |
+|---|---|
+| Major feature/model/architecture change | Full rotation, Gate A, Gate 0/branch check, fixed Claude audit when triggered, Gate B |
+| Medium multi-module change | ChatGPT → Grok → Claude → reconciliation → owner approval → Gate 0/branch check → Qwen → DeepSeek → Gemini if visual → Claude if trigger applies → ChatGPT → owner |
+| Small isolated non-risky fix | Concise task brief → Gate 0/branch check → Qwen → DeepSeek → Gemini N/A if non-visual → ChatGPT; mark Grok/Claude N/A with reason if no trigger |
+| Research-only task | ChatGPT → Grok → Claude → reconciliation → owner decision; no implementation |
+| Privacy/licensing/model evaluation | Full relevant review; privacy and four-part licence notes before external sharing/download/integration |
+
+A stage may be marked N/A only with a reason. Do not create empty reviews merely to satisfy a checklist.
+
+## 9. Disagreement, source of truth and token discipline
+
+- Do not use majority vote.
+- Preserve original Claude and DeepSeek findings where severity is High; attach exact evidence in Gate A/final packets.
+- Separate facts, assumptions, preferences and proposals.
+- Test disputable technical claims when feasible.
+- Source-of-truth order: latest explicit owner decision; approved `DECISION_LOG.md`; project charter; verified `CURRENT_STATE.md`; approved `ACTIVE_TASK.md`; AI recommendations.
+- Use task-specific excerpts, not the entire project history, for routine work.
+- The owner relays outputs between AI services; no automatic cross-provider communication is assumed.
+
+## 10. Required task handover
 
 ```text
 PROJECT: AI Photography Studio
-TASK ID:
-TASK TITLE:
+TASK ID / TITLE:
 CURRENT MILESTONE:
-TASK STATUS: Proposed / Approved / In progress / Implemented / QA failed / QA passed / Accepted / Blocked
+STATUS:
 OWNER-APPROVED SCOPE:
-RELEVANT PROJECT FACTS:
-FILES TO INSPECT OR CHANGED FILES:
-PREVIOUS AI'S FINDINGS:
-DECISIONS ALREADY APPROVED:
-OPEN QUESTIONS / RISKS:
-NEXT AI ROLE:
-EXACT REQUEST TO NEXT AI:
-REQUIRED OUTPUT FORMAT:
+RISK CLASS (Low / Medium / High) AND REASON:
+AUDIT TRIGGERS PRESENT / ABSENT:
+GATE 0 STATUS (backup, baseline commit/tag, task branch, clean/known worktree):
+GATE A STATUS:
+FOUR-PART LICENCE NOTE (if applicable):
+PRIVACY / DATA-FLOW NOTE (if applicable):
+FILES / SOURCES INSPECTED OR CHANGED:
+TESTS / BENCHMARKS / EVIDENCE:
+CLAUDE ORIGINAL REVIEW (verbatim attachment/reference):
+CHATGPT RECONCILIATION:
+HIGH-SEVERITY FINDINGS AND OWNER VISIBILITY:
+CORRECTION ROUND (0 / 1 / 2):
+UNRESOLVED ISSUES:
+DECISIONS REQUIRED FROM OWNER:
+NEXT ROLE:
+EXACT REQUEST TO NEXT ROLE:
 ```
 
-Relay only the needed context. Do not make every model read the entire discussion history. The charter is stable context; `CURRENT_STATE.md` is the changing implementation snapshot; `ACTIVE_TASK.md` is the task-specific context.
+## 11. Release evidence
 
----
-
-## 6. Source-of-truth hierarchy
-
-When documents or AI outputs disagree, use this order:
-
-1. Latest explicit owner decision.
-2. `DECISION_LOG.md` entries marked **APPROVED**.
-3. `AI_PHOTOGRAPHY_STUDIO_PROJECT_CHARTER.md`.
-4. `CURRENT_STATE.md` for verified implementation status.
-5. `ACTIVE_TASK.md` for the current approved task scope.
-6. AI recommendations, research notes and unapproved proposals.
-
-An AI suggestion is never an approved decision solely because it appears in a handover.
-
-If the charter is stale compared with the actual repository, report the discrepancy and ask for or propose an owner-approved update. Do not silently rewrite historical facts.
-
----
-
-## 7. Disagreement protocol
-
-Do not resolve disagreements by counting how many models support each option.
-
-For every material disagreement:
-
-1. State the disputed claim precisely.
-2. Separate factual questions from preferences and assumptions.
-3. Request supporting evidence or a reproducible test.
-4. Prefer an experiment on the target hardware/test set when feasible.
-5. Compare quality, performance, complexity, licensing, privacy and maintainability.
-6. ChatGPT synthesizes the evidence with Claude's independent position.
-7. The owner decides if the trade-off remains material.
-
-Use this format:
-
-| Question | Position A | Position B | Evidence needed | Recommended resolution |
-|---|---|---|---|---|
-
----
-
-## 8. Token and context budget rules
-
-- Do not repeat the full project charter in every handoff.
-- Use the same task ID across all AI sessions for one task.
-- Pass changed files or focused excerpts, not entire source trees, unless needed.
-- Ask each AI one role-specific question; avoid generic prompts like “review everything.”
-- Ask Grok for concise ideas, Claude for high-value review, Qwen for implementation, DeepSeek for tests and Gemini for visuals.
-- Do not ask multiple AIs to independently implement the same feature.
-- Do not send large client photo sets to multiple external AI services. Select a small, permission-cleared visual sample and respect the privacy policy.
-- Ask the AI to state what it could not inspect or execute.
-
----
-
-## 9. Minimum release evidence
-
-Before a change is recommended for acceptance, the handover should identify:
-
-- Exact code changes.
-- Exact test commands and outcomes.
-- Any unrun tests and why.
-- Representative visual evidence if image output is affected.
-- Performance measurements if performance is claimed.
-- Model/library versions and licence status if new components are introduced.
-- Known limitations and rollback/recovery notes for material changes.
-- Open decisions requiring owner input.
-
-A valid file output does not prove professional image quality. A successful unit test does not prove user acceptance. Keep those claims separate.
+Before the owner is asked to accept work, include exact code changes, commands and test results, unrun tests, visual evidence where relevant, reproducible performance measurements where claimed, licence/privacy records where applicable, rollback notes, unresolved High findings and the correction-round count. A passing unit test does not prove professional image quality; visual inspection does not prove code correctness, licence rights or performance.

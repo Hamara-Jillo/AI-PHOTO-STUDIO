@@ -1,84 +1,72 @@
 # AI Photography Studio — AI Council Setup
 
-**Status:** Council configuration selected by the owner; detailed operating protocol prepared for approval.  
-**Date:** 13 December 2026
+**Status:** Owner-approved operating framework (2026-12-14).  
+**Immediate active task:** `COUNCIL-2026-002` — establish the Git baseline.
 
-## 1. What this pack is
+## 1. Purpose
 
-This pack establishes a rotational AI Engineering Council for the AI Photography Studio project. It is designed to use the owner's available free AI subscriptions efficiently while keeping product, architecture and release decisions under human control.
+This pack defines a rotational AI Engineering Council using the owner's available AI subscriptions while preserving human decision authority, repository safety, privacy, licensing checks and independent QA.
 
-The pack supplements the project charter. It does not replace the charter or authorize a change to the product mission.
+## 2. Owner-approved council configuration
 
-## 2. Owner-selected council configuration
-
-The following choices have been explicitly selected by the owner:
-
-- **Collaboration:** Rotational. Work moves through assigned AI roles in a defined sequence rather than asking every model to solve the same task independently.
+- **Collaboration:** Rotational, with task-specific handovers.
 - **Primary implementation:** Qwen.
-- **Technical coordination:** ChatGPT and Claude jointly develop and challenge technical recommendations.
-- **Shared memory:** Maintain a current-state handover and decision log.
-- **Final review partnership:** The project owner and primary ChatGPT collaboration evaluate the council output and make the final recommendation. The owner retains ultimate approval authority. Claude contributes the joint technical recommendation but is not an independent approver.
+- **Joint technical recommendations:** ChatGPT + Claude through sequential review and reconciliation; original Claude findings remain visible.
+- **QA:** DeepSeek independently verifies implementation; Gemini reviews visual artifacts; Claude performs a final audit when fixed triggers apply; Grok challenges product assumptions.
+- **Shared memory:** `CURRENT_STATE.md`, `ACTIVE_TASK.md`, `DECISION_LOG.md` and handover templates.
+- **Final authority:** The project owner. A model recommendation or majority view is never owner approval.
 
-The exact gates, review sequence and document templates in this pack are the proposed operating details and are presented for the owner's approval.
+## 3. Approved governance controls
 
-## 3. Files in this pack
+1. **Gate 0:** Backup, verified Git baseline commit/tag, reviewed `.gitignore` and one task branch before code edits.
+2. **Gate A:** Owner approves scope, architecture, dependencies/models, privacy, risk and acceptance criteria. New dependencies/model downloads require a four-part licence note before approval.
+3. **Implementation:** Qwen works only within the approved scope.
+4. **QA/audit:** DeepSeek tests; Gemini performs visual review where applicable; Claude performs final audit when fixed triggers apply. Qwen–DeepSeek correction loop is capped at two rounds.
+5. **Gate B:** Owner decides accept, return, partial accept or block.
+
+Risk classification is separate from audit triggers. ChatGPT assigns the initial risk; any reviewer can raise it; only the owner can lower it. See `AI_COUNCIL_ORCHESTRATION.md` for the deterministic audit trigger list.
+
+## 4. Privacy rule
+
+Use synthetic or owner-owned test photographs for external AI image review until exact provider/plan terms have been verified and logged. Strip EXIF, GPS, IPTC, XMP and identifying metadata before any approved upload. Client photos remain blocked from third-party AI until current provider/plan terms are checked and logged, written permission/consent exists and the owner authorizes that specific use. Do not assume a free tier is private or excludes training.
+
+## 5. Files in this pack
 
 | File | Purpose |
 |---|---|
-| `AI_PHOTOGRAPHY_STUDIO_PROJECT_CHARTER.md` | Mission, product scope, current handover facts, roadmap and technical constraints. |
-| `AI_SESSION_INSTRUCTIONS.md` | Rules that apply to every AI session. |
-| `AI_COUNCIL_ROLES.md` | Responsibilities, boundaries and efficient use of each AI. |
-| `AI_COUNCIL_ORCHESTRATION.md` | Rotational workflow, approval gates, handoffs and conflict resolution. |
-| `AI_COUNCIL_PROMPTS.md` | Copy-and-paste prompts for starting and handing off work to each model. |
-| `AI_COUNCIL_LOG_TEMPLATES.md` | Templates for active tasks, current state, decisions and completion handovers. |
-| `CURRENT_STATE.md` | Initial status snapshot; clearly flags facts that still need repository verification. |
-| `ACTIVE_TASK.md` | The current council-setup task, awaiting owner review. |
-| `DECISION_LOG.md` | Initial owner-selected council configuration and append-only decision records. |
+| `AI_PHOTOGRAPHY_STUDIO_PROJECT_CHARTER.md` | Mission, scope, roadmap, technical constraints and product handover. |
+| `AI_SESSION_INSTRUCTIONS.md` | Binding global rules for every AI session. |
+| `AI_COUNCIL_ROLES.md` | Individual model responsibilities and boundaries. |
+| `AI_COUNCIL_ORCHESTRATION.md` | Gates, rotational sequence, audit triggers and operating rules. |
+| `AI_COUNCIL_PROMPTS.md` | Copy-ready prompts for each role. |
+| `AI_COUNCIL_LOG_TEMPLATES.md` | Task, review, QA, handover and decision templates. |
+| `CURRENT_STATE.md` | Verified status and blockers; update after work. |
+| `ACTIVE_TASK.md` | Current approved assignment. |
+| `DECISION_LOG.md` | Append-only owner-approved decisions. |
+| `GOVERNANCE_REVIEW_REGISTER.md` | Claude's six relayed findings, approvals and implementation mapping. |
 
-## 4. Suggested installation into the project
+## 6. Installation
 
-Create or use this folder in the project root:
+Copy these files into the project's `AI_CONTEXT/` directory. Keep source code, model files and project images outside this folder. Commit council documents to Git only after Gate 0 file review; do not commit secrets, private photographs, large model weights or generated output by default.
 
-```text
-AI_CONTEXT/
-├── AI_PHOTOGRAPHY_STUDIO_PROJECT_CHARTER.md
-├── AI_SESSION_INSTRUCTIONS.md
-├── AI_COUNCIL_ROLES.md
-├── AI_COUNCIL_ORCHESTRATION.md
-├── AI_COUNCIL_PROMPTS.md
-├── AI_COUNCIL_LOG_TEMPLATES.md
-├── CURRENT_STATE.md
-├── ACTIVE_TASK.md
-└── DECISION_LOG.md
-```
+## 7. Token-efficient session startup
 
-Copy the six governance/context documents from this pack into `AI_CONTEXT/`. The pack includes starter copies of `CURRENT_STATE.md`, `ACTIVE_TASK.md` and `DECISION_LOG.md`. Review and maintain these files as work proceeds; use the templates in `AI_COUNCIL_LOG_TEMPLATES.md` when creating future task records.
+Do not send every document to every model for every task.
 
-Keep the actual source code outside `AI_CONTEXT/`. The council documents describe how to work on the source code; they are not a replacement for Git, backups or tests.
+For a new session, provide:
 
-## 5. Token-efficient startup
+- `AI_SESSION_INSTRUCTIONS.md`.
+- The assigned role from `AI_COUNCIL_ROLES.md`.
+- The current task packet from `ACTIVE_TASK.md`.
+- Relevant approved decisions and a concise `CURRENT_STATE.md` excerpt.
+- The original handover from the previous AI.
 
-Do not attach every document to every small task. At the beginning of a new AI session, provide:
+For major architecture/model work, also provide the relevant charter section and orchestration rules. Preserve Claude's verbatim review in any Gate A packet. Pass only permission-cleared images to Gemini or other external services.
 
-1. `AI_SESSION_INSTRUCTIONS.md`
-2. The assigned AI's role section from `AI_COUNCIL_ROLES.md` (or the full file if convenient)
-3. The relevant task packet from `ACTIVE_TASK.md`
-4. Only the specific current-state excerpt or source files needed for the task
+## 8. Immediate next step
 
-For a new milestone or a major architectural task, also provide the project charter and the orchestration protocol.
+Qwen must complete `COUNCIL-2026-002`: inspect the actual repository, create a restorable backup, establish or verify the baseline commit and annotated tag, create a dedicated task branch, verify `.gitignore` and report evidence. DeepSeek checks the report. The owner decides Gate B. The Facial Intelligence POC remains queued and must receive its own Gate A approval after Gate 0 passes.
 
-## 6. Important limitation
+## 9. Limitations
 
-The six AI services do not automatically share memory or communicate with one another. The owner (or a designated coordinator session) must relay each model's handover to the next model. Never claim that one AI has directly consulted another unless the relevant output was actually provided in that session.
-
-## 7. Approval checklist
-
-Before adopting this pack as the permanent workflow, the owner should approve or amend:
-
-- [ ] The role assignments in `AI_COUNCIL_ROLES.md`.
-- [ ] The fixed handoff order and approval gates in `AI_COUNCIL_ORCHESTRATION.md`.
-- [ ] The rule that Qwen is the sole primary implementer unless explicitly reassigned.
-- [ ] The task handover and decision-log requirements.
-- [ ] The prompt templates and level of detail expected from each AI.
-
-The owner may approve the pack as a whole or request changes to individual sections.
+The six AI platforms do not automatically share memory or communicate. The owner/coordinator relays handovers. This pack is a human-operated workflow, not an automated multi-agent runtime. Free-tier capabilities and terms may change; verify them when relevant.
