@@ -1,0 +1,9 @@
+transformers
+timm
+safetensors
+Pillow
+opencv-python
+numpy
+gradio
+tqdm
+huggingface_hub

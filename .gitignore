@@ -1,0 +1,11 @@
+@"
+.venv/
+__pycache__/
+downloads/
+input/
+output/
+temp/
+logs/
+models/
+quality_reports/
+"@ | Out-File -FilePath .gitignore -Encoding utf8
