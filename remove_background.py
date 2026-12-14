@@ -34,10 +34,6 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"🧠 Initializing AI model ({args.backend})...")
-    model = load_engine(args.backend)
-    remover = BackgroundRemover(model)
-    
-
     if not input_path.exists():
         print(f"❌ Error: Input path '{input_path}' does not exist.")
         sys.exit(1)
@@ -67,13 +63,8 @@ def main():
     print("🧠 Initializing AI model (this may take a moment on first run)...")
 
     # 3. CRITICAL: Load model ONCE outside the loop to avoid massive overhead
-    if args.backend == "pytorch":
-        from engine.model import BackgroundRemovalModel
-        model = BackgroundRemovalModel().get_model()
-    elif args.backend.startswith("openvino"):
-        from engine.openvino_inference import OpenVINOBackgroundModel
-        device = "GPU" if "gpu" in args.backend else "CPU"
-        ov_model = OpenVINOBackgroundModel(device=device)
+    model = load_engine(args.backend)
+    if args.backend.startswith("openvino"):
 
         class OVWrapper(torch.nn.Module):
             def __init__(self, ov):
@@ -86,9 +77,7 @@ def main():
             def eval(self):
                 return self
 
-        model = OVWrapper(ov_model)
-    else:
-        raise ValueError(args.backend)
+        model = OVWrapper(model)
 
     remover = BackgroundRemover(model)
 
