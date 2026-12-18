@@ -208,3 +208,43 @@ Approved decisions:
 - A verified restorable backup, annotated baseline tag, dedicated task branch and independent Gate 0 verification.
 - Clean-install reproducibility and dependency compatibility outside the current environment.
 - Any Facial Intelligence implementation or validated face-analysis capability.
+
+
+---
+
+## Latest Gate 0 progress update — 2026-12-19
+
+**This dated section is the authoritative progress snapshot and supersedes older status statements above where they conflict.** It records evidence supplied by the owner in the continuing Windows PowerShell session; ChatGPT has not independently accessed the Windows filesystem.
+
+### Repository and local Git evidence
+
+- Repository: `Hamara-Jillo/AI-PHOTO-STUDIO`.
+- Latest supplied synchronized commit: `3224a0df23b4192faa12200026eb757954806a29` (`3224a0d`); local `main`, `origin/main` and `council/2026-002-git-baseline` were reported fast-forwarded to this commit.
+- Annotated tag `baseline-20261216` remains at `9bd62a35f0d60733afb61bf9991474a2e06aec5e`, preserving the earlier baseline.
+- The pre-existing Git bundle at `backup\baseline-20261216\repo.bundle` was reported as verified, with SHA-256 `BB5A2EB28256C8ADA92AC6C23C565BAE40AB59764FF51BCA9AE54124CF817E6D`. The bundle contains complete Git history; it is not a backup of ignored working assets.
+- The latest reported local status was `M .gitignore` and `?? backup/` on `council/2026-002-git-baseline`. No commit or push of these changes was reported.
+- The `.gitignore` correction was locally verified with `git check-ignore`; `.env.example` is intentionally not ignored.
+
+### External USB backup — destination checked, copy pending
+
+- D: and E: are partitions on the same physical USB device, reported as `VendorCo ProductCode`, BusType USB, Healthy.
+- D: is the NTFS `VENTOY` partition: 15,694,032,896 bytes total and 8,243,707,904 bytes free at inspection.
+- E: is the small FAT `VTOYEFI` partition and is not a backup destination.
+- Existing personal files and folders were found at the D: root. They must remain untouched; no formatting, repartitioning, mirroring or deletion is authorized.
+- The proposed destination `D:\AI-PHOTO-STUDIO-BACKUP` was confirmed absent.
+- A recursive project inventory reported 49,835 files and 5.28 GiB total. A full copy would leave approximately 2.39 GiB free on D: based on the contemporaneous volume reading.
+- **No Robocopy execution result, completed external copy, destination inventory or SHA-256 comparison has been supplied.** The USB backup is therefore pending, not verified.
+- The next operation is the previously supplied non-destructive Robocopy copy into a dated project subfolder, followed by review of Robocopy's exit code and summary, then file-count/size and SHA-256 verification. Do not use `/MIR` or `/PURGE`.
+
+### Gate 0 disposition
+
+**Gate 0 remains OPEN / NOT ACCEPTED.** The external USB backup is not yet complete or verified. The final local Git review, independent DeepSeek verification and owner Gate B acceptance are also outstanding. Do not start implementation or claim Gate 0 acceptance until all required evidence is reviewed and the owner accepts it.
+
+### Immediate next steps
+
+1. Complete the non-destructive copy to the D: Ventoy data partition without touching existing files.
+2. Verify copied file counts, sizes and SHA-256 hashes; record any inaccessible or changing files and resolve discrepancies.
+3. Perform the final local Git review, including `git status --short --branch`, `git diff -- .gitignore`, staged/untracked inventory, branch/ref/tag targets and confirmation that no sensitive files are staged.
+4. Obtain DeepSeek's independent verification against the actual evidence; do not fabricate or infer its approval.
+5. Present the consolidated Gate 0 evidence to the owner for Gate B acceptance.
+6. Only after acceptance, proceed with the read-only COUNCIL-2026-005 assessment on the actual Windows checkout. No implementation, dependency installation or model download is authorized by this progress update.
