@@ -5,7 +5,7 @@
 **Created:** 2026-12-14  
 **Owner:** Project owner  
 **Assigned implementer:** Qwen  
-**Current status:** APPROVED TASK — awaiting actual repository inspection/access  
+**Current status:** IN PROGRESS — local Git baseline and USB destination inspection evidenced; external backup copy and final verification pending  
 **Governance authority:** DEC-2026-007 and DEC-2026-008
 
 ## Problem and user value
@@ -101,3 +101,35 @@ Do not fill until actual repository evidence is supplied:
 ## Next task after acceptance
 
 Prepare the Facial Intelligence Proof of Concept task brief. It must undergo the standard council review, include a four-part licence note for any proposed model/dependency/download, and receive a separate Gate A approval before implementation.
+
+
+---
+
+## Progress update — 2026-12-19
+
+This section supersedes the original "awaiting actual repository inspection/access" status above. It records owner-supplied Windows terminal evidence; the coordinator has not independently accessed the Windows filesystem.
+
+### Completed / evidenced
+
+- Correct Windows project directory was identified and used for Git and asset inventory commands.
+- Local Git branch reconciliation was reported complete: local `main`, `origin/main` and `council/2026-002-git-baseline` at `3224a0df23b4192faa12200026eb757954806a29`.
+- Annotated tag `baseline-20261216` points to `9bd62a35f0d60733afb61bf9991474a2e06aec5e`.
+- Existing Git bundle was verified; SHA-256: `BB5A2EB28256C8ADA92AC6C23C565BAE40AB59764FF51BCA9AE54124CF817E6D`.
+- Local `.gitignore` correction was verified with `git check-ignore`; it remains a local modification in the last reported status.
+- USB destination inspection established that D: and E: belong to the same healthy physical USB drive. D: is the NTFS VENTOY partition with 7.68 GiB free; E: is the small EFI partition and must not be used.
+- D: contains existing personal files/projects. The proposed backup folder does not exist.
+- Project inventory: 49,835 files, 5.28 GiB. Estimated free space after a complete copy: 2.39 GiB.
+
+### Still pending — do not mark Gate 0 complete
+
+- External USB copy has **not** been evidenced as run. No Robocopy exit code or summary is available.
+- External copy has not been verified by file count, byte count and SHA-256 comparison.
+- Final local Git working-tree/staging review remains outstanding. Last reported status: modified `.gitignore`, untracked `backup/`.
+- DeepSeek independent verification is pending.
+- Owner Gate B acceptance is pending.
+
+### Next action
+
+Run the approved non-destructive Robocopy operation into a dated folder under `D:\AI-PHOTO-STUDIO-BACKUP\product-bg-remover-20261219`. Preserve all existing USB contents. Do not use `/MIR`, `/PURGE`, formatting, deletion or cleanup commands. After copying, inspect the Robocopy exit code and summary, then perform SHA-256 verification. If the copy fails or the drive runs out of space, stop and report the exact result; do not delete existing USB files to make room.
+
+No remote push, application-source edit, dependency change, model download or feature implementation is authorized by this progress update.
