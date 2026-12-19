@@ -296,3 +296,20 @@ No application edits, package installation, model download, model selection, inf
 **Side effect disclosed:** Matplotlib created `C:\Users\Administrator\AppData\Local\matplotlib\fontlist-v3.11.0.json`; it was left untouched. No project source/dependency/configuration/Git changes were reported.
 
 **Current governance:** Gate 0 closed (DEC-2026-010). COUNCIL-2026-005 local verification accepted with conditions. Gate A NOT READY / NOT APPROVED. No model selection/download, package change, inference/smoke test, benchmark or implementation is authorized.
+
+
+---
+
+## COUNCIL-2026-005 — Owner clarification: synced professional photographs (2026-12-19)
+
+The owner confirms:
+- OneDrive sync is ON for the project location.
+- `input` and `downloads` contain professional photographs intended for AI training.
+
+**Status update:** The previous unknown about sync and broad photo purpose is resolved. Ownership/provenance, client or photographer contractual authority, AI-training rights, facial-analysis permission, identifiable-subject notices/consents/releases, and OneDrive account/tenant sharing and retention controls remain unverified.
+
+**Handling boundary:** Treat all photographs in these folders as restricted and not cleared for Facial Intelligence POC use. Do not send them to external AI services or council agents, and do not use them for facial-analysis smoke tests, annotation, benchmarks or training until the per-image rights/consent review is complete and the owner explicitly authorizes the use. Do not delete, move, rename or bulk-modify the existing folders as a quick fix.
+
+**Next bounded work:** (1) create a per-image provenance/rights/consent manifest; (2) establish the source and contractual rights for each image; (3) verify subject permissions for AI training and facial analysis; (4) review OneDrive account/tenant controls and folder sharing; (5) if needed, propose a separate non-OneDrive POC dataset made from owner-controlled captures with documented subject permission or appropriate synthetic data.
+
+**Gate A:** NOT READY / NOT APPROVED. This clarification does not authorize dataset processing, training, inference, external transfer, model downloads, package changes or implementation. No new DEC entry is created; this records owner-provided facts and constraints, not a new model or architecture decision.
