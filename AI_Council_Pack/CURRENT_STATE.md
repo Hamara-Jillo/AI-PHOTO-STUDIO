@@ -1,9 +1,9 @@
 # Current Project State
 
-**Last updated:** 2026-12-15  
-**Updated by:** ChatGPT — Council Coordinator  
-**Current milestone:** COUNCIL-2026-004 hair decontamination experiments completed with a negative result and parked by owner decision. Facial Intelligence POC baseline assessment brief prepared; Gate 0 remains the prerequisite for implementation.  
-**Overall status:** Backend smoke tests are complete. Two isolated RGB-only hair decontamination experiments failed the no-new-fringing criterion; no production changes were made. The owner has authorized preparation of a read-only Facial Intelligence POC baseline assessment. No POC implementation, dependency installation or model download is authorized.
+**Last updated:** 2026-12-19  
+**Updated by:** ChatGPT — Council Coordinator (owner-supplied local evidence)  
+**Current milestone:** COUNCIL-2026-002 — Git safety baseline established locally; independent DeepSeek review and owner Gate B acceptance remain pending.  
+**Overall status:** Local Git baseline, annotated tag and fresh complete-history recovery bundle are verified. The previously verified external USB project backup remains accepted as evidence. Gate 0 is still OPEN pending independent DeepSeek review and explicit owner acceptance. No Facial Intelligence POC implementation, dependency installation or model download is authorized.
 
 ## Verified repository state
 
@@ -248,3 +248,59 @@ Approved decisions:
 4. Obtain DeepSeek's independent verification against the actual evidence; do not fabricate or infer its approval.
 5. Present the consolidated Gate 0 evidence to the owner for Gate B acceptance.
 6. Only after acceptance, proceed with the read-only COUNCIL-2026-005 assessment on the actual Windows checkout. No implementation, dependency installation or model download is authorized by this progress update.
+
+
+---
+
+## Authoritative Gate 0 progress update — 2026-12-19 (latest)
+
+**This section supersedes earlier Gate 0 status statements in this file, including the earlier 2026-12-19 snapshot, wherever they conflict.** Evidence below was supplied by the owner from the actual Windows PowerShell session. ChatGPT has not independently accessed the Windows filesystem.
+
+### Local repository and baseline
+
+- Project checkout: `C:\Users\Administrator\OneDrive\Documents\Hubby's Stuff\Projects\product-bg-remover`.
+- Active local task branch: `council/2026-002-git-baseline`.
+- Baseline commit: `7dc9edcaf4ca584c2b76fca73fb681de74582ad3` — `Establish verified Git safety baseline`.
+- The baseline commit changes only `.gitignore`.
+- Final supplied `git status --short --branch` output: `## council/2026-002-git-baseline` (clean worktree).
+- Local `main` remains at `3eb162c64b28b901b981c1b076b533d618c1b830`, tracking `origin/main` as of the last local branch check. The task branch baseline commit has not been pushed.
+- Annotated tag `baseline-20261219` exists and resolves to `7dc9edcaf4ca584c2b76fca73fb681de74582ad3`.
+- Earlier annotated tag `baseline-20261216` remains intact and points to `9bd62a35f0d60733afb61bf9991474a2e06aec5e`.
+- The corrected `.gitignore` was reviewed and tested: `.env` is ignored; `.env.example` is intentionally not ignored; virtual environments, caches, generated input/output/temp/log assets, model assets, quality reports and the backup folder are excluded. Earlier filename-pattern checks found no tracked paths matching the inspected sensitive-file or image/model patterns. These checks are not a comprehensive secret scan.
+
+### Fresh Git recovery bundle
+
+- Path: `backup\baseline-20261219\repo.bundle`.
+- Size: 153,981 bytes.
+- SHA-256: `EAD126457BEA5B6F5031BFF14C9595FB38FECADB9782EF20BD498F9D59DEFA59`.
+- `git bundle verify` succeeded and reported: `The bundle records a complete history.`
+- Bundle contains four refs:
+  - `refs/heads/council/2026-002-git-baseline` → `7dc9edcaf4ca584c2b76fca73fb681de74582ad3`
+  - `refs/heads/main` → `3eb162c64b28b901b981c1b076b533d618c1b830`
+  - `refs/tags/baseline-20261219` → annotated tag object `100f8d31b25059956fd6e1cc1722c10e5e095bd5`
+  - `refs/tags/baseline-20261216` → annotated tag object `9020e49518e76595b28410af5eaa8118d6225fdb`
+- The peeled target of `baseline-20261219` was separately verified as the baseline commit above.
+
+### Existing external USB backup
+
+- The full project copy already exists at `D:\AI-PHOTO-STUDIO-BACKUP\product-bg-remover-20261219`.
+- Previously supplied verification covered 49,835 source files (5.28 GiB): zero missing files and zero SHA-256 mismatches.
+- Per the owner's explicit direction, no further USB check or repeat copy is planned for this Gate 0 review.
+
+### Current Gate 0 disposition
+
+**Gate 0 remains OPEN / NOT ACCEPTED.** The local Git baseline, annotated tag, clean worktree and fresh recovery bundle are evidenced; the existing external backup has previously been hash-verified. Remaining items are:
+
+1. DeepSeek independent review of the supplied evidence, including limitations and unverified assumptions.
+2. ChatGPT reconciliation of DeepSeek's original findings against the evidence.
+3. Explicit owner Gate B acceptance.
+
+The earlier filename-pattern checks must not be described as a comprehensive secret scan. The external backup evidence is owner-supplied and is not independently re-run in this review. No implementation, dependency installation, model download, source-code change or task-branch push is authorized.
+
+### Documentation synchronization note
+
+The owner explicitly authorized this progress update on GitHub. Only these council status documents are being updated on the remote default branch; this is not a push of the local task branch or application source. The local checkout's `main` may need a later fetch/fast-forward to incorporate these documentation-only remote commits before further Git work.
+
+### Next action
+
+Submit the independent Gate 0 verification brief to DeepSeek. Preserve its complete original response, then reconcile findings and request the owner's explicit Gate B decision. Only after Gate 0 acceptance may COUNCIL-2026-005 proceed as a read-only Facial Intelligence POC baseline assessment; implementation remains subject to separate Gate A approval.
