@@ -128,3 +128,22 @@ Append new decisions below. Do not reuse IDs. Mark older entries `SUPERSEDED` on
 - **Reason:** Both tested un-mixing variants failed the no-new-fringing criterion. The project should not spend further effort on an unproven correction to the preserved e-commerce module while the next product milestone is Facial Intelligence.
 - **Consequences / follow-up:** No production source, model, dependency or configuration changes are authorized by this decision. Record the two experiments as negative findings. Keep edge-colour extension and RGB-contamination metrics deferred. COUNCIL-2026-002 remains the active Gate 0 prerequisite; code implementation remains blocked until Gate 0 is completed and accepted. Preparation of the read-only Facial Intelligence baseline assessment brief is authorized and complete. Execution of the assessment has not been claimed in this record; the Qwen handoff remains pending. Any implementation or new model/dependency download requires its own Gate A approval and the four-part licence review.
 - **Supersedes:** The open diagnostic disposition for the hair-halo thread under COUNCIL-2026-003; it does not alter DEC-2026-001 through DEC-2026-008.
+
+
+### DEC-2026-010: Accept and close Git safety baseline (Gate 0)
+- **Date proposed:** 2026-12-19
+- **Date decided:** 2026-12-19
+- **Status:** APPROVED
+- **Decision owner:** Project owner
+- **Task ID:** COUNCIL-2026-002
+- **Context/problem:** Gate 0's technical baseline and recovery evidence were complete, and DeepSeek had independently reviewed the supplied evidence with a PASS WITH CONDITIONS verdict. Three residual limitations remained.
+- **Options considered:** (1) Accept Gate 0 with the residual risks documented; (2) keep Gate 0 open pending a test restore, broader secret scan and offsite backup.
+- **AI recommendations:**
+  - ChatGPT: accept Gate 0 subject to explicit acknowledgement of the residual risks; treat test restore as optional hardening, not a blocker.
+  - DeepSeek: PASS WITH CONDITIONS; ready for owner acceptance subject to acknowledgement of the no-offsite-backup risk, with a test restore optional.
+  - Claude: No review supplied for this decision.
+- **Evidence considered:** Baseline commit `7dc9edcaf4ca584c2b76fca73fb681de74582ad3` changing only `.gitignore`; clean task-branch worktree; annotated `baseline-20261219` tag resolving to the baseline commit; complete-history Git bundle verification and recorded SHA-256; previously hash-verified USB backup evidence (49,835 files, zero missing and zero hash mismatches); DeepSeek's complete PASS WITH CONDITIONS verdict.
+- **Owner's decision:** The owner explicitly accepted Gate 0 on 2026-12-19. Gate 0 is CLOSED. The owner accepts the following residual risks for this milestone: (1) no verified offsite backup; (2) no comprehensive content-based secret scan; and (3) no test clone/restore of the Git bundle.
+- **Reason:** The core rollback baseline requirements are evidenced. The remaining findings are acknowledged residual risks or optional hardening improvements and do not block owner acceptance.
+- **Consequences / follow-up:** COUNCIL-2026-002 is closed. Do not repeat the USB verification. A test restore and comprehensive secret scan may be proposed as separate hardening work, but are not retroactive conditions of Gate 0 acceptance. The next authorized activity is COUNCIL-2026-005, limited to a read-only Facial Intelligence POC baseline assessment on the actual Windows checkout. No implementation, application source changes, dependency installation or model downloads are authorized by this decision. A separate owner-approved Gate A, including the four-part licence review, is required before implementation or new dependency/model acquisition. Before further local Git work, fetch and safely fast-forward local `main` to include the documentation-only remote commits; do not reset or force-update refs.
+- **Supersedes:** The pending Gate 0 status and outstanding owner-acceptance items in earlier COUNCIL-2026-002 progress snapshots; it does not alter DEC-2026-001 through DEC-2026-009.
