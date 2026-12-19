@@ -109,3 +109,22 @@ No files should be deleted, moved, renamed, converted, repaired or processed as 
 - The next bounded documentation task is to complete the rights/provenance register for the 28 owner-scoped photographs only. This does not authorize processing them.
 - No new DECISION_LOG entry is required: this is read-only evidence and reconciliation, not a new architecture, model-selection or implementation decision.
 
+
+
+---
+
+## Owner correction — full second-folder inclusion (2026-12-20)
+
+The owner has clarified that **all 63 image files in `input/benchmark 2/` are intended for the Facial Intelligence POC**, not only its two JPEG files. This supersedes the earlier 28-photo scope recorded in the original verification report and its initial reconciliation.
+
+The current owner-defined POC dataset boundary is therefore:
+- `input/benchmark/` — all 26 JPEG photographs.
+- `input/benchmark 2/` — all 63 image files: 36 DNG, 10 ARW, 5 NEF, 10 CR2 and 2 JPEG.
+- **Total: 89 image files.**
+- `downloads/` and all other paths remain excluded unless the owner explicitly changes scope.
+
+The earlier verification outcomes remain historical evidence: 79 files passed the stated Pillow check and 10 ARW files raised `UnidentifiedImageError`. Those ten files remain in scope and must be recorded as unresolved format/readability cases, not excluded, declared corrupt, or marked permission-cleared. Pillow verification of the other RAW files does not prove full-resolution RAW decoding.
+
+The rights/provenance register must cover all 89 in-scope files. Keep it and any permission evidence restricted locally; do not upload photographs or subject-identifying details to GitHub or external services. No image pixels need to be inspected for this metadata-register task. This correction does not authorize image processing, inference, annotation, benchmarking, training, model downloads, dependency changes or implementation.
+
+Gate 0 remains **CLOSED** under DEC-2026-010. Gate A remains **NOT READY / NOT APPROVED**. No new DECISION_LOG entry is required: this is an owner clarification of dataset scope, not a model or architecture decision.
