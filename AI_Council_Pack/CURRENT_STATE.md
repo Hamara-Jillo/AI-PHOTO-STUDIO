@@ -420,3 +420,18 @@ These are recorded as accepted residual risks, not as completed hardening action
 **Gate A impact:** The privacy/provenance question is no longer unknown: OneDrive sync is active and professional photos are present. However, dataset permission and cloud-control evidence remain unresolved. Gate A remains NOT READY / NOT APPROVED. This clarification does not authorize any image processing, model training, inference, external transfer, model download, dependency change or implementation.
 
 **Decision-log status:** This is an owner-provided factual clarification and handling constraint, not a new architecture/model-selection or implementation decision. No new DEC number is created.
+
+
+---
+
+## COUNCIL-2026-005 — Owner clarification: photographs supplied by a friend (2026-12-19)
+
+The owner states that the professional photographs in `input` and `downloads` were provided by a friend and that the owner has full consent to use them.
+
+**Evidence classification:** Owner-confirmed assertion; not independently verified and no written permission instrument has been reviewed. This is accepted as the owner's representation for planning and documentation. It does not, by itself, establish that the friend holds or can sublicense every relevant right, or that permission specifically covers commercial AI-model training, facial analysis, retention of derived datasets/weights, and identifiable subjects' rights.
+
+**Next step:** Proceed with a proportionate per-image provenance and permission register, recording the friend as the stated source and marking rights-holder authority, licence/permission scope, subject permissions/releases and commercial AI-training coverage as owner-asserted / evidence pending until the available basis is documented. Do not require the owner to re-prove the statement before this documentation work proceeds.
+
+**Handling boundary:** Existing photos remain restricted pending that register. No external transfer, facial inference, annotation, benchmarking, training, model download, dependency change or implementation is authorized by this clarification. Preserve the current folders and files.
+
+**Gate A:** NOT READY / NOT APPROVED. No new DEC entry is created; this records an owner-provided provenance/consent assertion and updates the evidence plan, not a final legal clearance.
