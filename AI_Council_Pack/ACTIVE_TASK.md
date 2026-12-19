@@ -379,3 +379,23 @@ The owner supplied PowerShell output confirming that the corrected `.gitignore` 
 **Evidence qualification:** This is based on owner-supplied terminal output; the coordinator did not independently access the local checkout.
 
 **Disposition:** Maintenance only. No DECISION_LOG change is required. Gate 0 remains CLOSED (DEC-2026-010). COUNCIL-2026-005 remains the active task; Gate A remains NOT READY / NOT APPROVED. The next work remains read-only Gate A evidence preparation. No application edits, package changes, model downloads, inference, annotation, benchmarks or implementation are authorized.
+
+
+---
+
+## COUNCIL-2026-005 — Read-only inventory follow-up and dataset scope correction (2026-12-19)
+
+**Owner-confirmed POC photo scope:**
+- `input/benchmark/`: 26 photographs.
+- `input/benchmark 2/`: 2 photographs.
+- Total: 28 photographs.
+
+Only these two directories are in scope for the Facial Intelligence POC. Other paths under `input/` and the entire `downloads/` collection are excluded from the current POC dataset. The `downloads/` inventory was performed for read-only filesystem diagnosis only; it is not permission or authorization to use those images.
+
+**Copilot follow-up results:** `cv2.FaceDetectorYN` API availability confirmed; no detector/model was instantiated or run. Metadata-only scan found 28 readable `input/` images (26 + 2) and 1,280 readable plus 25 unresolvable `downloads/` paths. Current 25 `FileNotFoundError` cases remain unexplained and are not proven identical to the historical failures; the earlier `OSError` was not reproduced. Resolution statistics and file-attribute checks are recorded in the dated follow-up report. No image pixels were inspected.
+
+**Reporting omissions:** Exact branch HEAD, Python version and OpenCV version were not included. Final status was `main...origin/main [ahead 1, behind 2]` with no changed paths, meaning clean working tree but divergent branch refs.
+
+**Rights status:** The friend's source/full-consent statement remains owner-confirmed, not independently reviewed per-image clearance. The rights register must cover the 28 scoped images only and record permission scope, rights-holder authority, commercial AI training/facial analysis, derived data/weights, identifiable subjects and contractual restrictions.
+
+**Boundaries:** Gate 0 CLOSED (DEC-2026-010). Gate A NOT READY / NOT APPROVED. No inference, annotation, benchmark, training, model download, dependency change or implementation is authorized. Preserve the existing OneDrive-synced folders and files.
