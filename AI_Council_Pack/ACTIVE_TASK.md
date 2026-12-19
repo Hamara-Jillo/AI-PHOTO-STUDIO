@@ -313,3 +313,27 @@ The owner confirms:
 **Next bounded work:** (1) create a per-image provenance/rights/consent manifest; (2) establish the source and contractual rights for each image; (3) verify subject permissions for AI training and facial analysis; (4) review OneDrive account/tenant controls and folder sharing; (5) if needed, propose a separate non-OneDrive POC dataset made from owner-controlled captures with documented subject permission or appropriate synthetic data.
 
 **Gate A:** NOT READY / NOT APPROVED. This clarification does not authorize dataset processing, training, inference, external transfer, model downloads, package changes or implementation. No new DEC entry is created; this records owner-provided facts and constraints, not a new model or architecture decision.
+
+
+---
+
+## COUNCIL-2026-005 — Owner clarification: friend-provided photographs and consent assertion (2026-12-19)
+
+The owner states that the professional photographs in `input` and `downloads` were given to them by a friend and that they have full consent to use the photographs.
+
+### Recording and evidence status
+
+- Record the friend as the stated source of the photographs.
+- Record the owner's statement of full consent as an **owner-confirmed assertion**.
+- No written permission, licence, release or evidence of the friend's authority has been independently reviewed. Do not describe the assertion as independently verified or as completed legal clearance.
+- For the register, capture the permission scope as stated and identify whether it expressly covers commercial AI training, facial analysis, creation/retention of derived datasets and model weights, and any identifiable people depicted. Record any evidence the owner has available; do not presume gaps are refusals.
+
+### Next work
+
+Proceed with the per-image provenance/permission register using the owner's account as the starting point. The owner is not required to re-prove the statement before this documentation work proceeds. Keep unresolved authority/scope/subject-permission fields visible and distinguish owner assertion from reviewed evidence.
+
+### Restrictions and gate
+
+Preserve the existing OneDrive-synced folders. Do not transfer photographs externally or perform facial inference, annotation, benchmarking or training until the permission basis and applicable subject rights have been recorded and the owner authorizes the bounded test stage. No model download, package change or implementation is authorized.
+
+Gate A remains **NOT READY / NOT APPROVED** pending the remaining dataset, licensing, privacy and benchmark evidence. This clarification is not a new architecture/model decision; no new DEC entry is created.
