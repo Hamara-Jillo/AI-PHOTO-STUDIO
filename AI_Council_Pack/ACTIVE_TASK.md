@@ -342,3 +342,22 @@ Gate A remains **NOT READY / NOT APPROVED** pending the remaining dataset, licen
 ### Next bounded documentation step — rights register
 
 A blank per-image rights/permission register template has been created at `AI_Council_Pack/COUNCIL-2026-005_DATASET_RIGHTS_MANIFEST_TEMPLATE.md`. Use it to record the owner's friend-source and full-consent assertion without treating it as independently verified legal clearance. No image content is to be copied into the repository. The actual register should be completed in a controlled local location, using stable image IDs and restricted evidence references. No image processing is authorized.
+
+
+---
+
+## Local Git ignore repair — completed locally (2026-12-19)
+
+**Maintenance status:** Local correction committed; remote publication not authorized or performed.
+
+- Branch: `council/2026-003-gitignore-repair` (local only).
+- Commit: `db4cbf1` — `Fix malformed gitignore rules`.
+- Owner-supplied commit summary: exactly one file changed, `.gitignore` (7 insertions, 2 deletions).
+- The corrected rules were tested with `git check-ignore -v` against all ten intended paths: `.venv/`, `__pycache__/`, `downloads/`, `input/`, `output/`, `temp/`, `logs/`, `models/`, `quality_reports/`, and `backup/`.
+- Both local backup bundles remained present (2 files; 304,392 bytes total). They are ignored by Git, not deleted.
+- Staged whitespace validation passed. The final owner-supplied status showed a clean worktree on the repair branch.
+- Git's LF-to-CRLF warning was informational; no whitespace errors were reported.
+
+**Evidence qualification:** These are results from terminal output supplied by the owner; the coordinator did not independently inspect the local checkout. The repair commit has not been pushed or merged. No application source, dependencies, model assets, baseline tags or existing backup contents were changed by this maintenance task.
+
+**Task boundary:** This maintenance correction does not reopen Gate 0 or change DEC-2026-010. The active project task remains COUNCIL-2026-005. Facial Intelligence Gate A remains NOT READY / NOT APPROVED; no implementation, model download, dependency change, inference, annotation or benchmark is authorized.
