@@ -101,3 +101,74 @@ Gate A remains NOT READY. Required evidence/actions:
 This reconciliation does not approve BiSeNet, YuNet, MediaPipe or any other model; conclude that a candidate is legally cleared for commercial distribution; declare existing images permission-cleared; confirm OneDrive sync or third-party exposure; commit the owner to providing 20–30 images; authorize model downloads, smoke tests, benchmarks, dependency changes or application implementation; or approve Gate A.
 
 **Outcome:** Claude's PASS WITH CONDITIONS review is accepted as an independent review input. The baseline assessment remains suitable for owner review, but the project is not ready for Gate A. DeepSeek's independent verification and the listed owner/licensing/data clarifications are next.
+
+---
+
+## 12. Copilot local verification — owner-accepted evidence (2026-12-19)
+
+### 12.1 Owner acceptance and attribution
+
+The owner accepted the complete supplied VS Code Copilot local read-only assessment as the official local verification evidence for COUNCIL-2026-005. The report is preserved in [COUNCIL-2026-005_COPILOT_LOCAL_VERIFICATION_REPORT.md](COUNCIL-2026-005_COPILOT_LOCAL_VERIFICATION_REPORT.md).
+
+- Execution operator: VS Code Copilot, using the actual Windows checkout.
+- Qwen did not execute the assessment.
+- The owner-approved handover designated Copilot as the local inspection operator; the owner's subsequent acceptance confirms the report as the official evidence.
+- DeepSeek local verification is waived at the owner's direction because it cannot access either the local checkout or the repository. This is an access-based waiver, not a negative technical review and not an endorsement of Copilot's claims by DeepSeek.
+- Claude's independent review remains complete and preserved verbatim. The report's statement that Claude and DeepSeek reviews are pending is a historical snapshot and is superseded by this Council update.
+
+### 12.2 Copilot report — key locally verified findings
+
+Copilot reports that it accessed:
+
+`C:\Users\Administrator\OneDrive\Documents\Hubby's Stuff\Projects\product-bg-remover`
+
+It verified:
+- Branch `council/2026-002-git-baseline`, HEAD `7dc9edcaf4ca584c2b76fca73fb681de74582ad3`, clean worktree.
+- `main` and `origin/main` both at `7fcdda14d5bb56fb14067935fa63c3465ff18eb1`; task branch and `main` are different commits.
+- Annotated tag `baseline-20261219` points to the task-branch HEAD.
+- Project virtual environment is Python 3.14.7 64-bit. The PowerShell session's default `python` resolves to base `C:\Python314\python.exe`; the venv was queried explicitly and was not activated in that session.
+- MediaPipe 1.4.0 imports, including Tasks vision FaceDetector and FaceLandmarker APIs; OpenCV 5.1.0, NumPy 2.5.5, Pillow 13.0.0, PyTorch 2.15.0+cpu, OpenVINO 2026.5.0, Transformers 5.25.1, timm 1.0.31, Gradio 6.33.0 and Hugging Face Hub 2.5.0 were reported.
+- `pip check` returned no broken requirements.
+- PyTorch CUDA is unavailable. OpenVINO enumerated CPU and Intel Iris Xe GPU; OpenCV reported OpenCL availability. These are device/API availability findings, not candidate inference or performance evidence.
+- `requirements.txt` does not explicitly list MediaPipe or OpenVINO and contains unpinned dependencies.
+- `input` contained 28 image candidates; `downloads` contained 1,305 image paths. Metadata was read for 1,279 downloaded images. Twenty-five paths raised `FileNotFoundError` and one raised `OSError`; causes remain unknown.
+- No face-specific model asset was identified in the inspected model inventory; no model was downloaded.
+- No photographs were visually inspected, no inference was run and no benchmark was performed.
+
+### 12.3 Conditions and omissions — not silently treated as verified
+
+The following items remain open because Copilot's report did not provide the requested evidence or did not resolve the issue:
+
+1. **OpenCV YuNet API:** The handover explicitly requested a read-only check for `cv2.FaceDetectorYN`. The report confirms OpenCV 5.1.0 and OpenCL/DNN target availability but does not state whether `cv2.FaceDetectorYN` exists. Record as NOT REPORTED / NOT VERIFIED, not as present or absent.
+2. **Resolution summary:** Per-folder minimum, median and maximum megapixels and a full-resolution stratum were requested but not reported. The report gives common dimensions and unique-dimension counts only.
+3. **Unreadable inventory paths:** The 25 `FileNotFoundError` and one `OSError` are disclosed but not diagnosed. The inventory is not fully reconciled.
+4. **OneDrive and image provenance:** Sync status and whether folders contain client photographs remain unknown. No image permission/consent manifest or permission-cleared facial-analysis subset was established.
+5. **Candidate inference:** Imports and device enumeration do not prove exact candidate assets run under Python 3.14.7, nor do they establish accuracy, latency, memory use or GPU acceleration.
+6. **Licensing:** Copilot's report is a screening assessment, not legal clearance. Exact MediaPipe asset terms and training provenance, YuNet training-data terms, and parser weight/dataset provenance remain unresolved. CelebAMask-HQ's stated non-commercial restriction remains a material blocker for a sold product if the exact proposed weights are derived from it.
+7. **No numerical acceptance thresholds:** Correctly, none were set before a permission-cleared annotated dataset and measured baseline exist.
+
+### 12.4 Repository-state discrepancy
+
+Copilot independently observed that the checked-out task branch contains stale Council documents relative to `main`. The task branch is clean at `7dc9edc`; `main` and `origin/main` match at `7fcdda1`, where the later owner-accepted Gate 0 closure is recorded. This does not invalidate the Git baseline. The current authoritative Council state is maintained on `main`; no task-branch switch, merge or source change is authorized by this report.
+
+### 12.5 Incidental environment side effect
+
+Copilot disclosed that Matplotlib created:
+
+`C:\Users\Administrator\AppData\Local\matplotlib\fontlist-v3.11.0.json`
+
+The report gives a size of 143,608 bytes and timestamp 2026-12-19 7:11:27 PM. It was not deleted. Record this as an incidental environment side effect; do not attempt cleanup solely to reverse the assessment.
+
+### 12.6 Reconciled verdict and governance state
+
+**Copilot local verification: PASS WITH CONDITIONS — accepted by owner as official local evidence.**
+
+This verdict accepts the report as a useful and sufficiently grounded local inventory, subject to its explicit limitations and the omissions above. It does not mean every requested check was completed.
+
+**DeepSeek status:** Local verification waived by owner due to access limitations. No DeepSeek review or verification is claimed.
+
+**Gate 0:** Remains closed under DEC-2026-010.
+
+**Gate A:** NOT READY / NOT APPROVED. Required evidence still includes a permission-cleared dataset and per-image rights/consent manifest, OneDrive/client-image privacy clarification, exact model asset/training-data/commercial rights review, diagnosis of unreadable paths, missing `cv2.FaceDetectorYN` result, complete resolution statistics, and later owner-approved inference/benchmark criteria.
+
+No model is selected or legally cleared. No package change, model download, inference smoke test, benchmark, source edit or implementation is authorized by this reconciliation.
