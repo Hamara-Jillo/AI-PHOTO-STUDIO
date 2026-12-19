@@ -2,8 +2,8 @@
 
 **Last updated:** 2026-12-19  
 **Updated by:** ChatGPT — Council Coordinator (owner-supplied local evidence)  
-**Current milestone:** COUNCIL-2026-002 — Git safety baseline established locally; independent DeepSeek review and owner Gate B acceptance remain pending.  
-**Overall status:** Local Git baseline, annotated tag and fresh complete-history recovery bundle are verified. The previously verified external USB project backup remains accepted as evidence. Gate 0 is still OPEN pending independent DeepSeek review and explicit owner acceptance. No Facial Intelligence POC implementation, dependency installation or model download is authorized.
+**Current milestone:** COUNCIL-2026-002 — Gate 0 accepted and closed; next authorized activity is the read-only COUNCIL-2026-005 Facial Intelligence POC baseline assessment.  
+**Overall status:** Owner accepted Gate 0 on 2026-12-19 after DeepSeek's PASS WITH CONDITIONS review and ChatGPT reconciliation. Residual risks are explicitly acknowledged. No POC implementation, dependency installation or model download is authorized; separate Gate A approval remains mandatory.
 
 ## Verified repository state
 
@@ -304,3 +304,35 @@ The owner explicitly authorized this progress update on GitHub. Only these counc
 ### Next action
 
 Submit the independent Gate 0 verification brief to DeepSeek. Preserve its complete original response, then reconcile findings and request the owner's explicit Gate B decision. Only after Gate 0 acceptance may COUNCIL-2026-005 proceed as a read-only Facial Intelligence POC baseline assessment; implementation remains subject to separate Gate A approval.
+
+
+---
+
+## Gate 0 closure — owner acceptance — 2026-12-19
+
+**Status: CLOSED / ACCEPTED BY OWNER.** The owner explicitly accepted Gate 0 after reviewing the DeepSeek independent verification verdict (**PASS WITH CONDITIONS**) and ChatGPT's reconciliation.
+
+### Acceptance evidence
+
+- Baseline commit: `7dc9edcaf4ca584c2b76fca73fb681de74582ad3`; the commit changes only `.gitignore`.
+- Annotated tag `baseline-20261219` resolves to that commit; the earlier `baseline-20261216` tag remains intact.
+- The task branch is `council/2026-002-git-baseline`; the supplied final worktree status was clean.
+- Recovery bundle: `backup\\baseline-20261219\\repo.bundle`, 153,981 bytes, SHA-256 `EAD126457BEA5B6F5031BFF14C9595FB38FECADB9782EF20BD498F9D59DEFA59`. `git bundle verify` reported complete history and the expected refs.
+- Existing USB project backup at `D:\\AI-PHOTO-STUDIO-BACKUP\\product-bg-remover-20261219` was previously verified across 49,835 files with zero missing files and zero SHA-256 mismatches. Per owner instruction, no repeat verification was performed.
+- DeepSeek verdict: **PASS WITH CONDITIONS**. Its concern that the tag target was unverified is resolved by the supplied peeled-tag and commit-change evidence.
+
+### Accepted residual risks and limitations
+
+1. **No verified offsite backup:** the existing USB copy is an external physical backup, but not an offsite backup. This residual single-location risk is accepted for Gate 0.
+2. **No comprehensive content-based secret scan:** the recorded filename-pattern checks and manual review do not prove that no secrets exist in tracked file contents.
+3. **No test restore of the Git bundle:** bundle integrity and complete-history verification passed, but a separate clone/restore test has not been performed.
+
+These are recorded as accepted residual risks, not as completed hardening actions. A test restore and broader secret scan may be proposed separately; neither is a retroactive condition of this acceptance.
+
+### Authorization and next gate
+
+- COUNCIL-2026-002 Gate 0 is closed.
+- The next authorized task is **COUNCIL-2026-005**, limited initially to a **read-only Facial Intelligence POC baseline assessment** on the actual Windows checkout.
+- No application source changes, dependency installation, model downloads or implementation are authorized by Gate 0 closure.
+- Any implementation or new dependency/model download requires a separate owner-approved Gate A decision, including the required four-part licence review.
+- Before further local Git work, synchronize the local `main` safely with the documentation-only commits already made to remote `main`; do not reset, force-update refs, or merge `main` into the task branch without a deliberate plan.
