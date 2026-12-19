@@ -1,9 +1,9 @@
 # Current Project State
 
-**Last updated:** 2026-12-19 (Claude review received; ChatGPT reconciliation recorded)  
+**Last updated:** 2026-12-19 (owner confirmed active OneDrive sync and professional photographs in input/downloads)  
 **Updated by:** ChatGPT — Council Coordinator (Claude review and reconciliation; owner-provided context)  
-**Current milestone:** COUNCIL-2026-005 — baseline assessment complete; Claude review received and reconciled; DeepSeek independent local verification pending.  
-**Overall status:** Gate 0 remains closed under DEC-2026-010. COUNCIL-2026-005 baseline assessment is complete; Claude returned PASS WITH CONDITIONS and ChatGPT reconciliation is recorded. DeepSeek verification and material licensing/privacy/dataset clarifications remain pending. Gate A is NOT READY; no implementation, model download, package change or inference test is authorized.
+**Current milestone:** COUNCIL-2026-005 — baseline assessment and reviews complete; owner confirmed active OneDrive sync and professional-photo training data; Gate A evidence preparation.  
+**Overall status:** Gate 0 is closed under DEC-2026-010. Copilot local verification is owner-accepted; Claude review and ChatGPT reconciliation are complete; DeepSeek local verification was waived due to access limitations. Owner confirms OneDrive sync is active and `input`/`downloads` contain professional photographs intended for AI training. Dataset rights, subject permissions, contractual authority and cloud-sync controls remain unverified. Gate A is NOT READY; no implementation, model download, package change or inference test is authorized.
 
 ## Verified repository state
 
@@ -393,3 +393,30 @@ These are recorded as accepted residual risks, not as completed hardening action
 **Incidental side effect:** Copilot disclosed creation of `C:\Users\Administrator\AppData\Local\matplotlib\fontlist-v3.11.0.json`. It was not removed. No project source, dependency, configuration or Git state change was reported.
 
 **Gate status:** Gate 0 remains closed under DEC-2026-010. COUNCIL-2026-005 local baseline verification is complete with the above conditions. Gate A remains NOT READY / NOT APPROVED. No model selection, download, dependency change, inference test, benchmark or implementation is authorized.
+
+
+---
+
+## COUNCIL-2026-005 — Owner clarification: OneDrive sync and professional-photo dataset (2026-12-19)
+
+**Owner-provided clarification:** The owner confirms that OneDrive synchronization is active and that the project's `input` and `downloads` folders contain professional photographs intended for AI training.
+
+### Interpretation and limits
+
+- This resolves the earlier unknown about whether OneDrive sync is active and whether the folders contain professional photographs.
+- It does **not** establish that the photographs are client-owned, owner-owned, licensed for AI training, or cleared for facial analysis. It also does not establish that every identifiable person has given the required notice/consent/release, or that photographer/client contracts permit model training.
+- Active OneDrive sync means the project folders are synchronized with Microsoft's cloud service. The exact account type, tenant controls, retention, sharing/access configuration and applicable service terms have not been reviewed. Do not equate this with disclosure to an AI model provider, and do not claim unauthorized access or training by Microsoft.
+- Treat all current `input` and `downloads` photographs as **restricted / not yet cleared for facial-intelligence POC use** until a per-image provenance and rights review is complete.
+
+### Required handling
+
+1. Do not upload these photographs to external AI services or share them with council agents/tools that require third-party transfer.
+2. Do not run facial-analysis smoke tests, benchmarks, annotation or training on these photographs until the owner has verified the relevant rights, permissions and subject notices/consents and explicitly authorized the use.
+3. Do not delete, move, rename, or bulk-modify the existing folders as an immediate response; preserve current project data and Git state.
+4. Prepare a per-image manifest recording source/photographer, owner/client provenance, applicable licence and terms, AI-training permission, facial-analysis permission, identifiable-person status, subject release/consent/notice evidence, contractual restrictions, reviewer and clearance status.
+5. If a POC dataset is needed before the existing collection is cleared, create a separate small dataset from newly captured owner-controlled photographs with documented written permission from each identifiable subject, or use suitable synthetic data. Keep it in a dedicated non-OneDrive local directory with controlled access; do not copy the existing collection wholesale.
+6. Review OneDrive account/tenant and folder-sharing settings and the applicable Microsoft terms with the owner/organization before deciding whether any change to storage location is required.
+
+**Gate A impact:** The privacy/provenance question is no longer unknown: OneDrive sync is active and professional photos are present. However, dataset permission and cloud-control evidence remain unresolved. Gate A remains NOT READY / NOT APPROVED. This clarification does not authorize any image processing, model training, inference, external transfer, model download, dependency change or implementation.
+
+**Decision-log status:** This is an owner-provided factual clarification and handling constraint, not a new architecture/model-selection or implementation decision. No new DEC number is created.
