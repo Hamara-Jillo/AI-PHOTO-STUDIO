@@ -5,7 +5,7 @@
 **Created:** 2026-12-14  
 **Owner:** Project owner  
 **Assigned implementer:** Qwen  
-**Current status:** IN PROGRESS — local Git baseline and USB destination inspection evidenced; external backup copy and final verification pending  
+**Current status:** IN PROGRESS — local Git baseline, annotated tag, clean worktree and fresh complete-history recovery bundle verified; existing USB backup previously hash-verified; DeepSeek review and owner Gate B acceptance pending  
 **Governance authority:** DEC-2026-007 and DEC-2026-008
 
 ## Problem and user value
@@ -133,3 +133,73 @@ This section supersedes the original "awaiting actual repository inspection/acce
 Run the approved non-destructive Robocopy operation into a dated folder under `D:\AI-PHOTO-STUDIO-BACKUP\product-bg-remover-20261219`. Preserve all existing USB contents. Do not use `/MIR`, `/PURGE`, formatting, deletion or cleanup commands. After copying, inspect the Robocopy exit code and summary, then perform SHA-256 verification. If the copy fails or the drive runs out of space, stop and report the exact result; do not delete existing USB files to make room.
 
 No remote push, application-source edit, dependency change, model download or feature implementation is authorized by this progress update.
+
+
+---
+
+## Latest Gate 0 evidence update — 2026-12-19
+
+**This is the latest authoritative task snapshot and supersedes earlier progress/status statements above wherever they conflict.** Evidence was supplied by the owner from the actual Windows PowerShell session; the coordinator has not independently accessed the local Windows filesystem.
+
+### Local baseline — verified from supplied terminal output
+
+- Repository path: `C:\Users\Administrator\OneDrive\Documents\Hubby's Stuff\Projects\product-bg-remover`.
+- Active branch: `council/2026-002-git-baseline`.
+- Baseline commit: `7dc9edcaf4ca584c2b76fca73fb681de74582ad3` — `Establish verified Git safety baseline`.
+- Commit contains only the `.gitignore` change.
+- Annotated tag: `baseline-20261219`; its peeled target equals the baseline commit.
+- Existing `baseline-20261216` tag remains intact.
+- Final worktree status: clean; `git status --short --branch` printed only `## council/2026-002-git-baseline`.
+- Local `main` remains at `3eb162c64b28b901b981c1b076b533d618c1b830` tracking `origin/main` from the last local branch verification. The task branch commit has not been pushed.
+
+### Ignore rules and staging review
+
+- The malformed PowerShell wrapper lines in `.gitignore` were corrected.
+- `.env` is ignored; `.env.example` is explicitly allowed.
+- Virtual environments, caches, generated input/output/temp/log assets, model assets, quality reports and `backup/` are ignored.
+- The baseline commit's only changed path is `.gitignore`.
+- Earlier tracked-path pattern checks found no paths matching the inspected sensitive-file or image/model extension patterns. These checks are not a comprehensive content-based secret scan and must not be represented as one.
+
+### Recovery bundle — verified
+
+- Path: `backup\baseline-20261219\repo.bundle`.
+- Size: 153,981 bytes.
+- SHA-256: `EAD126457BEA5B6F5031BFF14C9595FB38FECADB9782EF20BD498F9D59DEFA59`.
+- `git bundle verify` succeeded and explicitly reported complete history.
+- Included refs: task branch at `7dc9edc`, local `main` at `3eb162c`, and both annotated baseline tags.
+
+### Existing external backup — previously verified
+
+- Full project copy: `D:\AI-PHOTO-STUDIO-BACKUP\product-bg-remover-20261219`.
+- Previous verification covered 49,835 source files (5.28 GiB), with zero missing files and zero SHA-256 mismatches.
+- The owner explicitly directed that USB checks not be repeated. Treat this as previously supplied verification evidence; do not claim a fresh re-verification.
+
+### Acceptance criteria status
+
+- [x] Correct project directory identified and used.
+- [x] Pre-change full project backup exists; location and scope reported; 49,835 files previously hash-verified with zero missing/mismatches.
+- [x] Existing Git history preserved.
+- [x] `.gitignore` corrected and reviewed; note that filename-pattern checks are not a comprehensive secret scan.
+- [x] Baseline commit created and identified.
+- [x] Annotated baseline tag exists and resolves to the baseline commit.
+- [x] Dedicated task branch exists and is active.
+- [x] Working tree clean.
+- [x] Fresh Git bundle contains both branches and both baseline tags; complete history and SHA-256 recorded.
+- [x] No destructive history operation or application-source change was reported.
+- [ ] DeepSeek independent verification received and reconciled.
+- [ ] Owner Gate B acceptance recorded.
+
+### Remote documentation update
+
+The owner explicitly authorized updating `CURRENT_STATE.md` and `ACTIVE_TASK.md` on GitHub. This authorization applies to these council progress documents only; it does not authorize pushing the local task branch or application source. The documentation-only remote commits will make the local checkout's `main` stale until it is later fetched/fast-forwarded. Do not overwrite or force-update refs.
+
+### Current disposition and next action
+
+**Gate 0 is NOT CLOSED.** Technical baseline and recovery evidence are complete based on supplied outputs; independent DeepSeek review and explicit owner acceptance remain mandatory.
+
+1. Send DeepSeek the independent verification brief and all relevant evidence.
+2. Preserve DeepSeek's complete original response.
+3. ChatGPT reconciles the findings, retaining unresolved/high-severity findings without silently downgrading them.
+4. Present the consolidated result to the owner for explicit Gate B acceptance.
+
+No application implementation, dependency installation, model download, source change, or local task-branch push is authorized. After Gate 0 acceptance, COUNCIL-2026-005 may begin as a read-only baseline assessment; implementation still requires separate Gate A approval.
