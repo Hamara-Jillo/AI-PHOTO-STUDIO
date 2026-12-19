@@ -337,3 +337,8 @@ Proceed with the per-image provenance/permission register using the owner's acco
 Preserve the existing OneDrive-synced folders. Do not transfer photographs externally or perform facial inference, annotation, benchmarking or training until the permission basis and applicable subject rights have been recorded and the owner authorizes the bounded test stage. No model download, package change or implementation is authorized.
 
 Gate A remains **NOT READY / NOT APPROVED** pending the remaining dataset, licensing, privacy and benchmark evidence. This clarification is not a new architecture/model decision; no new DEC entry is created.
+
+
+### Next bounded documentation step — rights register
+
+A blank per-image rights/permission register template has been created at `AI_Council_Pack/COUNCIL-2026-005_DATASET_RIGHTS_MANIFEST_TEMPLATE.md`. Use it to record the owner's friend-source and full-consent assertion without treating it as independently verified legal clearance. No image content is to be copied into the repository. The actual register should be completed in a controlled local location, using stable image IDs and restricted evidence references. No image processing is authorized.
