@@ -172,3 +172,35 @@ This verdict accepts the report as a useful and sufficiently grounded local inve
 **Gate A:** NOT READY / NOT APPROVED. Required evidence still includes a permission-cleared dataset and per-image rights/consent manifest, OneDrive/client-image privacy clarification, exact model asset/training-data/commercial rights review, diagnosis of unreadable paths, missing `cv2.FaceDetectorYN` result, complete resolution statistics, and later owner-approved inference/benchmark criteria.
 
 No model is selected or legally cleared. No package change, model download, inference smoke test, benchmark, source edit or implementation is authorized by this reconciliation.
+
+
+---
+
+## 13. Owner clarification — OneDrive sync and professional photographs (2026-12-19)
+
+### Owner-provided facts
+
+The owner confirms that OneDrive synchronization is active and that `input` and `downloads` contain professional photographs intended for AI training.
+
+This resolves the earlier unknown about active synchronization and the broad purpose/content category of these folders. It does not establish image ownership, photographer/client authority, AI-training licence, facial-analysis permission, subject notice/consent/release, or compliance with client/photographer contracts. The exact Microsoft account/tenant configuration, sharing permissions, retention and service terms have not been reviewed.
+
+### Risk interpretation
+
+- Treat the existing photographs as restricted and **not yet cleared** for Facial Intelligence POC use.
+- OneDrive synchronization means the files are synchronized with Microsoft's cloud service. It is not evidence that they were sent to an AI model provider, used to train a Microsoft model, or accessed by an unauthorized party. Do not make those claims without evidence.
+- Because the product is intended for commercial sale and the photographs are intended for AI training, permission must expressly cover the intended training and facial-analysis purposes; a generic free-use image licence is insufficient evidence by itself.
+
+### Required controls and next steps
+
+1. Do not transfer the existing photographs to external AI services or third-party council agents/tools.
+2. Do not run facial-analysis smoke tests, annotation, benchmarks or model training on these images until provenance, contractual rights, applicable subject permissions and owner authorization are documented.
+3. Preserve the existing folders; do not delete, move, rename or bulk-modify them as an immediate reaction.
+4. Build a per-image manifest covering source/photographer, owner/client provenance, licence/terms, explicit AI-training and facial-analysis permissions, identifiable-person status, subject notice/consent/release evidence, contractual restrictions, reviewer and clearance status.
+5. Review the OneDrive account/tenant type, folder sharing/access controls, retention and applicable Microsoft terms. Do not assume the account is private or public without checking.
+6. If a separate POC dataset is needed before the current collection is cleared, propose a small owner-controlled dataset captured with documented written permission from each identifiable subject, or suitable synthetic data. Keep it in a dedicated, access-controlled local directory outside OneDrive sync.
+
+### Gate A effect
+
+The sync and professional-photo presence questions are answered, but the substantive rights and privacy blockers remain. Gate A remains **NOT READY / NOT APPROVED**. No image processing, external transfer, model training, inference, model download, dependency change or implementation is authorized by this clarification.
+
+This is a factual owner clarification and handling constraint, not a new model-selection or architecture decision. No new DEC entry is created.
