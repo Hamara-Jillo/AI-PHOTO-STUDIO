@@ -234,3 +234,43 @@ Proceed with the per-image provenance and permission register using the owner's 
 No facial inference, annotation, benchmarking, training, model download, dependency change or implementation is authorized by this clarification. Gate A remains **NOT READY / NOT APPROVED** pending the remaining rights-scope, privacy, licensing and benchmark evidence and a separate owner authorization for testing.
 
 This is an owner-provided factual clarification and evidence-plan update, not a new model or architecture decision. No new DEC entry is created.
+
+
+---
+
+## 15. Copilot read-only inventory follow-up and owner-confirmed dataset scope (2026-12-19)
+
+### 15.1 Exact POC dataset boundary
+
+The owner clarified that only these photographs are intended for the Facial Intelligence POC:
+
+- `input/benchmark/` — 26 photographs.
+- `input/benchmark 2/` — 2 photographs.
+
+Total intended POC photo set: **28 photographs**.
+
+This narrows the broad recursive `input/` inventory. Other `input/` paths are excluded, and `downloads/` is excluded entirely from the current POC dataset. The `downloads/` scan is retained solely as read-only filesystem diagnostic evidence. Do not use it to select or process POC images.
+
+### 15.2 New read-only findings
+
+Copilot reports:
+- `cv2.FaceDetectorYN` is available in the project virtual environment. No detector was instantiated; YuNet model availability, compatibility and inference remain unverified.
+- Metadata-only scan: 28 readable images in `input/` (26 in `benchmark/`, 2 in `benchmark 2/`); 1,280 readable and 25 unresolvable paths in `downloads/`.
+- No cloud-placeholder flags were observed among enumerated entries. OneDrive sync being ON remains owner-provided context, not a conclusion from this scan.
+- `input/` min/median/max dimensions: 5.594107 / 24 / 60.217344 MP. `downloads/`: 0.064512 / 0.64 / 3.696640 MP. These are dimension statistics, not proof of original resolution.
+- Current 25 `FileNotFoundError` cases in `downloads/web_downloads` remain unexplained and are not established as the same paths as the earlier 25. The historical single `OSError` was not reproduced.
+- No image pixels were inspected and no inference or benchmark was run.
+
+### 15.3 Evidence limitations
+
+The follow-up report omits exact branch HEAD, Python version and OpenCV version/output. Final Git status was `main...origin/main [ahead 1, behind 2]` with no changed paths: the worktree was clean, but local and remote branch refs diverged. The report is owner-supplied Copilot evidence, not an independent ChatGPT filesystem inspection.
+
+The owner's friend-source/full-consent statement remains an owner-confirmed assertion. It is not independently reviewed per-image legal clearance. The rights register and applicable subject/contractual scope review must focus on the 28 images in the two named directories. No other image path is within the current POC dataset scope.
+
+### 15.4 Reconciled verdict and governance
+
+**Read-only inventory follow-up: PASS with minor reporting omissions.** The new evidence closes the earlier `cv2.FaceDetectorYN` reporting gap and supplies resolution statistics. It does not resolve candidate model rights, image rights, subject permissions, candidate inference, or measured quality/performance.
+
+Gate 0 remains **CLOSED** under DEC-2026-010. Gate A remains **NOT READY / NOT APPROVED**. No inference, annotation, benchmark, training, model download, dependency change or implementation is authorized. No new DECISION_LOG entry is required because this is owner-provided scope clarification and read-only evidence, not a new architecture/model decision.
+
+Full dated record: `COUNCIL-2026-005_COPILOT_READ_ONLY_INVENTORY_FOLLOWUP_2026-12-19.md`.
