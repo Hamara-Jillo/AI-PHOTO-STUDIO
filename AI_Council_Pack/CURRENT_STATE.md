@@ -495,3 +495,38 @@ Created `COUNCIL-2026-005_DATASET_RIGHTS_MANIFEST_TEMPLATE.md` on `main`. It rec
 **Rights and governance:** The owner's friend-source/full-consent statement remains an owner-confirmed assertion, not independently reviewed per-image clearance. The rights register and subject/contractual scope checks apply to the 28 images in the two named folders. Do not treat the remaining `input/` or `downloads/` files as POC candidates. Gate 0 remains CLOSED (DEC-2026-010); Gate A remains NOT READY / NOT APPROVED. No inference, annotation, benchmark, training, model download, dependency change or implementation is authorized.
 
 Full follow-up record: `COUNCIL-2026-005_COPILOT_READ_ONLY_INVENTORY_FOLLOWUP_2026-12-19.md`.
+
+
+---
+
+## COUNCIL-2026-005 — Repeat POC photo dataset verification — 2026-12-19
+
+**Latest development:** Owner-supplied Copilot report from a second read-only inspection of only the two owner-approved POC directories. Full evidence: [COUNCIL-2026-005_REPEAT_POC_PHOTO_DATASET_VERIFICATION_2026-12-19.md](COUNCIL-2026-005_REPEAT_POC_PHOTO_DATASET_VERIFICATION_2026-12-19.md).
+
+### Owner-defined scope remains unchanged
+
+- `input/benchmark/`: 26 intended photographs.
+- `input/benchmark 2/`: 2 intended photographs.
+- Total: 28 intended POC photographs.
+- All other `input/` paths and all of `downloads/` remain excluded.
+
+### Repeat verification findings
+
+- First directory: 26 JPEG image files, all passed Pillow `Image.verify()`; two additional Markdown files.
+- Second directory: 63 image files (36 DNG, 10 ARW, 5 NEF, 10 CR2, 2 JPEG), rather than the expected two.
+- Combined: 89 image files; 79 passed Pillow verification; 10 ARW files failed with `UnidentifiedImageError`.
+- The two JPEGs in the second directory are `IMG_0997.jpg` and `IMG_1003.jpg`. Their presence matches the expected count, but the inventory does not independently establish their identity as the two intended POC photographs.
+- Pillow verification of RAW files is not full-resolution RAW decoding; some TIFF dimensions are consistent with embedded previews. ARW identification failures do not prove corruption.
+- No cloud placeholders were skipped and no cloud hydration was requested. OneDrive sync remains owner-confirmed, not independently tested by this scan.
+
+**Verdict:** FAIL — the contents of the second directory do not reconcile with the previously declared 2-photo count. This is a folder-content discrepancy, not authorization to expand the POC dataset. Preserve all files unchanged.
+
+### Git/evidence qualification
+
+Copilot reported `main...origin/main [ahead 1, behind 6]` with no staged, unstaged or untracked paths. The behind count changed from 2 to 6 during the inspection; no fetch occurred and the cause is UNKNOWN. HEAD and working tree were reported unchanged. Exact HEAD SHA and Python version were omitted. ChatGPT did not independently inspect the local checkout.
+
+### Governance and next task
+
+Gate 0 remains CLOSED (DEC-2026-010). Gate A remains NOT READY / NOT APPROVED. No implementation, model selection, package change, download, inference, annotation, benchmark or training is authorized.
+
+The next bounded task is completing the existing rights/provenance register for the 28 owner-scoped photographs only, in a restricted local location. No photographs or subject-identifying details belong in GitHub. The friend's source/full-consent statement remains owner-confirmed, not independently reviewed per-image legal clearance. No new DECISION_LOG entry is required.
