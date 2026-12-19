@@ -361,3 +361,21 @@ A blank per-image rights/permission register template has been created at `AI_Co
 **Evidence qualification:** These are results from terminal output supplied by the owner; the coordinator did not independently inspect the local checkout. The repair commit has not been pushed or merged. No application source, dependencies, model assets, baseline tags or existing backup contents were changed by this maintenance task.
 
 **Task boundary:** This maintenance correction does not reopen Gate 0 or change DEC-2026-010. The active project task remains COUNCIL-2026-005. Facial Intelligence Gate A remains NOT READY / NOT APPROVED; no implementation, model download, dependency change, inference, annotation or benchmark is authorized.
+
+
+---
+
+## Local main branch cherry-pick — owner-supplied verification (2026-12-19)
+
+The owner supplied PowerShell output confirming that the corrected `.gitignore` repair was cherry-picked onto local `main` after synchronizing it with GitHub `main`.
+
+- Remote base at synchronization: `762afa821587ce3369a1bd86aa05a6c9d58d4c70`.
+- Local `main` cherry-pick: `6662713` — `Fix malformed gitignore rules`.
+- Original maintenance commit `db4cbf1` remains on local `council/2026-003-gitignore-repair`.
+- `git status --short --branch` showed `main...origin/main [ahead 1]` and no other entries: clean worktree, local main one commit ahead.
+- `git check-ignore -v` confirmed the `backup/` and `input/` rules.
+- No push was performed; local commit `6662713` remains unpublished. Backup contents were left intact.
+
+**Evidence qualification:** This is based on owner-supplied terminal output; the coordinator did not independently access the local checkout.
+
+**Disposition:** Maintenance only. No DECISION_LOG change is required. Gate 0 remains CLOSED (DEC-2026-010). COUNCIL-2026-005 remains the active task; Gate A remains NOT READY / NOT APPROVED. The next work remains read-only Gate A evidence preparation. No application edits, package changes, model downloads, inference, annotation, benchmarks or implementation are authorized.
