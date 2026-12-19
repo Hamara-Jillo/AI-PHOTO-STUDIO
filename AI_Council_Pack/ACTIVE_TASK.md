@@ -280,3 +280,19 @@ The GitHub documentation-only updates on remote `main` mean the local checkout m
 ### Strict boundaries
 
 No application edits, package installation, model download, model selection, inference smoke test, benchmark, dataset processing or architecture change is authorized by this task snapshot. Any later POC test stage requires explicit owner approval and rights-cleared inputs. Gate A is separate from Gate 0 and remains unapproved.
+
+---
+
+## COUNCIL-2026-005 — Copilot local verification accepted (2026-12-19)
+
+**Owner acceptance:** Copilot's supplied local read-only report is accepted as the official local verification evidence. Execution operator: VS Code Copilot. Qwen did not execute this assessment. The full supplied report is archived in `COUNCIL-2026-005_COPILOT_LOCAL_VERIFICATION_REPORT.md`.
+
+**Local verification verdict:** PASS WITH CONDITIONS. Verified findings include actual checkout path/branch/HEAD/clean worktree, project venv Python 3.14.7 64-bit, relevant installed package imports, OpenVINO CPU/Iris Xe device enumeration, PyTorch CPU-only/CUDA unavailable, and image metadata counts (28 under `input`; 1,305 candidate paths under `downloads`).
+
+**Review sequence correction:** Claude's independent review and ChatGPT reconciliation are complete. DeepSeek local verification is waived by the owner because DeepSeek cannot access the actual local checkout or repository. Do not continue requesting DeepSeek to perform this task.
+
+**Open gaps retained:** `cv2.FaceDetectorYN` availability was requested but its result is not present in Copilot's report; per-folder min/median/max megapixels were not reported; the 25 missing-path and one unreadable-file errors remain unexplained; OneDrive sync/client-image status remains unknown; dataset permissions and candidate model rights remain unresolved.
+
+**Side effect disclosed:** Matplotlib created `C:\Users\Administrator\AppData\Local\matplotlib\fontlist-v3.11.0.json`; it was left untouched. No project source/dependency/configuration/Git changes were reported.
+
+**Current governance:** Gate 0 closed (DEC-2026-010). COUNCIL-2026-005 local verification accepted with conditions. Gate A NOT READY / NOT APPROVED. No model selection/download, package change, inference/smoke test, benchmark or implementation is authorized.
