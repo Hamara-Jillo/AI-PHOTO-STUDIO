@@ -440,3 +440,21 @@ The owner states that the professional photographs in `input` and `downloads` we
 ### Follow-on artifact — dataset rights register template (2026-12-19)
 
 Created `COUNCIL-2026-005_DATASET_RIGHTS_MANIFEST_TEMPLATE.md` on `main`. It records the owner's friend-source/full-consent statement as an owner-confirmed assertion, separates assertion from reviewed evidence, and provides per-image fields for rights-holder authority, commercial AI training, facial analysis, derived data/model weights, subject permissions and contractual restrictions. It contains no image files or subject-identifying details and does not clear any image. No image processing or implementation was performed.
+
+
+---
+
+## Local Git ignore repair — completed locally (2026-12-19)
+
+**Evidence source:** Owner-supplied Windows PowerShell output from the actual project checkout. The coordinator did not independently access the local filesystem or Git object database.
+
+- A dedicated local branch was created: `council/2026-003-gitignore-repair`.
+- The malformed committed `.gitignore` PowerShell here-string was replaced with actual Git ignore patterns for Python virtual environments/caches, project data directories, and local repository bundles under `backup/`.
+- The owner verified all ten intended sample paths with `git check-ignore -v`: `.venv/`, `__pycache__/`, `downloads/`, `input/`, `output/`, `temp/`, `logs/`, `models/`, `quality_reports/`, and `backup/`.
+- The two local repository bundle files remained physically present; the reported inventory was 2 files totaling 304,392 bytes. They no longer appear as untracked files because `backup/` is ignored.
+- `git diff --check` and `git diff --cached --check` returned no whitespace errors. Git emitted an LF-to-CRLF working-copy warning on Windows; this was informational.
+- The owner committed the one-file change as `db4cbf1` — `Fix malformed gitignore rules`. The supplied `git show --stat` showed only `.gitignore` changed (7 insertions, 2 deletions), and `git status --short --branch` showed a clean worktree on the repair branch.
+
+**Publication status:** This commit is local only. The repair branch has not been pushed, merged, or published to GitHub. The Council Pack update records the owner-supplied local evidence; it does not publish the repair commit or change remote application code.
+
+**Governance impact:** This is a narrow repository-maintenance correction, not an application implementation or architecture decision. It does not reopen Gate 0, change DEC-2026-010, or alter COUNCIL-2026-005. Facial Intelligence Gate A remains NOT READY / NOT APPROVED; implementation remains unauthorized.
