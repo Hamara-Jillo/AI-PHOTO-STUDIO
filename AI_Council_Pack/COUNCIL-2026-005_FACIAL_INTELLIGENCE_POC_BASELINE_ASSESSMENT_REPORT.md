@@ -3,6 +3,12 @@
 **Assessment date:** 2026-12-19  
 **Status:** Assessment completed; no model inference or benchmark run. No technology selected.
 
+**Execution operator:** VS Code Copilot.  
+**Reason for substitution:** Copilot had access to the actual Windows checkout and local environment.  
+**Qwen status:** Qwen did not execute this assessment.  
+**Assessment attribution:** This report is the result of Copilot’s local inspection, not Qwen’s execution.  
+**Independent reviews:** Claude and DeepSeek reviews are still pending.
+
 ## 1. Executive findings
 
 - **VERIFIED:** The actual Windows checkout was accessed at `C:\Users\Administrator\OneDrive\Documents\Hubby's Stuff\Projects\product-bg-remover`. The checked-out branch is `council/2026-002-git-baseline`, at `7dc9edcaf4ca584c2b76fca73fb681de74582ad3`; its working tree is clean.
@@ -218,7 +224,7 @@ The checked-out copies of [CURRENT_STATE.md](CURRENT_STATE.md) and [ACTIVE_TASK.
 2. **Inspected:** Required council documents, dependency manifest, Git refs/status, Python base and project venv, package imports, hardware/memory, OpenCV/OpenVINO device discovery, model filenames, and image metadata.
 3. **Verified:** Repository/Git state, Python/venv versions, installed package/import status, CPU/GPU/CUDA availability, and bounded image metadata counts as detailed above.
 4. **Still unknown:** Dataset permission and facial coverage, exact face-model rights, candidate accuracy/performance, and parser suitability.
-5. **Project/environment state:** **Project/Git/dependency/config state: NO changes. However, the strict expected answer of “NO state changed” is not fully true.** During the required venv import check, Matplotlib reported it was building its font cache. Read-only inspection then found `C:\Users\Administrator\AppData\Local\matplotlib\fontlist-v3.11.0.json` (143,608 bytes; timestamp 2026-12-19 7:11:27 PM). This was an automatic import side effect; it was not removed or otherwise altered. No project files, Git refs, installed packages, environment variables, or configuration were changed.
+5. **Incidental environment side effect:** During the assessment, Matplotlib created `C:\Users\Administrator\AppData\Local\matplotlib\fontlist-v3.11.0.json` (143,608 bytes; timestamp 2026-12-19 7:11:27 PM). This was an incidental environment side effect, not an application source-code, project configuration, or dependency change. The assessment was therefore not completely side-effect-free. The cache file was not deleted, and no attempt was made to reverse the side effect.
 6. **What blocks Gate A approval:** no permission-cleared/annotated dataset, unresolved model-specific licensing and parser dataset restrictions, and no measured quality/performance baseline or owner-approved numeric thresholds.
 
 **This report file was created afterward at the user’s request; no report file was created during the assessment itself.**
