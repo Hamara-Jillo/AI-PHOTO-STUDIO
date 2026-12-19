@@ -1,6 +1,9 @@
-@"
+# Python
 .venv/
 __pycache__/
+*.py[cod]
+
+# Project data
 downloads/
 input/
 output/
@@ -8,4 +11,6 @@ temp/
 logs/
 models/
 quality_reports/
-"@ | Out-File -FilePath .gitignore -Encoding utf8
+
+# Local backups — never commit repository bundles
+backup/
