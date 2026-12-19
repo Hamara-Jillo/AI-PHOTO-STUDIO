@@ -1,14 +1,16 @@
 # Active Council Task
 
-**Task ID:** COUNCIL-2026-002  
-**Title:** Establish verified Git baseline, backup and task-branch workflow  
-**Created:** 2026-12-14  
+**Task ID:** COUNCIL-2026-005  
+**Title:** Facial Intelligence POC baseline assessment and Gate A readiness review  
+**Created:** 2026-12-15  
 **Owner:** Project owner  
-**Assigned implementer:** Qwen  
-**Current status:** CLOSED — Gate 0 accepted by the owner on 2026-12-19 after DeepSeek PASS WITH CONDITIONS review and ChatGPT reconciliation. Accepted residual risks are documented in CURRENT_STATE.md and DECISION_LOG.md.
-**Governance authority:** DEC-2026-007 and DEC-2026-008
+**Coordinator:** ChatGPT — Council Coordinator and Technical Synthesis  
+**Current status:** Baseline assessment complete; Copilot executed read-only inventory; Claude review received and reconciled; DeepSeek independent local verification pending. Gate A NOT READY; no implementation authorized.
+**Governance authority:** DEC-2026-006 through DEC-2026-010; separate owner Gate A approval required
 
-## Problem and user value
+> **Historical record:** The COUNCIL-2026-002 Git baseline task below is closed and retained for audit history. Its older progress statements are historical; DEC-2026-010 and the latest COUNCIL-2026-005 snapshot at the end of this file are authoritative.
+
+## Historical COUNCIL-2026-002 record — problem and user value
 
 The project must have a verified rollback point before any further application-code implementation. The current repository path and Git state have not been inspected in this council task. The Git baseline is therefore not yet confirmed and blocks implementation of the Facial Intelligence POC or other code features.
 
@@ -230,3 +232,51 @@ No application implementation, dependency installation, model download, source c
 Proceed to **COUNCIL-2026-005 — Facial Intelligence POC baseline assessment**, read-only only, using the actual Windows checkout. No code edits, package installation, model downloads or implementation are authorized. A separate owner-approved Gate A is mandatory before implementation or new dependency/model acquisition.
 
 The GitHub documentation-only updates on remote `main` mean the local checkout must be safely fetched/fast-forwarded before further local Git work. Do not push the task branch or application source under this authorization.
+
+---
+
+## COUNCIL-2026-005 — Latest active task status — 2026-12-19
+
+**This section is the latest authoritative active-task snapshot. The COUNCIL-2026-002 Gate 0 material above is retained as historical evidence; Gate 0 is CLOSED under DEC-2026-010.**
+
+**Task ID:** COUNCIL-2026-005  
+**Title:** Facial Intelligence POC baseline assessment and Gate A readiness review  
+**Owner:** Project owner  
+**Coordinator:** ChatGPT — Council Coordinator and Technical Synthesis  
+**Local inspection operator:** VS Code Copilot; Qwen did not execute the baseline assessment  
+**Status:** Baseline assessment complete; Claude independent review received and reconciled; DeepSeek independent local verification pending.  
+**Gate A:** NOT READY / NOT APPROVED.  
+**Implementation:** NOT AUTHORIZED.
+
+### Completed
+
+- Copilot completed a read-only inventory using the actual Windows checkout.
+- The assessment report records Python 3.14.7, package/import status, Intel CPU/Iris Xe/OpenVINO device discovery, CUDA unavailability, image-folder metadata and unresolved permission/content coverage.
+- The report disclosed an incidental Matplotlib cache side effect.
+- Claude returned **PASS WITH CONDITIONS**. Its complete original review is preserved in COUNCIL-2026-005_CLAUDE_INDEPENDENT_REVIEW.md.
+- ChatGPT's separate reconciliation is recorded in COUNCIL-2026-005_CHATGPT_RECONCILIATION.md.
+- Owner context records commercial intent, an unverified free-image-licence claim, and that previous Python 3.14 app testing does not establish face-candidate inference compatibility.
+
+### Open findings
+
+1. Commercial licensing: BiSeNet/CelebAMask-HQ is a critical proposed blocker if the exact weights' relationship to the non-commercial dataset is confirmed. YuNet training-data rights remain unresolved; MediaPipe asset/bundle rights remain unresolved.
+2. Image permissions: the owner-asserted free licence is unverified and does not establish facial-analysis permission or subject consent. Build a per-image manifest.
+3. OneDrive: confirm sync status and whether input/downloads contain client images. If sync is active or uncertain, keep the approved POC dataset in a separate non-synced local directory.
+4. Dataset: no permission-cleared, annotated facial dataset is established. The 60–100 image target remains outstanding. A 20–30 owner-shot consented starter set is a proposal, not an owner commitment.
+5. Inventory: diagnose the 25 FileNotFoundError results and one OSError read-only; report min/median/max megapixels and a full-resolution stratum.
+6. Python 3.14: add one-image smoke inference per exact candidate to the approved POC test plan, with package versions, model SHA-256, backend, latency and peak RAM. Do not run until authorized and rights-cleared.
+7. Reproducibility: capture full package inventory and model hashes; verify cv2.FaceDetectorYN in installed OpenCV 5.1.0; verify exact OpenVINO/conversion compatibility from primary sources.
+8. Benchmark: add confidence sweeps, face/small-face definitions, sample counts/uncertainty, landmark mapping and inter-annotator agreement, decode/inference separation, thermal/power context, face-count scaling and parsing leakage metrics.
+9. Governance: document explicit authorization status for the Copilot substitution; do not attribute Copilot's work to Qwen.
+
+### Next sequence
+
+1. Obtain owner clarifications on OneDrive/client-image status and Copilot-substitution authorization.
+2. Send DeepSeek a bounded independent verification task focused on local inventory facts and reproducible read-only checks. No environment changes or model downloads.
+3. Obtain primary licensing/asset evidence and legal review for commercial use.
+4. ChatGPT reconciles DeepSeek's complete original response with the preserved Claude review.
+5. Present a bounded Gate A proposal to the owner only after critical dataset/privacy/licensing gaps are addressed.
+
+### Strict boundaries
+
+No application edits, package installation, model download, model selection, inference smoke test, benchmark, dataset processing or architecture change is authorized by this task snapshot. Any later POC test stage requires explicit owner approval and rights-cleared inputs. Gate A is separate from Gate 0 and remains unapproved.
