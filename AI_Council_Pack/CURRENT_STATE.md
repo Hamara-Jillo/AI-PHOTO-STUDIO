@@ -377,3 +377,19 @@ These are recorded as accepted residual risks, not as completed hardening action
 7. After DeepSeek's complete original review, ChatGPT reconciles and presents remaining issues to the owner.
 
 **Governance boundary:** No model is selected; no candidate has completed inference under Python 3.14.7; no image is confirmed permission-cleared for facial analysis; no legal clearance is established; Gate A remains unapproved.
+
+---
+
+## COUNCIL-2026-005 — Copilot local verification accepted (2026-12-19)
+
+**Owner acceptance:** The owner accepted VS Code Copilot's supplied local read-only assessment as the official local verification evidence for COUNCIL-2026-005. Copilot is recorded as the local inspection operator; Qwen did not execute this assessment. The complete supplied report is archived at [COUNCIL-2026-005_COPILOT_LOCAL_VERIFICATION_REPORT.md](COUNCIL-2026-005_COPILOT_LOCAL_VERIFICATION_REPORT.md).
+
+**Verification outcome:** PASS WITH CONDITIONS. Copilot accessed the actual Windows checkout and reported a clean worktree on `council/2026-002-git-baseline` at `7dc9edcaf4ca584c2b76fca73fb681de74582ad3`. It verified the project venv's Python 3.14.7 64-bit environment, relevant package imports, CPU-only PyTorch/CUDA unavailability, OpenVINO CPU and Intel Iris Xe device enumeration, and bounded image metadata counts (28 files in `input`; 1,305 candidate paths in `downloads`).
+
+**Important reconciliation:** Copilot's report is a historical snapshot and says Claude/DeepSeek reviews are pending. Claude's review and ChatGPT reconciliation were already recorded separately. DeepSeek local verification is waived at the owner's direction because DeepSeek cannot access the local checkout or repository. Copilot's report is the accepted local evidence; this does not imply DeepSeek reviewed or verified it.
+
+**Outstanding verification gaps:** The report does not state the result of the specifically requested `cv2.FaceDetectorYN` attribute check. It also does not provide min/median/max megapixels per folder or diagnose the 25 `FileNotFoundError` and one `OSError` inventory failures. These remain open. Dataset permission, facial-content coverage, OneDrive sync status, exact model-asset/training-data rights, candidate inference compatibility, quality, latency and memory remain unverified.
+
+**Incidental side effect:** Copilot disclosed creation of `C:\Users\Administrator\AppData\Local\matplotlib\fontlist-v3.11.0.json`. It was not removed. No project source, dependency, configuration or Git state change was reported.
+
+**Gate status:** Gate 0 remains closed under DEC-2026-010. COUNCIL-2026-005 local baseline verification is complete with the above conditions. Gate A remains NOT READY / NOT APPROVED. No model selection, download, dependency change, inference test, benchmark or implementation is authorized.
