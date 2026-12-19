@@ -530,3 +530,10 @@ Copilot reported `main...origin/main [ahead 1, behind 6]` with no staged, unstag
 Gate 0 remains CLOSED (DEC-2026-010). Gate A remains NOT READY / NOT APPROVED. No implementation, model selection, package change, download, inference, annotation, benchmark or training is authorized.
 
 The next bounded task is completing the existing rights/provenance register for the 28 owner-scoped photographs only, in a restricted local location. No photographs or subject-identifying details belong in GitHub. The friend's source/full-consent statement remains owner-confirmed, not independently reviewed per-image legal clearance. No new DECISION_LOG entry is required.
+
+
+## Owner correction — full second-folder inclusion (2026-12-20)
+
+The owner clarified that all 63 image files in `input/benchmark 2/` are intended for the Facial Intelligence POC, not only the two JPEGs. The current scope is 26 JPEGs in `input/benchmark/` plus all 63 files in `input/benchmark 2/` (36 DNG, 10 ARW, 5 NEF, 10 CR2 and 2 JPEG), **89 files total**. The `downloads/` directory and other paths remain excluded.
+
+The ten ARW files that failed the earlier Pillow verification remain in scope as unresolved readability/format cases. They are not to be excluded or declared corrupt. The rights/provenance register must cover all 89 files and remain restricted locally; no photographs or subject-identifying details are to be uploaded to GitHub or external services. This is a scope clarification only. Gate 0 remains CLOSED; Gate A remains NOT READY / NOT APPROVED; no image processing, inference, annotation, benchmarking, training, model downloads, dependency changes or implementation is authorized.
