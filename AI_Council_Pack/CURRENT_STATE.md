@@ -1,9 +1,9 @@
 # Current Project State
 
-**Last updated:** 2026-12-19  
+**Last updated:** 2026-12-19 (Claude review received; ChatGPT reconciliation recorded)  
 **Updated by:** ChatGPT — Council Coordinator (owner-supplied local evidence)  
-**Current milestone:** COUNCIL-2026-002 — Gate 0 accepted and closed; next authorized activity is the read-only COUNCIL-2026-005 Facial Intelligence POC baseline assessment.  
-**Overall status:** Owner accepted Gate 0 on 2026-12-19 after DeepSeek's PASS WITH CONDITIONS review and ChatGPT reconciliation. Residual risks are explicitly acknowledged. No POC implementation, dependency installation or model download is authorized; separate Gate A approval remains mandatory.
+**Current milestone:** COUNCIL-2026-005 — baseline assessment complete; Claude review received and reconciled; DeepSeek independent local verification pending.  
+**Overall status:** Gate 0 remains closed under DEC-2026-010. COUNCIL-2026-005 baseline assessment is complete; Claude returned PASS WITH CONDITIONS and ChatGPT reconciliation is recorded. DeepSeek verification and material licensing/privacy/dataset clarifications remain pending. Gate A is NOT READY; no implementation, model download, package change or inference test is authorized.
 
 ## Verified repository state
 
@@ -336,3 +336,44 @@ These are recorded as accepted residual risks, not as completed hardening action
 - No application source changes, dependency installation, model downloads or implementation are authorized by Gate 0 closure.
 - Any implementation or new dependency/model download requires a separate owner-approved Gate A decision, including the required four-part licence review.
 - Before further local Git work, synchronize the local `main` safely with the documentation-only commits already made to remote `main`; do not reset, force-update refs, or merge `main` into the task branch without a deliberate plan.
+
+---
+
+## COUNCIL-2026-005 — Claude independent review received and reconciled — 2026-12-19
+
+**Latest authoritative Facial Intelligence progress snapshot.**
+
+- **COUNCIL-2026-002 / Gate 0:** CLOSED and owner-accepted under DEC-2026-010. Do not reopen or repeat USB checks.
+- **COUNCIL-2026-005 baseline assessment:** Copilot-executed read-only report completed against the actual Windows checkout. Qwen did not execute it.
+- **Claude independent review:** RECEIVED; verdict **PASS WITH CONDITIONS**. Original review preserved verbatim in [COUNCIL-2026-005_CLAUDE_INDEPENDENT_REVIEW.md](COUNCIL-2026-005_CLAUDE_INDEPENDENT_REVIEW.md). Claude had no local checkout/repository/image access; its independent verification covers public documentation only.
+- **ChatGPT reconciliation:** RECORDED in [COUNCIL-2026-005_CHATGPT_RECONCILIATION.md](COUNCIL-2026-005_CHATGPT_RECONCILIATION.md).
+- **DeepSeek independent local verification:** PENDING.
+- **Gate A:** NOT READY / NOT APPROVED. No implementation, model selection, model download, package change or inference smoke test is authorized by this update.
+
+### Owner-provided context
+
+1. The intended AI Photography Studio product is commercial / intended to be sold. This was missing from the original brief and report and materially raises licensing risk.
+2. The owner reports that the existing application/background-removal stack was tested before the Python upgrade. That does not cover face candidates; package/API imports are not candidate inference.
+3. The owner reports that available images carry a free licence. This is owner-asserted, unverified and does not establish facial-analysis permission or subject consent/releases.
+
+### Material review findings
+
+- **Critical proposed risk:** BiSeNet/CelebAMask-HQ if the exact weights are confirmed to be trained on or derived from the non-commercial dataset. The weights-to-dataset link remains inferred/unknown pending primary evidence and legal review.
+- **High proposed risk:** YuNet training-data rights. The WIDER FACE non-commercial claim is secondary-source only; primary terms remain unread. MIT model-file terms do not settle training-data or commercial rights.
+- **Medium proposed risk:** MediaPipe model bundle/asset terms remain unresolved beyond source-code licensing.
+- **High unresolved privacy risk:** the project path is under OneDrive Documents, but sync status and image-folder provenance are unknown. Do not claim cloud exposure as verified.
+- Dataset permission, facial-analysis consent, coverage, annotations and full-resolution representativeness are unestablished.
+- 25 metadata FileNotFoundError results and one OSError remain undiagnosed.
+- Benchmark additions include confidence sweeps, face/small-face definitions, per-stratum counts/uncertainty, mapped landmark ground truth, inter-annotator agreement, decode/inference timing, thermal/power conditions, face-count scaling and parser leakage measures.
+
+### Next actions
+
+1. Owner clarifies OneDrive sync status and whether input/downloads contain client images.
+2. Record who authorized Copilot as the local inspection operator; do not attribute the assessment to Qwen.
+3. DeepSeek independently verifies local inventory and reproducible read-only checks, including resolution summaries, unreadable-path diagnosis, Python/package inventory and cv2.FaceDetectorYN availability.
+4. Obtain primary model cards, asset notices and training-data terms; legal review is required for unresolved commercial rights.
+5. Prepare a one-row-per-image rights/consent manifest. A 20–30 image owner-shot starter set is a recommendation only; the 60–100 target remains unfulfilled.
+6. Add Python 3.14.7 inference smoke tests for each exact candidate to the approved POC plan. Run only after explicit owner authorization and rights clearance.
+7. After DeepSeek's complete original review, ChatGPT reconciles and presents remaining issues to the owner.
+
+**Governance boundary:** No model is selected; no candidate has completed inference under Python 3.14.7; no image is confirmed permission-cleared for facial analysis; no legal clearance is established; Gate A remains unapproved.
