@@ -304,3 +304,16 @@ No cloud placeholders were skipped and no hydration was requested. OneDrive sync
 Complete the existing per-image rights/provenance register for the 28 owner-scoped photographs only. Keep the register and permission evidence in a restricted local location; do not upload photographs or subject-identifying details to GitHub or external services. Record the friend's source/full-consent statement as owner-confirmed while distinguishing it from independently reviewed rights-holder authority, commercial AI-training/facial-analysis permissions, derived-asset rights, subject permissions and contractual restrictions.
 
 Gate 0 remains CLOSED under DEC-2026-010. Gate A remains NOT READY / NOT APPROVED. No model is selected or cleared, and no implementation, dependency change, model download, inference, annotation, benchmark or training is authorized. No new DECISION_LOG entry is required; this is read-only evidence and reconciliation, not a new architecture/model decision.
+
+
+---
+
+## 17. Owner correction — full second-folder inclusion (2026-12-20)
+
+The owner clarified that **all 63 image files in `input/benchmark 2/` are intended for the Facial Intelligence POC**, not only its two JPEGs. The current scope is 26 JPEGs in `input/benchmark/` plus all 63 files in `input/benchmark 2/` (36 DNG, 10 ARW, 5 NEF, 10 CR2 and 2 JPEG), **89 image files total**. `downloads/` and all other paths remain excluded.
+
+The earlier verification result remains: 79 files passed the stated Pillow check and 10 ARW files failed with `UnidentifiedImageError`. All 10 remain in scope as unresolved readability/format cases; they must not be excluded or declared corrupt. Pillow verification of other RAW files does not establish full-resolution RAW decoding.
+
+The next bounded task is a metadata-only rights/provenance register for all 89 files. Record the owner's friend-source/full-consent statement as an owner-confirmed assertion, while separately tracking any unresolved rights-holder authority, commercial AI-training/facial-analysis scope, derived-asset rights, identifiable-subject permissions and contractual restrictions. Keep the register and permission evidence restricted locally; do not upload photographs or subject-identifying details to GitHub or external services. No image pixels need to be inspected for this register task.
+
+This correction does not authorize image processing, inference, annotation, benchmarking, training, model downloads, dependency changes or implementation. Gate 0 remains CLOSED under DEC-2026-010; Gate A remains NOT READY / NOT APPROVED. No new DECISION_LOG entry is required.
