@@ -458,3 +458,21 @@ Created `COUNCIL-2026-005_DATASET_RIGHTS_MANIFEST_TEMPLATE.md` on `main`. It rec
 **Publication status:** This commit is local only. The repair branch has not been pushed, merged, or published to GitHub. The Council Pack update records the owner-supplied local evidence; it does not publish the repair commit or change remote application code.
 
 **Governance impact:** This is a narrow repository-maintenance correction, not an application implementation or architecture decision. It does not reopen Gate 0, change DEC-2026-010, or alter COUNCIL-2026-005. Facial Intelligence Gate A remains NOT READY / NOT APPROVED; implementation remains unauthorized.
+
+
+---
+
+## Local main branch cherry-pick — owner-supplied verification (2026-12-19)
+
+**Maintenance update:** The owner subsequently synchronized local `main` with the then-current `origin/main` at `762afa821587ce3369a1bd86aa05a6c9d58d4c70`, then cherry-picked the already-reviewed local `.gitignore` repair onto `main`.
+
+- New local `main` commit: `6662713` — `Fix malformed gitignore rules`.
+- Original repair commit `db4cbf1` remains on local branch `council/2026-003-gitignore-repair`; the cherry-pick created a distinct commit on `main`.
+- Owner-supplied `git status --short --branch` showed `main...origin/main [ahead 1]` with no other status entries. Thus local `main` was one commit ahead of the remote and the worktree was clean at the time of that output.
+- Owner-supplied `git check-ignore -v` confirmed that `backup/baseline-20261219/repo.bundle` and `input/test.jpg` are ignored by the corrected rules.
+- Backup files were not deleted or modified. No application source, dependency, model asset, baseline tag or Gate A decision was changed.
+- No push was performed. Remote `main` remains at `762afa821587ce3369a1bd86aa05a6c9d58d4c70` in the supplied evidence; local `main` commit `6662713` remains unpublished.
+
+**Evidence qualification:** All local branch, commit, ignore-check and worktree statements above are based on PowerShell output supplied by the owner. The coordinator did not independently inspect the Windows checkout.
+
+**Governance:** This is a maintenance-only Git correction; no new decision-log entry is required. Gate 0 remains CLOSED under DEC-2026-010. The active task remains COUNCIL-2026-005. Facial Intelligence Gate A remains NOT READY / NOT APPROVED; no implementation, model download, package change, inference, annotation or benchmark is authorized.
