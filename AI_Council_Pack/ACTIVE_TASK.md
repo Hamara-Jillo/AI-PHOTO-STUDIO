@@ -5,7 +5,7 @@
 **Created:** 2026-12-14  
 **Owner:** Project owner  
 **Assigned implementer:** Qwen  
-**Current status:** IN PROGRESS — local Git baseline, annotated tag, clean worktree and fresh complete-history recovery bundle verified; existing USB backup previously hash-verified; DeepSeek review and owner Gate B acceptance pending  
+**Current status:** CLOSED — Gate 0 accepted by the owner on 2026-12-19 after DeepSeek PASS WITH CONDITIONS review and ChatGPT reconciliation. Accepted residual risks are documented in CURRENT_STATE.md and DECISION_LOG.md.
 **Governance authority:** DEC-2026-007 and DEC-2026-008
 
 ## Problem and user value
@@ -186,8 +186,8 @@ No remote push, application-source edit, dependency change, model download or fe
 - [x] Working tree clean.
 - [x] Fresh Git bundle contains both branches and both baseline tags; complete history and SHA-256 recorded.
 - [x] No destructive history operation or application-source change was reported.
-- [ ] DeepSeek independent verification received and reconciled.
-- [ ] Owner Gate B acceptance recorded.
+- [x] DeepSeek independent verification received and reconciled.
+- [x] Owner Gate B acceptance recorded.
 
 ### Remote documentation update
 
@@ -203,3 +203,30 @@ The owner explicitly authorized updating `CURRENT_STATE.md` and `ACTIVE_TASK.md`
 4. Present the consolidated result to the owner for explicit Gate B acceptance.
 
 No application implementation, dependency installation, model download, source change, or local task-branch push is authorized. After Gate 0 acceptance, COUNCIL-2026-005 may begin as a read-only baseline assessment; implementation still requires separate Gate A approval.
+
+
+---
+
+## Gate 0 closure — owner acceptance — 2026-12-19
+
+**Task status: CLOSED.** The owner explicitly accepted Gate 0 after reviewing DeepSeek's **PASS WITH CONDITIONS** verdict and ChatGPT's reconciliation.
+
+### DeepSeek findings and disposition
+
+- **Medium — no verified offsite backup:** accepted residual risk. The existing USB backup remains accepted based on prior hash verification; no repeat USB checks are required.
+- **Low — no comprehensive content-based secret scan:** accepted limitation. Filename-pattern checks/manual review are not represented as a comprehensive secret scan.
+- **Low — no test restore:** accepted verification gap. `git bundle verify` passed and confirmed complete history, but no test clone has been performed.
+- **Informational — USB evidence:** accepted as previously supplied; no re-verification was requested.
+- **Tag-target assumption:** resolved by supplied evidence showing `baseline-20261219^{}` equals the baseline commit and the commit changes only `.gitignore`.
+
+### Gate 0 acceptance
+
+- [x] DeepSeek independent review received and reconciled.
+- [x] Owner explicitly accepted Gate 0 on 2026-12-19.
+- [x] Gate 0 closed with residual risks recorded.
+
+### Next authorized task
+
+Proceed to **COUNCIL-2026-005 — Facial Intelligence POC baseline assessment**, read-only only, using the actual Windows checkout. No code edits, package installation, model downloads or implementation are authorized. A separate owner-approved Gate A is mandatory before implementation or new dependency/model acquisition.
+
+The GitHub documentation-only updates on remote `main` mean the local checkout must be safely fetched/fast-forwarded before further local Git work. Do not push the task branch or application source under this authorization.
