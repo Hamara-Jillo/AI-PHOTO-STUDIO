@@ -435,3 +435,8 @@ The owner states that the professional photographs in `input` and `downloads` we
 **Handling boundary:** Existing photos remain restricted pending that register. No external transfer, facial inference, annotation, benchmarking, training, model download, dependency change or implementation is authorized by this clarification. Preserve the current folders and files.
 
 **Gate A:** NOT READY / NOT APPROVED. No new DEC entry is created; this records an owner-provided provenance/consent assertion and updates the evidence plan, not a final legal clearance.
+
+
+### Follow-on artifact — dataset rights register template (2026-12-19)
+
+Created `COUNCIL-2026-005_DATASET_RIGHTS_MANIFEST_TEMPLATE.md` on `main`. It records the owner's friend-source/full-consent statement as an owner-confirmed assertion, separates assertion from reviewed evidence, and provides per-image fields for rights-holder authority, commercial AI training, facial analysis, derived data/model weights, subject permissions and contractual restrictions. It contains no image files or subject-identifying details and does not clear any image. No image processing or implementation was performed.
