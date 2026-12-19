@@ -274,3 +274,33 @@ The owner's friend-source/full-consent statement remains an owner-confirmed asse
 Gate 0 remains **CLOSED** under DEC-2026-010. Gate A remains **NOT READY / NOT APPROVED**. No inference, annotation, benchmark, training, model download, dependency change or implementation is authorized. No new DECISION_LOG entry is required because this is owner-provided scope clarification and read-only evidence, not a new architecture/model decision.
 
 Full dated record: `COUNCIL-2026-005_COPILOT_READ_ONLY_INVENTORY_FOLLOWUP_2026-12-19.md`.
+
+
+---
+
+## 16. Repeat POC photo dataset verification — 2026-12-19
+
+### New owner-supplied evidence
+
+Copilot performed a second read-only verification limited to `input/benchmark/` and `input/benchmark 2/`. The full dated report is preserved in `COUNCIL-2026-005_REPEAT_POC_PHOTO_DATASET_VERIFICATION_2026-12-19.md`. ChatGPT did not independently inspect the Windows filesystem.
+
+### Reconciliation against the existing owner scope
+
+The owner-defined POC scope remains 26 photographs in `input/benchmark/` and 2 in `input/benchmark 2/`, 28 total. The repeat scan found:
+- First directory: 26 JPEGs; all 26 passed Pillow `Image.verify()`; two additional Markdown files.
+- Second directory: 63 image files, comprising 36 DNG, 10 ARW, 5 NEF, 10 CR2 and 2 JPEGs.
+- Combined: 89 image files; 79 passed Pillow verification; 10 ARW files failed with `UnidentifiedImageError`.
+- The two JPEGs present in the second directory are `IMG_0997.jpg` and `IMG_1003.jpg`. Their presence matches the expected count but is not a new owner confirmation of their individual identity as the intended POC photographs.
+- Successful Pillow identification of RAW files as TIFF does not establish full-resolution RAW decoding; small dimensions may represent embedded previews. Failed ARW identification does not establish corruption.
+
+**Reconciled verdict: FAIL — folder contents do not reconcile to the established 26 + 2 POC scope.** The additional 61 RAW files remain outside the POC dataset unless the owner explicitly changes scope. No file operation or image processing is authorized.
+
+### Integrity and cloud handling
+
+No cloud placeholders were skipped and no hydration was requested. OneDrive sync remains owner-confirmed, not independently tested. Copilot reported a clean working tree and unchanged HEAD, with status `main...origin/main [ahead 1, behind 6]`; the behind count changed from 2 to 6 during inspection. No fetch occurred; cause is UNKNOWN. Exact HEAD SHA and Python version were omitted.
+
+### Updated next action
+
+Complete the existing per-image rights/provenance register for the 28 owner-scoped photographs only. Keep the register and permission evidence in a restricted local location; do not upload photographs or subject-identifying details to GitHub or external services. Record the friend's source/full-consent statement as owner-confirmed while distinguishing it from independently reviewed rights-holder authority, commercial AI-training/facial-analysis permissions, derived-asset rights, subject permissions and contractual restrictions.
+
+Gate 0 remains CLOSED under DEC-2026-010. Gate A remains NOT READY / NOT APPROVED. No model is selected or cleared, and no implementation, dependency change, model download, inference, annotation, benchmark or training is authorized. No new DECISION_LOG entry is required; this is read-only evidence and reconciliation, not a new architecture/model decision.
