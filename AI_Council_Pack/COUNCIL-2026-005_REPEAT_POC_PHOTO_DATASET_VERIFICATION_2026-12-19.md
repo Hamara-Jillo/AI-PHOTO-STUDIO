@@ -75,18 +75,18 @@ Pillow raised `UnidentifiedImageError` for each of the following files:
 
 | Relative path | Bytes |
 |---|---:|
-| `- credit_signatureedits.com - @thelo-DSC04191.ARW` | 24,969,216 |
-| `- credit_signatureedits.com - @thelo-DSC08348.ARW` | 36,474,880 |
-| `tag @wutkaicheung_DSC03358.ARW` | 20,903,424 |
-| `Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC01943.ARW` | 15,962,350 |
-| `Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC02200.ARW` | 17,084,654 |
-| `Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC04325.ARW` | 37,880,046 |
-| `Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC05627.ARW` | 16,408,814 |
-| `Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC07126.ARW` | 37,109,998 |
-| `Tag @ryanbreitkreutz - Free files from @signatureeditsco.ARW` | 38,379,758 |
-| `Tag @ryanbreitkreutz.ARW` | 49,157,882 |
+| `benchmark 2\\- credit_signatureedits.com - DSC04191.ARW` | 24,969,216 |
+| `benchmark 2\\- credit_signatureedits.com - DSC08348.ARW` | 36,474,880 |
+| `benchmark 2\\tag @wutkaicheung_DSC03358.ARW` | 20,903,424 |
+| `benchmark 2\\Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC01943.ARW` | 15,962,350 |
+| `benchmark 2\\Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC02200.ARW` | 17,084,654 |
+| `benchmark 2\\Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC04325.ARW` | 37,880,046 |
+| `benchmark 2\\Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC05627.ARW` | 16,408,814 |
+| `benchmark 2\\Tag @ryanbreitkreutz - Free files from @signatureeditsco DSC07126.ARW` | 37,109,998 |
+| `benchmark 2\\Tag @ryanbreitkreutz - Free files from @signatureeditsco.ARW` | 38,379,758 |
+| `benchmark 2\\Tag @ryanbreitkreutz.ARW` | 49,157,882 |
 
-The first two filenames above are abbreviated labels from the report; the exact paths are in the owner-supplied Copilot output in the conversation. The failure establishes only that Pillow could not identify these files. It does not establish that they are corrupt.
+The failure establishes only that Pillow could not identify these files. It does not establish that they are corrupt.
 
 ## 6. Verdict and reconciliation
 
