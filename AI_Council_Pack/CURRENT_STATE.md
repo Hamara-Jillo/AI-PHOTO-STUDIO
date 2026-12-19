@@ -476,3 +476,22 @@ Created `COUNCIL-2026-005_DATASET_RIGHTS_MANIFEST_TEMPLATE.md` on `main`. It rec
 **Evidence qualification:** All local branch, commit, ignore-check and worktree statements above are based on PowerShell output supplied by the owner. The coordinator did not independently inspect the Windows checkout.
 
 **Governance:** This is a maintenance-only Git correction; no new decision-log entry is required. Gate 0 remains CLOSED under DEC-2026-010. The active task remains COUNCIL-2026-005. Facial Intelligence Gate A remains NOT READY / NOT APPROVED; no implementation, model download, package change, inference, annotation or benchmark is authorized.
+
+
+---
+
+## COUNCIL-2026-005 — Read-only inventory follow-up and exact POC dataset scope (2026-12-19)
+
+**Owner scope clarification:** The only photographs intended for Facial Intelligence POC use are the 26 files in `input/benchmark/` and the 2 files in `input/benchmark 2/` (28 photographs total). The recursive `input/` inventory is not blanket permission to use other paths. The `downloads/` collection is excluded from the POC dataset and must not be used for facial inference, annotation, benchmarking or training under the current scope.
+
+**Copilot read-only follow-up:** Owner-supplied report confirms `cv2.FaceDetectorYN` API availability in the project venv (no detector instantiated); API availability does not verify YuNet model availability, compatibility or inference. Metadata-only inventory reported 28 readable images under `input/` (26 in `benchmark`, 2 in `benchmark 2`) and 1,280 readable / 25 unresolvable paths under `downloads/`. The latter inventory is for diagnosis only and is outside the POC dataset. No cloud-placeholder flags were observed. No image pixels were inspected.
+
+**Resolution statistics:** `input/`: min/median/max 5.594107 / 24 / 60.217344 MP; 25 images ≥10 MP, 17 ≥20 MP and 1 ≥40 MP. `downloads/`: min/median/max 0.064512 / 0.64 / 3.696640 MP. These describe dimensions, not proof of original/full-resolution status.
+
+**Inventory errors:** The current scan reproduced 25 `FileNotFoundError` cases in `downloads/web_downloads`; cause unknown. They are not established as the same paths as the earlier 25 failures. The earlier `OSError` was not reproduced. No cleanup or modification is authorized.
+
+**Integrity/evidence qualification:** Copilot reports no project writes, dependency changes, image modifications, model downloads, external-service access or Git mutations. Final status was `main...origin/main [ahead 1, behind 2]` with no changed paths: clean worktree but branch divergence. Exact branch HEAD, Python version and OpenCV version were omitted. This is owner-supplied Copilot evidence; ChatGPT did not independently inspect the local checkout.
+
+**Rights and governance:** The owner's friend-source/full-consent statement remains an owner-confirmed assertion, not independently reviewed per-image clearance. The rights register and subject/contractual scope checks apply to the 28 images in the two named folders. Do not treat the remaining `input/` or `downloads/` files as POC candidates. Gate 0 remains CLOSED (DEC-2026-010); Gate A remains NOT READY / NOT APPROVED. No inference, annotation, benchmark, training, model download, dependency change or implementation is authorized.
+
+Full follow-up record: `COUNCIL-2026-005_COPILOT_READ_ONLY_INVENTORY_FOLLOWUP_2026-12-19.md`.
