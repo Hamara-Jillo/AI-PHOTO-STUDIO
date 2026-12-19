@@ -5,7 +5,7 @@
 **Created:** 2026-12-15  
 **Owner:** Project owner  
 **Coordinator:** ChatGPT — Council Coordinator and Technical Synthesis  
-**Current status:** Baseline assessment complete; Copilot executed read-only inventory; Claude review received and reconciled; DeepSeek independent local verification pending. Gate A NOT READY; no implementation authorized.
+**Current status (latest snapshot 2026-12-19):** Baseline assessment and repeat read-only POC photo inventory completed by Copilot; Claude review received and reconciled; DeepSeek local verification waived by owner. Dataset folder-content discrepancy recorded. Rights register is the next bounded task. Gate A NOT READY / NOT APPROVED; implementation not authorized.
 **Governance authority:** DEC-2026-006 through DEC-2026-010; separate owner Gate A approval required
 
 > **Historical record:** The COUNCIL-2026-002 Git baseline task below is closed and retained for audit history. Its older progress statements are historical; DEC-2026-010 and the latest COUNCIL-2026-005 snapshot at the end of this file are authoritative.
@@ -399,3 +399,42 @@ Only these two directories are in scope for the Facial Intelligence POC. Other p
 **Rights status:** The friend's source/full-consent statement remains owner-confirmed, not independently reviewed per-image clearance. The rights register must cover the 28 scoped images only and record permission scope, rights-holder authority, commercial AI training/facial analysis, derived data/weights, identifiable subjects and contractual restrictions.
 
 **Boundaries:** Gate 0 CLOSED (DEC-2026-010). Gate A NOT READY / NOT APPROVED. No inference, annotation, benchmark, training, model download, dependency change or implementation is authorized. Preserve the existing OneDrive-synced folders and files.
+
+
+---
+
+## COUNCIL-2026-005 — Repeat POC photo dataset verification — 2026-12-19
+
+**Latest authoritative status:** Copilot completed a second read-only verification of only `input/benchmark/` and `input/benchmark 2/`. The full report is archived at [COUNCIL-2026-005_REPEAT_POC_PHOTO_DATASET_VERIFICATION_2026-12-19.md](COUNCIL-2026-005_REPEAT_POC_PHOTO_DATASET_VERIFICATION_2026-12-19.md).
+
+### Result
+
+- The owner-defined POC scope remains exactly 26 photographs in `input/benchmark/` plus 2 photographs in `input/benchmark 2/` (28 total). This scope has not been changed.
+- `input/benchmark/`: 26 JPEGs; all 26 passed Pillow `Image.verify()`. The directory also contains two non-image Markdown files.
+- `input/benchmark 2/`: 63 image files, not 2: 36 DNG, 10 ARW, 5 NEF, 10 CR2 and 2 JPEG.
+- Across both directories: 89 image files; 79 passed Pillow verification and 10 ARW files failed with `UnidentifiedImageError`.
+- The two JPEGs found in the second directory are `IMG_0997.jpg` and `IMG_1003.jpg`. Their presence matches the previously declared two-photo count, but the inventory itself is not a new owner confirmation of their individual identity as the intended POC images.
+- The 61 additional RAW files are not automatically included in the POC. Preserve all files; no deletion, move, rename, conversion, repair or processing is authorized.
+- Pillow's successful identification of many RAW files as TIFF with small dimensions may reflect embedded previews. `Image.verify()` does not establish full-resolution RAW decoding. The ten ARW failures do not prove corruption.
+- No cloud placeholders were skipped and no hydration was requested. OneDrive sync remains owner-confirmed, not independently tested in this run.
+
+### Git and evidence integrity
+
+- Final status supplied by Copilot: `main...origin/main [ahead 1, behind 6]`, with no staged, unstaged or untracked paths.
+- Behind count changed from 2 to 6 during the inspection. No fetch occurred; cause is UNKNOWN.
+- HEAD and working tree were reported unchanged. Exact HEAD SHA and exact Python version were omitted.
+- This is owner-supplied Copilot local evidence; ChatGPT did not independently access the Windows filesystem.
+
+### Reconciled disposition
+
+**Repeat verification verdict: FAIL — directory contents do not reconcile to the owner-defined 26 + 2 scope.** The 28-photo scope itself remains authoritative; the additional 61 RAW files are a folder-content discrepancy, not an approved scope expansion.
+
+- Gate 0: CLOSED under DEC-2026-010.
+- COUNCIL-2026-005: ACTIVE.
+- Gate A: NOT READY / NOT APPROVED.
+- No model selection, dependency change, download, inference, annotation, benchmark, training or implementation is authorized.
+- No new DECISION_LOG entry is required; this is read-only evidence and reconciliation, not a new architecture/model decision.
+
+### Next bounded task
+
+Complete the existing per-image rights/provenance register for the 28 owner-scoped POC photographs only. Keep the actual register and any permission evidence in a restricted local location; do not put photographs or subject-identifying details in the GitHub repository. Record the owner's friend-source/full-consent statement as owner-confirmed, and distinguish it from reviewed evidence about rights-holder authority, commercial AI training, facial analysis, derived assets, subject permissions and contractual restrictions. Completing documentation does not authorize image processing.
