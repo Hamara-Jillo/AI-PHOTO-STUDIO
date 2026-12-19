@@ -438,3 +438,12 @@ Only these two directories are in scope for the Facial Intelligence POC. Other p
 ### Next bounded task
 
 Complete the existing per-image rights/provenance register for the 28 owner-scoped POC photographs only. Keep the actual register and any permission evidence in a restricted local location; do not put photographs or subject-identifying details in the GitHub repository. Record the owner's friend-source/full-consent statement as owner-confirmed, and distinguish it from reviewed evidence about rights-holder authority, commercial AI training, facial analysis, derived assets, subject permissions and contractual restrictions. Completing documentation does not authorize image processing.
+
+
+---
+
+## Latest owner correction — POC dataset scope (2026-12-20)
+
+The owner clarified that **all 63 image files in `input/benchmark 2/` are intended for the Facial Intelligence POC**, not only its two JPEG files. Current scope is 26 JPEGs in `input/benchmark/` plus all 63 image files in `input/benchmark 2/` (36 DNG, 10 ARW, 5 NEF, 10 CR2 and 2 JPEG): **89 files total**. `downloads/` and all other paths remain excluded.
+
+The ten ARW files that failed the previous Pillow check remain in scope and must be listed as unresolved readability/format cases, not excluded or presumed corrupt. The rights/provenance register must cover all 89 files. Keep the register and permission evidence restricted locally. No image processing, inference, annotation, benchmark, training, model download, dependency change or implementation is authorized. Gate 0 CLOSED; Gate A NOT READY / NOT APPROVED.
