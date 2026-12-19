@@ -204,3 +204,33 @@ This resolves the earlier unknown about active synchronization and the broad pur
 The sync and professional-photo presence questions are answered, but the substantive rights and privacy blockers remain. Gate A remains **NOT READY / NOT APPROVED**. No image processing, external transfer, model training, inference, model download, dependency change or implementation is authorized by this clarification.
 
 This is a factual owner clarification and handling constraint, not a new model-selection or architecture decision. No new DEC entry is created.
+
+
+---
+
+## 14. Owner clarification — friend-provided photographs and consent assertion (2026-12-19)
+
+### Owner-provided statement
+
+The owner states that the professional photographs in `input` and `downloads` were provided by a friend and that the owner has full consent to use them.
+
+This is recorded as an owner-confirmed assertion for Council planning. It is not independently verified: no written permission, licence, release or evidence of the friend's authority has been reviewed. The Council will not treat the owner's statement as a reason to halt documentation work or demand proof before proceeding.
+
+### Rights scope to record, not presume
+
+The per-image register should record the friend as the stated source and capture the permission basis and scope as represented by the owner. It should distinguish:
+- the friend's authority to provide or license the photographs;
+- permission for commercial AI-model training and facial analysis;
+- permission to retain or use derived datasets, annotations and model weights;
+- any client/photographer contractual limits; and
+- permissions/releases or other applicable rights for identifiable people depicted.
+
+These are scope checks, not an assertion that consent is absent. Any available permission evidence can be recorded without requiring the owner to produce a particular document format before planning continues.
+
+### Updated disposition
+
+Proceed with the per-image provenance and permission register using the owner's statement as the starting point. Keep the existing files unchanged. Because OneDrive sync is active, continue to treat the photographs as restricted and do not transfer them to external services or council agents.
+
+No facial inference, annotation, benchmarking, training, model download, dependency change or implementation is authorized by this clarification. Gate A remains **NOT READY / NOT APPROVED** pending the remaining rights-scope, privacy, licensing and benchmark evidence and a separate owner authorization for testing.
+
+This is an owner-provided factual clarification and evidence-plan update, not a new model or architecture decision. No new DEC entry is created.
