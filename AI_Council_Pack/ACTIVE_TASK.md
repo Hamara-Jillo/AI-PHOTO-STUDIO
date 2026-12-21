@@ -599,3 +599,18 @@ The owner authorized pushing the accepted foundation commit to its existing feat
 - No merge or file modifications occurred.
 
 This publication does not change the model-agnostic Gate B acceptance boundary. The next work is provenance research only, subject to owner confirmation of the proposed COUNCIL-2026-007 task.
+
+
+---
+
+## COUNCIL-2026-007 — owner authorization (2026-12-22)
+
+**Status: AUTHORIZED — RESEARCH ONLY.** The owner explicitly authorized the proposed task by replying “I do” on 2026-12-22. This supersedes the earlier “READY FOR OWNER TASK CONFIRMATION” status above.
+
+Qwen is assigned the repository-visible, evidence-only research described in this task. The assignment does not authorize any downloads, installations, model execution, benchmarks, code edits, dependency changes, environment modifications, or private-photo inference/annotation/benchmarking. No photographs, private rights register or permission evidence may be transferred to Qwen or any external service.
+
+The research must separately assess exact upstream source code, pretrained weights/checkpoints and training datasets. Use primary-source evidence wherever possible; identify exact versions/asset identifiers, licence terms, commercial-use and redistribution permissions, derivative-work restrictions, runtime constraints and unresolved facts. Mark candidates BLOCKED where material rights are not established. Do not select a model on the owner's behalf.
+
+**Deliverable:** a candidate-by-candidate provenance matrix and evidence-backed shortlist/recommendation, with citations/URLs and explicit unknowns. After the report, the owner will make any model-selection decision and separately authorize or reject a future acquisition/integration task.
+
+No local Copilot task is currently assigned; do not inspect local-only files or mutate the local environment.
