@@ -1,3 +1,38 @@
+# OWNER DECISION — GATE A APPROVED WITH BOUNDED CONDITIONS (2026-12-21)
+
+**Owner decision:** Gate A is CLOSED / APPROVED for a bounded implementation phase. This is the project owner's final authorization and supersedes earlier statements in this file that Gate A is pending or not approved. The Council must not keep the whole project frozen while residual items are handled.
+
+## Authorized work starting now
+
+- Begin implementation planning and model-agnostic POC scaffolding in the existing application.
+- Qwen is the primary implementer, within the existing Council workflow.
+- The first implementation slice must be bounded, non-destructive and reviewable: inspect the current application structure, identify the appropriate integration point, and implement only reusable face-analysis interfaces/data contracts, input validation/error handling, and test scaffolding that do not depend on an uncleared model asset.
+- Use synthetic or otherwise clearly permission-cleared test fixtures for scaffolding tests.
+- Preserve originals; keep processing non-destructive; keep all project photographs, private rights register and permission evidence local/restricted.
+- No transfer of photographs to external AI services or Council agents.
+
+## Explicit limits — not authorized by this Gate A decision
+
+- The 83 owner-approved records are authorized for local facial analysis and non-publishing annotations within this POC scope, as explicitly confirmed by the owner on 2026-12-21. This is an owner-approved project scope, not a claim that every subject release or legal right has been independently verified.
+- The six unresolved records remain excluded.
+- The 10 ARW files remain in the 89-file inventory; decoding/readability is unresolved. Do not declare them corrupt or silently exclude them.
+- Do not use a model, checkpoint, weight file or dataset-derived asset for which the applicable code, weights, training-data provenance/licence and commercial/redistribution terms have not been reviewed. Do not download or integrate unresolved candidates.
+- No model training, fine-tuning, weight creation, public deployment, resale, redistribution or competing service is authorized.
+- No dependency installation, upgrade, downgrade or environment mutation without a specific owner-approved task.
+- No inference, annotation or benchmark on the private 89-file collection until the selected runtime/model assets are cleared and a specific test task is issued. The owner's scope approval is not a blanket instruction to run every image immediately.
+
+## Remaining controlled work
+
+1. Reconcile the private 89-row register to the owner's explicit scope decision; retain 83 approved for the defined local POC and six excluded. Keep the CSV private.
+2. Complete primary-source review of exact candidate model/code/weight/training-data rights before integrating or executing any candidate.
+3. Resolve the 10 ARW decoding cases and define RAW/JPEG ingestion behavior without modifying source photographs.
+4. Establish baseline measurements and numeric acceptance criteria before running the permission-cleared dataset.
+5. Complete implementation, independent QA and mandatory Claude audit for applicable risk triggers; owner retains Gate B acceptance.
+
+**Operational status:** Gate 0 CLOSED. Gate A APPROVED WITH BOUNDED CONDITIONS. Bounded implementation may begin now. Candidate-model execution and private-dataset processing remain gated by the restrictions above. No new architecture or model selection is implied.
+
+---
+
 # Active Council Task
 
 **Task ID:** COUNCIL-2026-005  
