@@ -1,3 +1,36 @@
+# Authoritative project snapshot — 2026-12-21
+
+**Current task:** COUNCIL-2026-005 — Facial Intelligence POC baseline assessment and Gate A evidence preparation.  
+**Gate 0:** CLOSED under DEC-2026-010 (owner accepted 2026-12-19).  
+**Gate A:** NOT READY / NOT APPROVED.  
+**Implementation:** NOT AUTHORIZED.
+
+## Current dataset boundary
+
+The owner-approved POC dataset is exactly 89 image files:
+- `input/benchmark/`: 26 JPEG files.
+- `input/benchmark 2/`: all 63 image files (36 DNG, 10 ARW, 5 NEF, 10 CR2, 2 JPEG).
+- `downloads/` and all other paths are excluded.
+- Ten ARW files previously failed Pillow identification. They remain in scope as unresolved readability/format cases; do not label them corrupt or remove them from the register.
+
+## Rights register and clearance convention
+
+The actual 89-row register and permission evidence remain restricted locally and must not be committed. The owner supplied the updated status convention in `COUNCIL-2026-005_CLEARANCE_STATUS_CONVENTION.md`. Status labels describe evidence/approval state, not blanket legal clearance.
+
+Owner approval of the status treatment is documented for 83 rows (26 Unsplash and 57 Signature Edits). Six remain `UNRESOLVED - EXCLUDE FROM POC UNTIL VERIFIED`. A source licence review does not itself clear AI training, facial/biometric analysis, annotation, derived data, model weights, subject releases or contractual scope. Any `CLEARED FOR SPECIFIC SCOPE` entry must identify the precise owner-authorized local POC scope and supporting evidence. It does not authorize model training/weights, public deployment, resale, redistribution or a competing photo service. Licence authenticity/current terms remain unverified unless separately evidenced.
+
+## Privacy and execution restrictions
+
+OneDrive sync is owner-confirmed ON. Keep photographs, the private CSV and permission evidence restricted locally. Do not upload them to GitHub or external services. No image processing, visual inspection, inference, annotation, benchmark, training, model selection, model download, dependency/environment change or implementation is authorized.
+
+## Next work
+
+Reconcile the private register against the approved five-status convention and resolve evidence gaps without processing or transferring images. Then complete exact model/code/weights/training-data/licensing review, privacy and subject/contract scope review, candidate compatibility smoke-test planning, and benchmark design. Any test execution requires a separately approved bounded task and Gate A owner approval.
+
+This dated snapshot supersedes earlier contradictory historical scope/status summaries in this file. Historical records are retained as evidence and are not silently rewritten.
+
+---
+
 # Current Project State
 
 **Last updated:** 2026-12-19 (owner confirmed active OneDrive sync and professional photographs in input/downloads)  
