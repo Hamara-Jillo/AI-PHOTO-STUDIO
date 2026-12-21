@@ -163,3 +163,21 @@ Append new decisions below. Do not reuse IDs. Mark older entries `SUPERSEDED` on
 - **Reason:** Assignments must reflect actual access, not assumed capability. Untracked local files cannot be reviewed through GitHub until explicitly supplied or made available; they must not be staged or pushed solely to enable a review.
 - **Consequences / follow-up:** Update AI_COUNCIL_ROLES.md, AI_COUNCIL_ORCHESTRATION.md, CURRENT_STATE.md and ACTIVE_TASK.md. For COUNCIL-2026-006, Copilot performs the immediate read-only review of the five untracked files and reruns the authorized local tests. Qwen may review repository-visible files or supplied source, but must state exactly what it accessed. DeepSeek is not assigned repository QA. Claude's mandatory final-audit triggers remain unchanged; owner retains Gate B acceptance.
 - **Supersedes:** Earlier role assignments that gave DeepSeek repository-dependent independent QA or stated Qwen should not be used for repository access. It does not change the owner's separate Copilot local-checkout assignment or the approved Gate A scope.
+
+
+---
+
+### DEC-2026-012: COUNCIL-2026-006 model-agnostic foundation acceptance
+- **Date proposed:** 2026-12-22
+- **Date decided:** 2026-12-22
+- **Status:** APPROVED
+- **Decision owner:** Project owner
+- **Task ID:** COUNCIL-2026-006
+- **Context/problem:** The first bounded Facial Intelligence foundation implementation required explicit owner acceptance before treating the work as complete.
+- **Options considered:** Accept the model-agnostic foundation as delivered, or request further changes before closure.
+- **AI recommendations:** ChatGPT recommended acceptance based on the supplied Copilot final cleanup report, 22 passing focused tests, and the final source-review disposition. DeepSeek's last review was desk-based and preceded the final small API consistency cleanup; it did not independently inspect the final post-cleanup source or execute tests.
+- **Evidence considered:** Owner-supplied Copilot report: branch `council/2026-006-facial-intelligence-foundation`; commit `1b5610a9128c18e728c6087120c5c6d7edbbe24a`; message `feat: establish facial analysis foundation`; four authorized modified files only; 22 focused tests passed; clean working tree before push. Owner explicitly stated: “I accept.” Subsequent owner-supplied Copilot push report confirmed remote SHA equals the local commit, ahead/behind 0/0, clean status, and no merge or file modifications.
+- **Owner's decision:** ACCEPTED. Gate B is CLOSED / OWNER-ACCEPTED for the model-agnostic facial-analysis foundation only.
+- **Reason:** The bounded deliverable and reported acceptance evidence met the agreed foundation scope.
+- **Consequences / follow-up:** The commit is published on `council/2026-006-facial-intelligence-foundation`, not merged into `main`. The accepted scope is limited to contracts/provider protocols, input validation, non-destructive orchestration foundations and synthetic test coverage. Model selection/integration, model or weight downloads, dependency/environment changes, private-photo inference/annotation/benchmarking, training/fine-tuning, public deployment, resale and redistribution remain unauthorized. Next proposed task is provenance research only; owner selection and any acquisition/integration authorization must be separate.
+- **Supersedes:** Any earlier statement that COUNCIL-2026-006 was awaiting owner Gate B acceptance or that its foundation commit remained uncommitted/unpushed.
