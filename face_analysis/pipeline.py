@@ -7,6 +7,7 @@ from .contracts import (
     FaceDetector,
     FaceLandmarkDetector,
     FacialRegionParser,
+    freeze_metadata,
 )
 from .input_validation import validate_image_path
 
@@ -24,12 +25,14 @@ class FaceAnalysisPipeline:
         landmark_detector: FaceLandmarkDetector,
         region_parser: FacialRegionParser,
         *,
-        provider_metadata: Mapping[str, str] | None = None,
+        provider_metadata: Mapping[str, object] | None = None,
     ) -> None:
         self.detector = detector
         self.landmark_detector = landmark_detector
         self.region_parser = region_parser
-        self.provider_metadata = dict(provider_metadata or {})
+        self.provider_metadata: Mapping[str, object] = freeze_metadata(
+            provider_metadata or {}
+        )
 
     def analyze(
         self,

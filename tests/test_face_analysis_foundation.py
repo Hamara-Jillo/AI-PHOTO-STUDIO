@@ -11,6 +11,8 @@ from face_analysis.contracts import (
     FaceAnalysisRequest,
     FaceAnalysisResult,
     FaceLandmark,
+    FacialRegion,
+    FacialRegionParse,
 )
 from face_analysis.input_validation import (
     FaceAnalysisInputError,
@@ -68,6 +70,22 @@ class FaceAnalysisFoundationTests(unittest.TestCase):
         with self.assertRaises(FaceAnalysisInputError):
             validate_image_path(self.root / "missing.jpg")
 
+    def test_rejects_empty_file_and_file_above_limit(self):
+        empty = self.root / "empty.jpg"
+        empty.write_bytes(b"")
+        with self.assertRaisesRegex(FaceAnalysisInputError, "empty"):
+            validate_image_path(empty)
+
+        path = self.make_synthetic_jpeg()
+        with self.assertRaisesRegex(FaceAnalysisInputError, "maximum size"):
+            validate_image_path(path, max_file_bytes=1)
+
+    def test_rejects_directory_and_invalid_direct_path_argument(self):
+        with self.assertRaisesRegex(FaceAnalysisInputError, "regular file"):
+            validate_image_path(self.root)
+        with self.assertRaises(TypeError):
+            validate_image_path(None)
+
     def test_rejects_unsupported_extension(self):
         path = self.root / "synthetic.txt"
         path.write_text("synthetic", encoding="utf-8")
@@ -105,6 +123,18 @@ class FaceAnalysisFoundationTests(unittest.TestCase):
         with patch("pathlib.Path.stat", side_effect=OSError("stat failed")):
             with self.assertRaisesRegex(FaceAnalysisInputError, "stat failed"):
                 validate_image_path(path)
+
+    def test_normalizes_expanduser_and_resolve_failures(self):
+        with patch("pathlib.Path.expanduser", side_effect=RuntimeError("home unavailable")):
+            with self.assertRaisesRegex(FaceAnalysisInputError, "home unavailable") as caught:
+                validate_image_path("~/synthetic.jpg")
+            self.assertIsInstance(caught.exception.__cause__, RuntimeError)
+
+        path = self.make_synthetic_jpeg()
+        with patch("pathlib.Path.resolve", side_effect=OSError("resolve failed")):
+            with self.assertRaisesRegex(FaceAnalysisInputError, "resolve failed") as caught:
+                validate_image_path(path)
+            self.assertIsInstance(caught.exception.__cause__, OSError)
 
     def test_rejects_dimensions_above_limit(self):
         path = self.make_synthetic_jpeg()
@@ -146,6 +176,63 @@ class FaceAnalysisFoundationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             FaceAnalysisRequest(Path("image.jpg"), 0, 10, "JPEG", {})
 
+    def test_zero_area_boxes_are_permitted(self):
+        self.assertEqual(BoundingBox(0, 0, 0, 0).width, 0)
+
+    def test_confidence_validation_is_consistent_across_contracts(self):
+        factories = (
+            lambda value: FaceLandmark("eye", 0, 0, value),
+            lambda value: FaceDetection("face", BoundingBox(0, 0, 1, 1), value),
+            lambda value: FacialRegionParse(
+                "face", FacialRegion.NOSE, BoundingBox(0, 0, 1, 1), value
+            ),
+        )
+        for factory in factories:
+            for value in (True, False, "0.5", float("nan"), float("inf"), float("-inf"), -0.01, 1.01):
+                with self.subTest(factory=factory, value=value):
+                    with self.assertRaises((TypeError, ValueError)):
+                        factory(value)
+            self.assertEqual(factory(0.0).confidence, 0.0)
+            self.assertEqual(factory(1.0).confidence, 1.0)
+
+    def test_contract_rejects_invalid_identifiers_boxes_regions_and_request_types(self):
+        for invalid in ("", None, 123):
+            with self.subTest(identifier=invalid), self.assertRaises((TypeError, ValueError)):
+                FaceLandmark(invalid, 0, 0)
+            with self.subTest(face_id=invalid), self.assertRaises((TypeError, ValueError)):
+                FaceDetection(invalid, BoundingBox(0, 0, 1, 1), 0.5)
+            with self.subTest(region_face_id=invalid), self.assertRaises((TypeError, ValueError)):
+                FacialRegionParse(invalid, FacialRegion.NOSE, BoundingBox(0, 0, 1, 1), 0.5)
+        with self.assertRaises(TypeError):
+            FaceDetection("face", (0, 0, 1, 1), 0.5)
+        with self.assertRaises(TypeError):
+            FacialRegionParse("face", "nose", BoundingBox(0, 0, 1, 1), 0.5)
+        with self.assertRaises(TypeError):
+            FacialRegionParse("face", FacialRegion.NOSE, None, 0.5)
+        for path, image_format, metadata in (
+            ("image.jpg", "JPEG", {}),
+            (Path("image.jpg"), None, {}),
+            (Path("image.jpg"), "JPEG", []),
+        ):
+            with self.subTest(path=path, image_format=image_format, metadata=metadata):
+                with self.assertRaises((TypeError, ValueError)):
+                    FaceAnalysisRequest(path, 10, 10, image_format, metadata)
+
+    def test_public_string_contracts_distinguish_wrong_type_from_empty(self):
+        for construct in (
+            lambda value: FaceLandmark(value, 0, 0),
+            lambda value: FaceDetection(value, BoundingBox(0, 0, 1, 1), 0.5),
+            lambda value: FacialRegionParse(value, FacialRegion.NOSE, BoundingBox(0, 0, 1, 1), 0.5),
+        ):
+            with self.subTest(construct=construct), self.assertRaises(TypeError):
+                construct(123)
+            with self.subTest(construct=construct), self.assertRaises(ValueError):
+                construct("")
+        with self.assertRaises(TypeError):
+            FaceAnalysisRequest(Path("image.jpg"), 1, 1, None, {})
+        with self.assertRaises(ValueError):
+            FaceAnalysisRequest(Path("image.jpg"), 1, 1, "", {})
+
     def test_contract_containers_are_defensively_immutable(self):
         metadata = {"source": "synthetic"}
         request = FaceAnalysisRequest(Path("image.jpg"), 10, 10, "JPEG", metadata)
@@ -170,6 +257,17 @@ class FaceAnalysisFoundationTests(unittest.TestCase):
         self.assertEqual(result.provider_metadata["provider"], "synthetic")
         with self.assertRaises(TypeError):
             result.provider_metadata["provider"] = "changed"
+
+    def test_pipeline_provider_metadata_is_recursively_immutable(self):
+        provider_metadata = {"provider": {"labels": ["synthetic"]}}
+        pipeline = FaceAnalysisPipeline(
+            FakeDetector(), FakeLandmarks(), FakeRegionParser(),
+            provider_metadata=provider_metadata,
+        )
+        provider_metadata["provider"]["labels"].append("changed")
+        self.assertEqual(pipeline.provider_metadata["provider"]["labels"], ("synthetic",))
+        with self.assertRaises(TypeError):
+            pipeline.provider_metadata["provider"]["name"] = "changed"
 
     def test_contract_rejects_invalid_confidence(self):
         with self.assertRaises(ValueError):

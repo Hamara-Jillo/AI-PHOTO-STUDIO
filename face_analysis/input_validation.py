@@ -71,7 +71,7 @@ def validate_image_path(
             raise FaceAnalysisInputError(
                 f"Image format {image_format} does not match extension {suffix}"
             )
-    except OSError as exc:
+    except (OSError, RuntimeError) as exc:
         raise FaceAnalysisInputError(f"Unreadable or invalid image: {exc}") from exc
 
     if width <= 0 or height <= 0:
@@ -81,8 +81,15 @@ def validate_image_path(
             f"Image dimensions {width}x{height} exceed {max_width}x{max_height}"
         )
 
+    try:
+        resolved_path = path.resolve()
+    except (OSError, RuntimeError) as exc:
+        raise FaceAnalysisInputError(
+            f"Unable to resolve image path {path}: {exc}"
+        ) from exc
+
     return ImageInputMetadata(
-        path=path.resolve(),
+        path=resolved_path,
         width=width,
         height=height,
         image_format=image_format,
