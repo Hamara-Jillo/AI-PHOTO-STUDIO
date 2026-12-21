@@ -1,3 +1,13 @@
+## Current agent-access assignment — owner correction (2026-12-22)
+
+- **Qwen:** confirmed by the owner to have GitHub repository access. Assign repository-level implementation, inspection and review tasks to Qwen. Do not attribute local Windows command execution or untracked-file inspection to Qwen unless that evidence is separately supplied.
+- **Copilot:** designated local Windows checkout operator. Assign inspection of the actual working directory, untracked/local-only files, Git status and authorized local test execution to Copilot.
+- **DeepSeek:** does not have repository access. Do not assign repository inspection, local checkout verification or independent execution-based QA to DeepSeek. It may review only complete code/evidence explicitly supplied and must label its work desk-based.
+
+For COUNCIL-2026-006 specifically, the five new files are reported as untracked and no commit/upload exists. Therefore Copilot owns the immediate read-only source review and local test reproduction. Qwen may perform a repository-level review only when the relevant files are available through its repository access or are explicitly supplied. Do not stage, commit or push merely to make them visible.
+
+---
+
 # OWNER DECISION — GATE A APPROVED WITH BOUNDED CONDITIONS (2026-12-21)
 
 **Owner decision:** Gate A is CLOSED / APPROVED for a bounded implementation phase. This is the project owner's final authorization and supersedes earlier statements in this file that Gate A is pending or not approved. The Council must not keep the whole project frozen while residual items are handled.
