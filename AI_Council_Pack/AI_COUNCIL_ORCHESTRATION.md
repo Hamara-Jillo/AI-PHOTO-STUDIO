@@ -2,7 +2,8 @@
 
 **Status:** APPROVED by project owner on 2026-12-14  
 **Collaboration:** Rotational  
-**Primary implementer:** Qwen  
+**Primary repository implementer:** Qwen (GitHub repository access)  
+**Local checkout operator:** Copilot (Windows working directory and local test execution)  
 **Joint technical recommendation:** ChatGPT + Claude, sequential and evidence-backed  
 **Final acceptance:** Project owner; ChatGPT coordinates the review  
 **Ultimate authority:** Project owner
@@ -16,9 +17,10 @@ The six services do not automatically share sessions. The owner or coordinator m
 ### Binding rules
 
 - The project owner retains final authority over product direction, scope, architecture, risk acceptance and milestone acceptance.
-- Qwen is the primary implementation engineer for owner-approved tasks.
+- Qwen is the primary implementation engineer for owner-approved repository tasks and has GitHub repository access.
+- Copilot operates the local Windows checkout, including local-only/untracked files and local command/test execution.
 - ChatGPT and Claude jointly develop technical recommendations through sequential review. Their original outputs and disagreements must remain visible.
-- DeepSeek independently verifies implementation; Qwen cannot self-certify.
+- DeepSeek has no repository or local-checkout access; it may only review artifacts explicitly supplied to it and cannot independently verify implementation.
 - Gemini performs visual QA when visual artifacts exist.
 - Grok challenges product assumptions and explores alternatives; its ideas do not enter the roadmap without approval.
 - Every material task must have a task ID, approved scope, acceptance criteria, handover record and outcome.
@@ -46,13 +48,13 @@ For the initial project setup, Gate 0 is Task `COUNCIL-2026-002` and is explicit
 
 **Gate 0 passes only when** a restorable backup is recorded, a verified baseline commit and tag exist, a task branch exists, sensitive/large files have been reviewed, and the working tree is in the reported state. If any condition cannot be met safely, stop and escalate. Never use `git reset --hard`, `git clean -fdx`, force-push or history rewriting as a shortcut.
 
-For every subsequent code task, confirm the baseline still exists and create one isolated branch per task before Qwen edits. A task branch does not replace Gate A approval.
+For every subsequent code task, confirm the baseline still exists and create one isolated branch per task before Qwen edits. Qwen verifies the GitHub repository/branch context; Copilot verifies the corresponding local Windows checkout before local commands or tests. A task branch does not replace Gate A approval.
 
 ## 3. Standard rotation and owner gates
 
 For a substantial feature, the default rotation is:
 
-**ChatGPT task framing → Grok product challenge → Claude independent review → ChatGPT reconciliation (with Claude review verbatim) → Owner Gate A → Gate 0/task-branch check → Qwen implementation → DeepSeek QA → Gemini visual QA (when applicable) → Claude final audit (when triggered) → ChatGPT final synthesis → Owner Gate B.**
+**ChatGPT task framing → Grok product challenge → Claude independent review → ChatGPT reconciliation (with Claude review verbatim) → Owner Gate A → Gate 0/task-branch check → Qwen repository implementation → Copilot local verification/QA → DeepSeek desk review of supplied evidence (optional, where useful) → Gemini visual QA (when applicable) → Claude final audit (when triggered) → ChatGPT final synthesis → Owner Gate B.**
 
 The initial Git baseline is established first as Task `COUNCIL-2026-002`. After that, the Gate 0 check for each task consists of verifying the baseline and creating the task branch.
 
@@ -106,19 +108,23 @@ If licensing, privacy or other required evidence is unknown, the relevant depend
 
 ### Gate 0/task branch check before Qwen edits
 
-Verify that the Gate 0 baseline and tag exist, the working tree is safe, and a dedicated branch for the task is active. If not, stop and complete Gate 0. No code edits before this check.
+Qwen verifies the GitHub repository baseline, target branch and repository state it can access. Copilot verifies the actual local Windows checkout, working-tree state and task branch before local execution. If the required state cannot be verified, stop and report the limitation. No code edits before this check.
 
 ### Stage 5 — Qwen: implementation
 
-Qwen implements only the approved scope. It must inspect the repository before editing, preserve existing behaviour unless explicitly changed, add tests and documentation, report exact files/commands/results and raise a change request if the approved plan proves inadequate. Qwen must not silently add dependencies, download models, alter data flows or broaden scope.
+Qwen implements only the approved scope in the GitHub repository it can access. It must inspect that repository before editing, preserve existing behaviour unless explicitly changed, add tests and documentation, report exact files/commands/results from its actual environment and raise a change request if the approved plan proves inadequate. It must not claim access to local-only or untracked files unless they are supplied or made available in the repository. Qwen must not silently add dependencies, download models, alter data flows or broaden scope.
 
-### Stage 6 — DeepSeek: independent technical QA
+### Stage 6 — Copilot: local checkout verification and QA
 
-DeepSeek verifies acceptance criteria, normal and edge cases, error handling, image integrity, regressions and performance claims where applicable. It returns a severity-ranked report with exact test methods, evidence and reproduction steps. DeepSeek may raise a risk class or defect severity; it cannot lower a High finding on its own.
+Copilot inspects the actual local Windows checkout, including files that are untracked or not yet present in GitHub. It verifies the relevant branch/HEAD/status, reviews the actual changed files, runs the authorized local tests and reports exact commands, results, side effects and limitations. Copilot does not change scope or self-approve the milestone.
 
 #### Correction-round limit
 
-The Qwen → DeepSeek correction loop is limited to **two correction rounds per task** after the initial implementation. Each round must have a focused defect list and a retest result. If acceptance criteria still fail after two rounds, stop the loop and escalate to the owner with evidence, options and remaining risk. Do not continue consuming tokens in an unbounded cycle or silently expand scope.
+The Qwen → Copilot correction loop is limited to **two correction rounds per task** after the initial implementation. Each round must have a focused defect list and a retest result. If acceptance criteria still fail after two rounds, stop the loop and escalate to the owner with evidence, options and remaining risk. Do not continue consuming tokens in an unbounded cycle or silently expand scope.
+
+### Stage 6A — DeepSeek: optional desk-based review (no repository access)
+
+DeepSeek may challenge the complete code, diff, logs and test evidence explicitly supplied to it. It may identify logical gaps and propose additional tests, but it cannot inspect the repository, run local tests or independently verify the checkout. Missing source or execution evidence must be marked BLOCKED / NOT VERIFIED. DeepSeek's review supplements but does not replace Copilot's local verification.
 
 ### Stage 7 — Gemini: visual QA
 
@@ -143,7 +149,7 @@ The risk class and audit trigger are separate. For example, a contained image-pr
 
 ### Stage 9 — ChatGPT final synthesis
 
-ChatGPT combines Qwen's implementation handover, DeepSeek's QA, Gemini's visual report and Claude's audit. Include original high-severity findings and do not hide disagreements. Recommend: Accept for owner review / Return to Qwen / Partially complete / Blocked.
+ChatGPT combines Qwen's repository implementation handover, Copilot's local verification, any optional DeepSeek desk review, Gemini's visual report and Claude's audit. Include original high-severity findings and do not hide disagreements. Recommend: Accept for owner review / Return to Qwen / Partially complete / Blocked.
 
 ### Gate B — owner acceptance
 
@@ -205,8 +211,8 @@ The recorded historical BiRefNet timings are not comparable proof by themselves.
 | Task | Required path |
 |---|---|
 | Major feature/model/architecture change | Full rotation, Gate A, Gate 0/branch check, fixed Claude audit when triggered, Gate B |
-| Medium multi-module change | ChatGPT → Grok → Claude → reconciliation → owner approval → Gate 0/branch check → Qwen → DeepSeek → Gemini if visual → Claude if trigger applies → ChatGPT → owner |
-| Small isolated non-risky fix | Concise task brief → Gate 0/branch check → Qwen → DeepSeek → Gemini N/A if non-visual → ChatGPT; mark Grok/Claude N/A with reason if no trigger |
+| Medium multi-module change | ChatGPT → Grok → Claude → reconciliation → owner approval → Gate 0/branch check → Qwen → Copilot → DeepSeek desk review if useful → Gemini if visual → Claude if trigger applies → ChatGPT → owner |
+| Small isolated non-risky fix | Concise task brief → Gate 0/branch check → Qwen → Copilot local verification → Gemini N/A if non-visual → ChatGPT; DeepSeek desk review optional; mark Grok/Claude N/A with reason if no trigger |
 | Research-only task | ChatGPT → Grok → Claude → reconciliation → owner decision; no implementation |
 | Privacy/licensing/model evaluation | Full relevant review; privacy and four-part licence notes before external sharing/download/integration |
 
@@ -215,7 +221,7 @@ A stage may be marked N/A only with a reason. Do not create empty reviews merely
 ## 9. Disagreement, source of truth and token discipline
 
 - Do not use majority vote.
-- Preserve original Claude and DeepSeek findings where severity is High; attach exact evidence in Gate A/final packets.
+- Preserve original Claude and any supplied DeepSeek desk-review findings where severity is High; attach exact evidence in Gate A/final packets. Do not label DeepSeek findings as repository-verified.
 - Separate facts, assumptions, preferences and proposals.
 - Test disputable technical claims when feasible.
 - Source-of-truth order: latest explicit owner decision; approved `DECISION_LOG.md`; project charter; verified `CURRENT_STATE.md`; approved `ACTIVE_TASK.md`; AI recommendations.
