@@ -447,3 +447,43 @@ Complete the existing per-image rights/provenance register for the 28 owner-scop
 The owner clarified that **all 63 image files in `input/benchmark 2/` are intended for the Facial Intelligence POC**, not only its two JPEG files. Current scope is 26 JPEGs in `input/benchmark/` plus all 63 image files in `input/benchmark 2/` (36 DNG, 10 ARW, 5 NEF, 10 CR2 and 2 JPEG): **89 files total**. `downloads/` and all other paths remain excluded.
 
 The ten ARW files that failed the previous Pillow check remain in scope and must be listed as unresolved readability/format cases, not excluded or presumed corrupt. The rights/provenance register must cover all 89 files. Keep the register and permission evidence restricted locally. No image processing, inference, annotation, benchmark, training, model download, dependency change or implementation is authorized. Gate 0 CLOSED; Gate A NOT READY / NOT APPROVED.
+
+
+## Latest authoritative task update — COUNCIL-2026-005 — 2026-12-21
+
+**Status:** ACTIVE — documentation and Gate A evidence preparation.  
+**Gate 0:** CLOSED under DEC-2026-010.  
+**Gate A:** NOT READY / NOT APPROVED.  
+**Implementation authorization:** NONE.
+
+### Current owner-approved POC dataset
+- `input/benchmark/`: 26 JPEG files.
+- `input/benchmark 2/`: all 63 image files (36 DNG, 10 ARW, 5 NEF, 10 CR2, 2 JPEG).
+- Total: 89 image files.
+- `downloads/` and all other paths are excluded.
+- Ten ARW Pillow identification failures remain in scope as unresolved format/readability cases.
+
+### Rights register handling
+The private 89-row CSV and permission evidence remain local/restricted and must not be uploaded to GitHub. Apply the authoritative convention in `COUNCIL-2026-005_CLEARANCE_STATUS_CONVENTION.md`:
+- `OWNER-ASSERTED`
+- `SOURCE IDENTIFIED`
+- `LICENSE-REVIEWED (PENDING SCOPE VERIFICATION)`
+- `UNRESOLVED - EXCLUDE FROM POC`
+- `CLEARED FOR SPECIFIC SCOPE`
+
+The owner has approved the status treatment for 83 rows (26 Unsplash, 57 Signature Edits); six remain excluded pending verification. This is not blanket legal clearance. A source licence review does not by itself establish permission for AI/ML training, facial/biometric analysis, annotations, derived data, model weights, identifiable subjects or contractual uses. Specific-scope clearance must identify the exact local POC scope and evidence. It does not authorize training/resulting weights, public deployment, resale, redistribution or a competing service.
+
+### Next bounded actions
+1. Reconcile the local private register labels and notes to the five-status convention; correct contradictions between licence review evidence and notes without overstating rights.
+2. Keep unresolved records excluded; do not change the 89-file inventory or remove the ten ARW cases.
+3. Continue evidence-only review of individual source pages, licence authenticity/current terms, rights-holder authority, subject releases and client/contract restrictions.
+4. Complete candidate code, pretrained-weight, training-dataset provenance/licence, and commercial redistribution review.
+5. Prepare the remaining Gate A evidence and a bounded test proposal with acceptance criteria only after the evidence baseline is available.
+
+### Prohibited until separate owner authorization
+No photo pixels opened/processed, no facial inference, annotation, benchmarking or training; no model selection/download; no dependency or environment mutation; no implementation; no external transfer of photographs, private register or permission evidence.
+
+This update supersedes earlier 28-image scope statements in this file. Those statements remain historical evidence only.
+
+---
+
