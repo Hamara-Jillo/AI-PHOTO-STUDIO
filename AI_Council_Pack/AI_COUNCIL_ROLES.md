@@ -1,13 +1,13 @@
 # AI Photography Studio — Council Roles
 
 **Status:** Owner-approved role definitions (2026-12-14)  
-**Applies to:** ChatGPT, Claude, Qwen, DeepSeek, Gemini and Grok
+**Applies to:** ChatGPT, Claude, Qwen, Copilot, DeepSeek, Gemini and Grok
 
 ## 1. Council purpose
 
 The council exists to improve engineering quality and reduce token waste by giving each AI a distinct responsibility. It is not six parallel developers and it is not a voting system. The project owner and primary ChatGPT collaboration form the final review partnership; the owner retains ultimate approval authority. Claude contributes an independent technical review to the joint recommendation, but does not approve decisions.
 
-Each model receives a bounded task, produces a handover, and passes the work to the next role. The owner controls the project. ChatGPT and Claude jointly coordinate technical recommendations, while Qwen is the primary implementation engineer.
+Each model receives a bounded task, produces a handover, and passes the work to the next role. The owner controls the project. ChatGPT and Claude jointly coordinate technical recommendations. Qwen is the primary repository implementation engineer with GitHub repository access; Copilot is the local Windows checkout operator for working-directory inspection and local command/test execution. DeepSeek does not have repository access.
 
 Role assignments are based on the owner's reported experience of the currently available free tiers:
 
@@ -15,9 +15,10 @@ Role assignments are based on the owner's reported experience of the currently a
 |---|---|---|
 | ChatGPT | Very capable; limited tokens | Project coordination, task framing and decision synthesis |
 | Claude | Very capable; limited tokens | Principal engineering review and independent challenge |
-| Qwen | Very capable; generous tokens | Primary implementation and substantial code work |
+| Qwen | Very capable; generous tokens | Primary implementation and GitHub repository-level code work; repository access confirmed by owner |
 | Grok | Moderately capable; limited tokens | Product creativity and alternative approaches |
-| DeepSeek | Moderately capable; generous tokens | Testing, debugging and technical verification |
+| Copilot | Owner-confirmed local checkout access | Local Windows working-directory inspection, untracked-file review, command/test execution and local Git evidence |
+| DeepSeek | Moderately capable; generous tokens | Desk-based review of code, logs and reports explicitly supplied to it; no repository inspection or independent local verification |
 | Gemini | Moderately capable; medium tokens | Visual QA, image analysis and UX inspection |
 
 These assessments are the owner's current observations, not guaranteed model rankings. Model versions and free-tier limits can change. Re-evaluate assignments if performance or availability changes.
@@ -92,13 +93,13 @@ A concise review with: findings, severity, evidence, recommended correction and 
 
 ### Duties
 
-- Inspect the actual repository before editing.
+- Inspect the GitHub repository it can access before editing. Do not claim local Windows working-tree state, untracked files or test execution unless that evidence is separately supplied by Copilot or the owner.
 - Follow the approved task brief and acceptance criteria.
 - Implement the code in small, reversible steps.
 - Prefer existing dependencies and established project patterns.
 - Add or update tests and documentation.
 - Report every file changed, commands run, actual test results and known limitations.
-- Update the active task handover so DeepSeek can verify the work.
+- Provide a precise handover for Copilot to inspect the actual local checkout, review untracked/changed files and execute local tests. Qwen must not claim Copilot's checks have passed until the results are supplied.
 
 ### Must not
 
@@ -115,22 +116,47 @@ Qwen is the primary coding workhorse for long implementations, refactoring withi
 
 ### Required output
 
-A code handover with changed files, implementation notes, test commands/results, limitations and the exact DeepSeek verification request.
+A code handover with changed files, implementation notes, test commands/results, limitations and the exact Copilot local-verification request.
 
 ---
 
-## 5. DeepSeek — QA, Debugging and Verification Engineer
+## 5. Copilot — Local Windows Checkout Operator and Verification Engineer
 
-**Primary responsibility:** Independently test and challenge Qwen's implementation.
+**Primary responsibility:** Inspect and operate the actual local Windows working directory when local files, untracked changes, environment state or command execution are required.
+
+### Duties
+
+- Inspect the actual local checkout and report the exact path, branch, HEAD and Git status.
+- Read local and untracked files that are not yet available in the GitHub repository.
+- Run only the explicitly authorized local commands and tests; report exact commands and unedited results.
+- Review Qwen's repository changes against the local checkout and approved task criteria.
+- Report every file changed by any authorized implementation task; distinguish local evidence from GitHub state.
+- Stop before staging, committing, pushing, installing dependencies or changing the environment unless specifically authorized.
+
+### Must not
+
+- Claim a repository or local state it did not inspect.
+- Change approved scope, architecture or dependencies independently.
+- Stage, commit or upload work without owner authorization.
+
+### Required output
+
+A local verification report with exact branch/HEAD/status, files inspected, commands run, test results, findings and any side effects.
+
+---
+
+## 5A. DeepSeek — Desk-Based QA Reviewer (No Repository Access)
+
+**Primary responsibility:** Provide a secondary, desk-based technical challenge of code, diffs, logs, test outputs and reports that are explicitly supplied. DeepSeek has no access to the project repository or local Windows checkout and cannot perform independent repository verification.
 
 ### Duties
 
 - Review the acceptance criteria before inspecting the implementation.
-- Inspect changed code and test coverage.
-- Generate and run unit/integration tests where possible.
+- Review only the complete changed code, diffs, test outputs or other artifacts explicitly supplied in its prompt. If relevant source or execution evidence is missing, mark the review BLOCKED rather than infer it.
+- Suggest additional unit/integration and edge-case tests. Do not claim to have run tests or accessed files unless an actual execution environment and evidence are supplied.
 - Test normal, boundary, invalid and failure inputs.
-- Investigate tracebacks and reproducible bugs.
-- Check image dimensions, colour mode, alpha, metadata and output integrity where relevant.
+- Analyze supplied tracebacks and reproduction records; distinguish reproduced defects from hypotheses.
+- Assess supplied image-integrity measurements where relevant; do not claim to have inspected private photographs or local outputs.
 - Review resource use, model loading, memory and performance claims when measurable.
 - Distinguish verified failures from possible risks.
 
@@ -143,11 +169,11 @@ A code handover with changed files, implementation notes, test commands/results,
 
 ### Token discipline
 
-Use DeepSeek for test generation, traceback analysis, repetitive edge-case review and systematic verification. Give it changed files and expected behaviour rather than the whole project history.
+Use DeepSeek only for desk-based review of supplied code and evidence, test-design suggestions, traceback analysis and independent reasoning. It is not the repository QA operator and must not be described as having independently verified the checkout.
 
 ### Required output
 
-A QA report with pass/fail/blocked results, reproduction steps, evidence and severity-ranked defects.
+A desk-review report with supported findings, missing evidence, proposed test cases and severity-ranked concerns. Clearly label anything not independently executable as NOT RUN / NOT VERIFIED.
 
 ---
 
@@ -233,7 +259,7 @@ The owner approved joint ChatGPT–Claude technical recommendations on 2026-12-1
 - Check fixed Claude audit triggers in `AI_COUNCIL_ORCHESTRATION.md`; a Medium task may still require the audit.
 - Require the four-part licence note before a new model/dependency download or approval.
 - Follow privacy controls: no client photographs to external AI until current plan terms, written consent and owner authorization are recorded.
-- Do not let the Qwen–DeepSeek correction loop exceed two rounds. Escalate unresolved failures.
+- Do not let the Qwen–Copilot correction loop exceed two rounds. DeepSeek may provide a bounded desk review of supplied evidence but does not own the local correction/retest loop. Escalate unresolved failures.
 - Use the standardized benchmark protocol for every performance claim.
 
 ## 10. Role reassignment
