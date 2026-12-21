@@ -615,3 +615,35 @@ The next bounded task is completing the existing rights/provenance register for 
 The owner clarified that all 63 image files in `input/benchmark 2/` are intended for the Facial Intelligence POC, not only the two JPEGs. The current scope is 26 JPEGs in `input/benchmark/` plus all 63 files in `input/benchmark 2/` (36 DNG, 10 ARW, 5 NEF, 10 CR2 and 2 JPEG), **89 files total**. The `downloads/` directory and other paths remain excluded.
 
 The ten ARW files that failed the earlier Pillow verification remain in scope as unresolved readability/format cases. They are not to be excluded or declared corrupt. The rights/provenance register must cover all 89 files and remain restricted locally; no photographs or subject-identifying details are to be uploaded to GitHub or external services. This is a scope clarification only. Gate 0 remains CLOSED; Gate A remains NOT READY / NOT APPROVED; no image processing, inference, annotation, benchmarking, training, model downloads, dependency changes or implementation is authorized.
+
+
+---
+
+## COUNCIL-2026-006 — Foundation accepted, committed and published (2026-12-22)
+
+**Current status: FOUNDATION OWNER-ACCEPTED, COMMITTED AND PUSHED.** This section is the latest authoritative status and supersedes earlier statements in this file that the foundation files were untracked, uncommitted, or not published.
+
+### Owner acceptance and implementation
+
+- The owner explicitly accepted COUNCIL-2026-006 on 2026-12-22. Gate B is CLOSED / OWNER-ACCEPTED for the model-agnostic facial-analysis foundation only.
+- The four authorized changed files were committed with message `feat: establish facial analysis foundation`.
+- Commit: `1b5610a9128c18e728c6087120c5c6d7edbbe24a`.
+- Branch: `council/2026-006-facial-intelligence-foundation`.
+- Copilot's final reported focused test result: 22 tests passed, zero failures.
+- The committed scope contains only `face_analysis/contracts.py`, `face_analysis/input_validation.py`, `face_analysis/pipeline.py`, and `tests/test_face_analysis_foundation.py`. The package initializer was already part of the earlier foundation structure; the final authorized commit report identified the four modified/staged files.
+
+### Publication verification — owner-supplied Copilot report
+
+- Push succeeded; remote branch advanced from `1525ba4` to `1b5610a`.
+- Local HEAD and remote branch SHA both equal `1b5610a9128c18e728c6087120c5c6d7edbbe24a`.
+- Local tracking status: `0 0` ahead/behind; working tree clean.
+- No merge into `main`, no file modifications during push, and no force-push were reported.
+- Evidence qualification: these local Git and push facts are based on the Copilot report supplied by the owner. ChatGPT did not directly inspect the Windows checkout or independently execute Git commands.
+
+### Acceptance boundary remains unchanged
+
+This Gate B acceptance covers the model-agnostic contracts, provider protocols, input validation, non-destructive orchestration foundation and synthetic test coverage. It does not authorize model selection/integration, model or weight downloads, dependency/environment changes, private-photo inference/annotation/benchmarking, training/fine-tuning, public deployment, resale or redistribution. Existing background-removal functionality remains isolated.
+
+### Next active work
+
+Proceed to a bounded model and asset provenance clearance task. Qwen is the GitHub repository-access agent for repository-visible research and review; Copilot remains the local Windows checkout operator. Research must identify exact candidate code, checkpoint/weight files, training datasets and applicable primary-source licence/terms, including commercial use, redistribution, derived assets and restrictions. No candidate is selected by this status update. No download, execution, integration, dependency change or private-photo processing is authorized. Present evidence and a recommendation to the owner before any selection or acquisition.
