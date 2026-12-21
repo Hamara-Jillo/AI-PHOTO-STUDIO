@@ -10,6 +10,8 @@ Status labels are metadata conventions, not blanket legal clearance.
 
 ## Current POC scope convention
 
+The owner-approved dataset scope is 89 image files: 26 in `input/benchmark/` and all 63 in `input/benchmark 2/` (36 DNG, 10 ARW, 5 NEF, 10 CR2 and 2 JPEG). `downloads/` and all other paths are excluded. The ten ARW files with prior Pillow identification failures remain in scope as unresolved readability/format cases.
+
 A `CLEARED FOR SPECIFIC SCOPE` row is approved only for the owner-authorized, local Facial Intelligence POC described in `permitted_poc_scope`. The clearance does not authorize model training or resulting weights, public deployment, resale or redistribution, or a competing photo service. License authenticity and current online terms remain unverified unless separately evidenced.
 
 Owner approval is documented for 83 rows: 26 Unsplash and 57 Signature Edits. The six remaining rows remain `UNRESOLVED - EXCLUDE FROM POC UNTIL VERIFIED`.
