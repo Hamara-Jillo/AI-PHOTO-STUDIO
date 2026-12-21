@@ -317,3 +317,38 @@ The earlier verification result remains: 79 files passed the stated Pillow check
 The next bounded task is a metadata-only rights/provenance register for all 89 files. Record the owner's friend-source/full-consent statement as an owner-confirmed assertion, while separately tracking any unresolved rights-holder authority, commercial AI-training/facial-analysis scope, derived-asset rights, identifiable-subject permissions and contractual restrictions. Keep the register and permission evidence restricted locally; do not upload photographs or subject-identifying details to GitHub or external services. No image pixels need to be inspected for this register task.
 
 This correction does not authorize image processing, inference, annotation, benchmarking, training, model downloads, dependency changes or implementation. Gate 0 remains CLOSED under DEC-2026-010; Gate A remains NOT READY / NOT APPROVED. No new DECISION_LOG entry is required.
+
+
+## 18. Owner clearance-status convention and current-state reconciliation — 2026-12-21
+
+### 18.1 Authoritative status vocabulary
+
+The owner supplied and approved the five-status convention preserved in `COUNCIL-2026-005_CLEARANCE_STATUS_CONVENTION.md`:
+
+1. `OWNER-ASSERTED` — owner-stated basis, not independently verified and not sufficient by itself to clear a use.
+2. `SOURCE IDENTIFIED` — a source is suggested/identified; this does not establish authority, releases or permission.
+3. `LICENSE-REVIEWED (PENDING SCOPE VERIFICATION)` — licence text examined, but intended POC scope or unresolved rights remain pending explicit owner/Council approval.
+4. `UNRESOLVED - EXCLUDE FROM POC` — unresolved rights/provenance; exclude from POC use until verified.
+5. `CLEARED FOR SPECIFIC SCOPE` — supporting evidence and owner approval exist for a precisely documented scope only; not blanket clearance or legal approval.
+
+### 18.2 Current register disposition
+
+The owner supplied the updated convention and documented approval of the status treatment for 83 records: 26 Unsplash and 57 Signature Edits. Six records remain `UNRESOLVED - EXCLUDE FROM POC UNTIL VERIFIED`.
+
+This approval concerns the status treatment/record disposition; it must not be represented as independent legal verification or blanket clearance. Licence authenticity and current online terms remain unverified unless separately evidenced. A reviewed general-use licence does not automatically establish AI/ML training, facial/biometric analysis, annotation/derived-data, model-weight, subject-release or client/contract permissions.
+
+A row marked `CLEARED FOR SPECIFIC SCOPE` is limited to the owner-authorized local Facial Intelligence POC stated in `permitted_poc_scope`. It does not authorize model training or resulting weights, public deployment, resale, redistribution or a competing photo service.
+
+### 18.3 Current POC scope and handling
+
+The owner-approved dataset is 89 files: 26 in `input/benchmark/` and all 63 in `input/benchmark 2/` (36 DNG, 10 ARW, 5 NEF, 10 CR2, 2 JPEG). `downloads/` and all other paths are excluded. Ten ARW files remain included as unresolved Pillow identification/readability cases; they are not presumed corrupt.
+
+The actual register and permission evidence remain restricted locally and are not to be committed. OneDrive sync is owner-confirmed ON. Do not upload photographs, the private CSV or subject-identifying details to GitHub or external services.
+
+### 18.4 Gate and next actions
+
+Gate 0 remains CLOSED under DEC-2026-010. COUNCIL-2026-005 remains ACTIVE. Gate A remains NOT READY / NOT APPROVED. No image processing, inference, annotation, benchmark, training, model selection/download, dependency/environment change or implementation is authorized.
+
+Next bounded work is evidence-only reconciliation of the private register, then primary-source licence and permission-scope review, exact candidate model/code/weights/training-data rights review, and completion of Gate A evidence. Any execution/testing requires a separate bounded owner-approved task.
+
+This update supersedes earlier 28-image scope summaries and earlier provisional status-label interpretations. Historical entries are retained; this is a dated reconciliation, not a silent rewrite. No new DECISION_LOG entry is required because this records owner-approved status vocabulary and evidence disposition, not a new architecture/model decision.
