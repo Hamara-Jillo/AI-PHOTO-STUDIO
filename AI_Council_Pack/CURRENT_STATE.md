@@ -4,7 +4,7 @@
 - **Copilot:** designated local Windows checkout operator. Assign inspection of the actual working directory, untracked/local-only files, Git status and authorized local test execution to Copilot.
 - **DeepSeek:** does not have repository access. Do not assign repository inspection, local checkout verification or independent execution-based QA to DeepSeek. It may review only complete code/evidence explicitly supplied and must label its work desk-based.
 
-For COUNCIL-2026-006 specifically, the five new files are reported as untracked and no commit/upload exists. Therefore Copilot owns the immediate read-only source review and local test reproduction. Qwen may perform a repository-level review only when the relevant files are available through its repository access or are explicitly supplied. Do not stage, commit or push merely to make them visible.
+For COUNCIL-2026-006, assign the work as follows: (1) Qwen performs a read-only GitHub-repository inspection of the existing application structure, including app.py, engine/ and any existing test conventions, and reports the verified integration boundary and any architectural concerns. Qwen must not claim to have reviewed the five new files because they are currently untracked and not uploaded. (2) Copilot performs the immediate read-only source review of all five untracked local files and reproduces the authorized seven-test unittest run, reporting exact commands and results. (3) DeepSeek receives no repository-verification task; it may be used later only for desk review of complete supplied source/evidence. No agent may edit, stage, commit, push, install dependencies or process private photographs under these review assignments.
 
 ---
 
