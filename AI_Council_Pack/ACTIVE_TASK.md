@@ -532,3 +532,70 @@ This update supersedes earlier 28-image scope statements in this file. Those sta
 
 ---
 
+
+
+---
+
+## ACTIVE TASK — Model and asset provenance clearance (post COUNCIL-2026-006)
+
+**Task ID:** COUNCIL-2026-007 (proposed task identifier; task scope below is a coordination brief, not authorization to acquire or execute assets)  
+**Status:** READY FOR OWNER TASK CONFIRMATION  
+**Coordinator:** ChatGPT — Council Coordinator and Technical Synthesis  
+**Repository research/operator:** Qwen  
+**Local environment operator:** Copilot, only if a bounded local read-only inventory is separately assigned  
+**Decision owner:** Project owner
+
+### Prerequisite status
+
+- Gate 0: CLOSED / owner-accepted.
+- Gate A: CLOSED / approved with bounded conditions.
+- COUNCIL-2026-006 foundation: Gate B CLOSED / owner-accepted.
+- Foundation commit `1b5610a9128c18e728c6087120c5c6d7edbbe24a` is pushed to `council/2026-006-facial-intelligence-foundation`; local and remote tracking branches were reported synchronized (0 ahead / 0 behind), with clean working tree.
+- No merge into `main` occurred.
+
+### Objective
+
+Establish an evidence-backed shortlist and provenance/licensing assessment for candidate facial-analysis components before the owner selects any model/runtime/assets. Evaluate each component separately; do not assume an open-source code licence also covers pretrained weights or training data.
+
+### Qwen assignment — research only, no acquisition
+
+1. Inspect repository-visible application architecture and identify the integration boundary already established by COUNCIL-2026-006. Do not modify repository files.
+2. Identify plausible candidate components for the required capabilities (face detection, landmarks, facial-region/semantic parsing) without prematurely selecting a stack.
+3. For each exact candidate, identify the upstream project/repository, exact code licence, exact model/checkpoint/weight source and licence, training dataset(s), dataset terms, and primary-source evidence for commercial use, redistribution, derivative works and restrictions.
+4. Distinguish verified primary-source facts from secondary reports, assumptions and unknowns. A permissive source-code licence is not proof that weights or training data are commercially usable.
+5. Record runtime/platform requirements and known compatibility constraints from authoritative project documentation. Do not install, download, execute or benchmark anything.
+6. Recommend a shortlist with explicit blockers, residual risks and evidence links. Do not make the owner's model-selection decision.
+
+### Copilot boundary
+
+No local environment changes are authorized. If exact installed package/version or existing local asset inventory becomes necessary, prepare a separate read-only request first. Do not download weights, run inference, change dependencies, or inspect/process private photo pixels under this task.
+
+### Explicit prohibitions
+
+- No model/checkpoint/weight downloads or execution.
+- No dependency installation, upgrade, downgrade or environment mutation.
+- No model integration or source-code changes.
+- No private dataset inference, annotation, benchmarking or training.
+- No external transfer of photographs, private rights register or permission evidence.
+- No public deployment, resale or redistribution.
+
+### Required deliverable
+
+A candidate-by-candidate provenance matrix with primary-source citations/URLs, exact versions/asset identifiers where known, code/weights/training-data licence distinctions, commercial and redistribution status, runtime constraints, unresolved questions, and a recommendation. Clearly label any candidate as BLOCKED where material rights cannot be established. Preserve source material and review comments; do not silently convert unknowns into approval.
+
+### Owner decision required after research
+
+The owner will decide whether to select a candidate and authorize a separate bounded acquisition/integration task. This active-task entry itself is not that authorization.
+
+---
+
+## COUNCIL-2026-006 — publication complete (2026-12-22)
+
+The owner authorized pushing the accepted foundation commit to its existing feature branch without merging into `main`. Copilot reported successful push and verification:
+- Branch: `council/2026-006-facial-intelligence-foundation`.
+- Local and remote SHA: `1b5610a9128c18e728c6087120c5c6d7edbbe24a`.
+- Remote advanced from `1525ba4` to `1b5610a`.
+- Ahead/behind: `0 / 0`; final worktree clean.
+- No merge or file modifications occurred.
+
+This publication does not change the model-agnostic Gate B acceptance boundary. The next work is provenance research only, subject to owner confirmation of the proposed COUNCIL-2026-007 task.
