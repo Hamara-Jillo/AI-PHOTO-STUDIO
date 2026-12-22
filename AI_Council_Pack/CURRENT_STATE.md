@@ -654,7 +654,7 @@ Proceed to a bounded model and asset provenance clearance task. Qwen is the GitH
 
 ### COUNCIL-2026-007 — model and asset provenance research
 
-Research-only review completed. No model was selected, downloaded or integrated. Findings:
+Research-only review completed. COUNCIL-007 did not select or integrate a model; the separately authorized COUNCIL-011 asset acquisition is recorded below. Findings:
 
 - MediaPipe Face Landmarker provides face landmarks/geometry, not semantic facial-region parsing.
 - The exact official Face Landmarker asset evaluated later was `face_landmarker.task`, SHA-256 `64184E229B263107BC2B804C6625DB1341FF2BB731874B0BCC2FE6544E0BC9FF`.
