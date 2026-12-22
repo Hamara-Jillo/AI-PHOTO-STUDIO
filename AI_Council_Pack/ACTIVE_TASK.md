@@ -622,6 +622,18 @@ No local Copilot task is currently assigned; do not inspect local-only files or 
 **Status: IMPLEMENTED ON REVIEW BRANCH — PULL REQUEST REVIEW / MERGE PENDING.**  
 **Owner authorization:** The owner explicitly replied “Proceed” to the bounded documentation-only synchronization proposal.
 
+
+### Superseding status of earlier active work
+
+- **COUNCIL-2026-007:** Research-only provenance review is complete. No candidate was selected or integrated under that task. The separately authorized official asset acquisition and synthetic smoke test were performed under COUNCIL-2026-011.
+- **COUNCIL-2026-008 through COUNCIL-2026-011:** Compatibility, bounded asset inspection and the authorized synthetic smoke test are complete as recorded in `CURRENT_STATE.md`. No private-photo inference or benchmarking occurred.
+- **COUNCIL-2026-012:** Protocol design and independent review are complete, but the protocol has not been treated as authorization to annotate or benchmark private photographs. The owner's evaluation-only MediaPipe permission is limited and is not full legal clearance.
+- **COUNCIL-2026-013:** Read-only register reconciliation is complete with PASS WITH CONDITIONS; formal owner acceptance was not recorded. The result was not a live filesystem reconciliation.
+- **COUNCIL-2026-014:** Synthetic scoring harness is owner-accepted with conditions; Gate B is closed for that bounded deliverable only.
+- **COUNCIL-2026-019 and COUNCIL-2026-020:** Documentation audit and local evidence fingerprint are complete, with their qualifications and open findings preserved.
+
+There is no currently authorized private-photo benchmark, model selection/integration or new engineering implementation task. Any next technical milestone requires a separate owner decision and task-specific authorization.
+
 ### Objective and scope
 
 Synchronize the five authoritative Council Pack documents on a branch created from the current `main` commit. Preserve the divergent foundation feature branch; do not merge, rebase or cherry-pick it.
