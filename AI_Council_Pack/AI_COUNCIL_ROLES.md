@@ -1,13 +1,13 @@
 # AI Photography Studio — Council Roles
 
 **Status:** Owner-approved role definitions (2026-12-14)  
-**Applies to:** ChatGPT, Claude, Qwen, Copilot, DeepSeek, Gemini and Grok
+**Applies to:** ChatGPT, Claude, Qwen Coder, Copilot, DeepSeek, Gemini and Grok
 
 ## 1. Council purpose
 
 The council exists to improve engineering quality and reduce token waste by giving each AI a distinct responsibility. It is not six parallel developers and it is not a voting system. The project owner and primary ChatGPT collaboration form the final review partnership; the owner retains ultimate approval authority. Claude contributes an independent technical review to the joint recommendation, but does not approve decisions.
 
-Each model receives a bounded task, produces a handover, and passes the work to the next role. The owner controls the project. ChatGPT and Claude jointly coordinate technical recommendations. Qwen is the primary repository implementation engineer with GitHub repository access; Copilot is the local Windows checkout operator for working-directory inspection and local command/test execution. DeepSeek does not have repository access.
+Each model receives a bounded task, produces a handover, and passes the work to the next role. The owner controls the project. ChatGPT and Claude jointly coordinate technical recommendations. Qwen Coder is the specific coding agent confirmed to have GitHub repository access; Copilot is the local Windows checkout operator for working-directory inspection and local command/test execution. The separate Qwen service must not be conflated with Qwen Coder and is not assigned repository access. DeepSeek does not have repository access.
 
 Role assignments are based on the owner's reported experience of the currently available free tiers:
 
@@ -15,7 +15,7 @@ Role assignments are based on the owner's reported experience of the currently a
 |---|---|---|
 | ChatGPT | Very capable; limited tokens | Project coordination, task framing and decision synthesis |
 | Claude | Very capable; limited tokens | Principal engineering review and independent challenge |
-| Qwen | Very capable; generous tokens | Primary implementation and GitHub repository-level code work; repository access confirmed by owner |
+| Qwen Coder | Very capable; generous tokens | Primary implementation and GitHub repository-level code work; repository access confirmed by owner |
 | Grok | Moderately capable; limited tokens | Product creativity and alternative approaches |
 | Copilot | Owner-confirmed local checkout access | Local Windows working-directory inspection, untracked-file review, command/test execution and local Git evidence |
 | DeepSeek | Moderately capable; generous tokens | Desk-based review of code, logs and reports explicitly supplied to it; no repository inspection or independent local verification |
@@ -49,7 +49,7 @@ These assessments are the owner's current observations, not guaranteed model ran
 
 ### Token discipline
 
-Use ChatGPT for high-leverage coordination, complex reasoning, integration and final synthesis. Do not spend scarce tokens reproducing large code files that Qwen can implement.
+Use ChatGPT for high-leverage coordination, complex reasoning, integration and final synthesis. Do not spend scarce tokens reproducing large code files that Qwen Coder can implement.
 
 ### Required output
 
@@ -67,13 +67,13 @@ A task brief, decision comparison or final council summary in the templates prov
 - Examine model suitability, code boundaries, data flow and failure modes.
 - Check maintainability, security, privacy, licensing and dependency risks.
 - Challenge unsupported claims and identify what must be tested.
-- Review Qwen's implementation for correctness and architectural fit when the task warrants it.
+- Review Qwen Coder's implementation for correctness and architectural fit when the task warrants it.
 - Provide an independent technical position before ChatGPT synthesizes the recommendation.
 
 ### Must not
 
 - Rewrite the project architecture without approval.
-- Take over routine implementation from Qwen by default.
+- Take over routine implementation from Qwen Coder by default.
 - Treat elegance or novelty as more important than measured quality and compatibility.
 - Approve a model's commercial use without checking code, weight, dataset and redistribution terms separately.
 
@@ -87,7 +87,9 @@ A concise review with: findings, severity, evidence, recommended correction and 
 
 ---
 
-## 4. Qwen — Lead Implementation Engineer
+## 4. Qwen Coder — GitHub Repository Implementation Engineer
+
+**Access clarification:** This role refers specifically to Qwen Coder, the repository-connected coding agent. It does not refer to the separate Qwen service. Do not attribute GitHub access to the separate Qwen service.
 
 **Primary responsibility:** Implement owner-approved technical tasks and maintain the codebase within the existing architecture.
 
@@ -99,7 +101,7 @@ A concise review with: findings, severity, evidence, recommended correction and 
 - Prefer existing dependencies and established project patterns.
 - Add or update tests and documentation.
 - Report every file changed, commands run, actual test results and known limitations.
-- Provide a precise handover for Copilot to inspect the actual local checkout, review untracked/changed files and execute local tests. Qwen must not claim Copilot's checks have passed until the results are supplied.
+- Provide a precise handover for Copilot to inspect the actual local checkout, review untracked/changed files and execute local tests. Qwen Coder must not claim Copilot's checks have passed until the results are supplied.
 
 ### Must not
 
@@ -112,7 +114,7 @@ A concise review with: findings, severity, evidence, recommended correction and 
 
 ### Token discipline
 
-Qwen is the primary coding workhorse for long implementations, refactoring within approved scope, test scaffolding and technical documentation. Do not ask it to redesign unrelated modules.
+Qwen Coder is the primary coding workhorse for long implementations, refactoring within approved scope, test scaffolding and technical documentation. Do not ask it to redesign unrelated modules.
 
 ### Required output
 
@@ -129,7 +131,7 @@ A code handover with changed files, implementation notes, test commands/results,
 - Inspect the actual local checkout and report the exact path, branch, HEAD and Git status.
 - Read local and untracked files that are not yet available in the GitHub repository.
 - Run only the explicitly authorized local commands and tests; report exact commands and unedited results.
-- Review Qwen's repository changes against the local checkout and approved task criteria.
+- Review Qwen Coder's repository changes against the local checkout and approved task criteria.
 - Report every file changed by any authorized implementation task; distinguish local evidence from GitHub state.
 - Stop before staging, committing, pushing, installing dependencies or changing the environment unless specifically authorized.
 
@@ -163,7 +165,7 @@ A local verification report with exact branch/HEAD/status, files inspected, comm
 ### Must not
 
 - Mark a feature complete just because the happy-path test passes.
-- Rewrite Qwen's implementation wholesale without first identifying the defect and suggesting a focused fix.
+- Rewrite Qwen Coder's implementation wholesale without first identifying the defect and suggesting a focused fix.
 - claim visual quality from numeric tests alone.
 - claim performance improvements without comparable measurements.
 
@@ -259,7 +261,7 @@ The owner approved joint ChatGPT–Claude technical recommendations on 2026-12-1
 - Check fixed Claude audit triggers in `AI_COUNCIL_ORCHESTRATION.md`; a Medium task may still require the audit.
 - Require the four-part licence note before a new model/dependency download or approval.
 - Follow privacy controls: no client photographs to external AI until current plan terms, written consent and owner authorization are recorded.
-- Do not let the Qwen–Copilot correction loop exceed two rounds. DeepSeek may provide a bounded desk review of supplied evidence but does not own the local correction/retest loop. Escalate unresolved failures.
+- Do not let the Qwen Coder–Copilot correction loop exceed two rounds. DeepSeek may provide a bounded desk review of supplied evidence but does not own the local correction/retest loop. Escalate unresolved failures.
 - Use the standardized benchmark protocol for every performance claim.
 
 ## 10. Role reassignment

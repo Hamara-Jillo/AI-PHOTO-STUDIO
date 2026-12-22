@@ -181,3 +181,31 @@ Append new decisions below. Do not reuse IDs. Mark older entries `SUPERSEDED` on
 - **Reason:** The bounded deliverable and reported acceptance evidence met the agreed foundation scope.
 - **Consequences / follow-up:** The commit is published on `council/2026-006-facial-intelligence-foundation`, not merged into `main`. The accepted scope is limited to contracts/provider protocols, input validation, non-destructive orchestration foundations and synthetic test coverage. Model selection/integration, model or weight downloads, dependency/environment changes, private-photo inference/annotation/benchmarking, training/fine-tuning, public deployment, resale and redistribution remain unauthorized. Next proposed task is provenance research only; owner selection and any acquisition/integration authorization must be separate.
 - **Supersedes:** Any earlier statement that COUNCIL-2026-006 was awaiting owner Gate B acceptance or that its foundation commit remained uncommitted/unpushed.
+
+---
+
+### DEC-2026-013: COUNCIL-2026-014 synthetic scoring harness acceptance
+- **Date proposed:** 2026-12-22
+- **Date decided:** 2026-12-22
+- **Status:** APPROVED WITH CONDITIONS
+- **Decision owner:** Project owner
+- **Task ID:** COUNCIL-2026-014
+- **Context/problem:** The model-independent synthetic scoring harness and its correction/audit rounds were ready for an explicit owner Gate B decision. COUNCIL-019's independent documentation audit and COUNCIL-020's local evidence fingerprint were complete.
+- **Options considered:** (1) Accept the synthetic scoring harness with documented residual findings and strict authorization boundaries; (2) defer acceptance pending additional correction work.
+- **AI recommendations:**
+  - ChatGPT: accept with conditions; keep M4, M5, C3 and earlier low findings open and restrict acceptance to the synthetic scoring harness.
+  - Claude: COUNCIL-019 independent documentation audit verdict PASS WITH CONDITIONS; E1–E4 closed, G1–G4 are low-severity record-keeping errata that can be recorded without another correction round.
+  - Copilot: reported 43 focused tests passed in COUNCIL-017 and supplied COUNCIL-020 local evidence fingerprints/status. COUNCIL-020 did not rerun tests.
+- **Evidence considered:** COUNCIL-014 through COUNCIL-017 implementation and correction reports; Claude's independent audits, including final COUNCIL-019 documentation audit dated 2026-12-22; COUNCIL-020 local verification report; 43/43 focused tests reported by Copilot for COUNCIL-017 and independently rerun by Claude on supplied copies under Python 3.12.3/Linux. The Windows test execution remains Copilot-reported; Claude did not independently execute the Windows environment.
+- **Owner's decision:** The owner explicitly stated: “I formally accept COUNCIL-014 with the conditions listed above.” COUNCIL-014 is ACCEPTED WITH CONDITIONS; Gate B is CLOSED for the synthetic scoring harness only.
+- **Reason:** The bounded synthetic scoring deliverable and its documented test/audit evidence met the owner's acceptance decision, while known limitations remain visible and do not justify overstating the harness's capabilities.
+- **Consequences / follow-up:**
+  - M4 remains OPEN: no multi-face landmark-to-face association or aggregation layer.
+  - M5 remains OPEN: missing landmarks may be omitted from NME; NME must not be used alone and must be interpreted with missing-prediction and visible-ground-truth counts.
+  - C3 remains OPEN: extreme finite numerical values can overflow during distance aggregation and produce infinite mean displacement/NME.
+  - Earlier unresolved low-severity findings remain OPEN.
+  - COUNCIL-019 G1–G4 are recorded as historical errata; no additional documentation correction round is required.
+  - COUNCIL-020 source/test hashes identify the current local files, but exact byte-for-byte comparison with COUNCIL-017 is unavailable because prior hashes were not recorded.
+  - This decision does not authorize private-photo annotation/benchmarking, model selection/integration, training/fine-tuning, dependency/environment changes, public deployment, resale or redistribution. Separate owner authorization and applicable gates are required.
+  - The COUNCIL-014 scoring harness and report artifacts remain local/untracked as of COUNCIL-020; this decision does not publish them.
+- **Supersedes:** Any earlier status stating COUNCIL-014 Gate B acceptance was pending. It does not supersede DEC-2026-012 or authorize work outside the scope above.

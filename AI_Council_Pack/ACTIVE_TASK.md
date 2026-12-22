@@ -614,3 +614,39 @@ The research must separately assess exact upstream source code, pretrained weigh
 **Deliverable:** a candidate-by-candidate provenance matrix and evidence-backed shortlist/recommendation, with citations/URLs and explicit unknowns. After the report, the owner will make any model-selection decision and separately authorize or reject a future acquisition/integration task.
 
 No local Copilot task is currently assigned; do not inspect local-only files or mutate the local environment.
+
+---
+
+## COUNCIL-2026-021 — Council Pack synchronization (2026-12-22)
+
+**Status: IMPLEMENTED ON REVIEW BRANCH — PULL REQUEST REVIEW / MERGE PENDING.**  
+**Owner authorization:** The owner explicitly replied “Proceed” to the bounded documentation-only synchronization proposal.
+
+### Objective and scope
+
+Synchronize the five authoritative Council Pack documents on a branch created from the current `main` commit. Preserve the divergent foundation feature branch; do not merge, rebase or cherry-pick it.
+
+### Source-of-truth updates
+
+- `CURRENT_STATE.md`: appended the COUNCIL-007–020 research, compatibility, dataset, synthetic-harness, audit, owner-acceptance and evidence-fingerprint history.
+- `ACTIVE_TASK.md`: recorded COUNCIL-014/019/020 as completed, documented their boundaries, and stated that no new engineering task is authorized automatically.
+- `DECISION_LOG.md`: appended DEC-2026-013 recording the owner's explicit COUNCIL-014 acceptance with conditions.
+- `AI_COUNCIL_ROLES.md`: clarified Qwen Coder as the GitHub repository-access implementation agent; retained Copilot as local Windows operator and DeepSeek as supplied-artifact desk reviewer.
+- `AI_COUNCIL_ORCHESTRATION.md`: aligned repository-access naming and workflow references with the same role boundaries.
+
+### Important qualifications retained
+
+- COUNCIL-014's 43 passing tests remain historical COUNCIL-017 evidence, not new COUNCIL-019/020 test results.
+- COUNCIL-020 fingerprints identify current local files; exact byte-for-byte comparison with COUNCIL-017 is unavailable because earlier source/test hashes were not recorded.
+- COUNCIL-019 G1–G4 remain documented as historical errata; no further correction round was opened.
+- M4, M5, C3 and earlier low-severity findings remain open.
+- COUNCIL-014 acceptance does not authorize private-photo benchmarking, model selection/integration or deployment.
+- The local scoring harness and reports remain untracked/local-only and are not published by this documentation task.
+
+### Restrictions
+
+Documentation only. No application source, tests, local files, private photographs, rights register, dependencies or environment were changed. No operation was performed on the foundation feature branch. No merge into `main` is included in this task.
+
+### Next step
+
+Review the pull request diff and merge only after separate approval. Publication of COUNCIL-014 local artifacts and integration of the COUNCIL-006 foundation remain separate tasks requiring their own scope and authorization.

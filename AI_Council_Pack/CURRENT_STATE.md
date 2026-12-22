@@ -647,3 +647,141 @@ This Gate B acceptance covers the model-agnostic contracts, provider protocols, 
 ### Next active work
 
 Proceed to a bounded model and asset provenance clearance task. Qwen is the GitHub repository-access agent for repository-visible research and review; Copilot remains the local Windows checkout operator. Research must identify exact candidate code, checkpoint/weight files, training datasets and applicable primary-source licence/terms, including commercial use, redistribution, derived assets and restrictions. No candidate is selected by this status update. No download, execution, integration, dependency change or private-photo processing is authorized. Present evidence and a recommendation to the owner before any selection or acquisition.
+
+---
+
+## COUNCIL-2026-007 through COUNCIL-2026-013 — provenance, compatibility and dataset evidence (2026-12-22)
+
+### COUNCIL-2026-007 — model and asset provenance research
+
+Research-only review completed. No model was selected, downloaded or integrated. Findings:
+
+- MediaPipe Face Landmarker provides face landmarks/geometry, not semantic facial-region parsing.
+- The exact official Face Landmarker asset evaluated later was `face_landmarker.task`, SHA-256 `64184E229B263107BC2B804C6625DB1341FF2BB731874B0BCC2FE6544E0BC9FF`.
+- MediaPipe source/model licensing evidence does not establish complete training-data provenance. Commercial/legal clearance remains unresolved where exact data rights are not established.
+- YuNet checkpoint provenance and rights remain unresolved; do not infer training-dataset terms from evaluation-dataset references.
+- InsightFace code licensing does not grant commercial rights to non-commercial pretrained model-zoo weights.
+- CelebAMask-HQ terms present material non-commercial and redistribution restrictions; it is not a commercially cleared route on the evidence reviewed.
+- PP-HumanSeg is general human segmentation, not semantic facial parsing.
+- No commercially cleared facial semantic parser was established among the candidates reviewed. This is not a universal claim about all possible parsers.
+
+### COUNCIL-2026-008 and COUNCIL-2026-009 — MediaPipe compatibility
+
+- Local environment reported Python 3.14.7 and MediaPipe 1.4.0.
+- MediaPipe 1.4.0 exposed the supported FaceLandmarker API and imported successfully.
+- MediaPipe 0.10.21 Windows wheel/runtime constraints did not justify downgrading the existing environment.
+- No dependency downgrade or environment mutation was authorized or performed.
+
+### COUNCIL-2026-010 and COUNCIL-2026-011 — asset inspection and synthetic smoke test
+
+- No existing official task asset was found in the bounded local search.
+- The owner authorized acquisition of the exact official asset and one synthetic smoke test.
+- Asset stored outside the project at `%LOCALAPPDATA%\AI-PHOTO-STUDIO-MODELS\mediapipe\face_landmarker\1\face_landmarker.task`.
+- Download succeeded; size 3,758,596 bytes; SHA-256 recorded above.
+- FaceLandmarker IMAGE-mode construction and one synthetic geometric-image inference succeeded; zero faces were detected, as expected for the synthetic fixture.
+- This establishes API/asset smoke-test feasibility only, not production suitability or private-photo benchmark performance.
+- No private photographs were processed.
+
+### COUNCIL-2026-012 — Facial Intelligence Benchmark Protocol
+
+Protocol design received Grok product challenge and Claude technical review. Claude's final verdict was PASS WITH CONDITIONS and identified three High pre-approval conditions: prohibit model-assisted ground-truth annotation (or disclose it and exclude the affected candidate), explicitly decide evaluation-only MediaPipe permission, and validate the scoring harness against synthetic known-answer fixtures. Additional methodological issues and owner parameter decisions were recorded.
+
+The owner explicitly permitted bounded local evaluation-only use of the existing MediaPipe asset before remaining training-data provenance questions were resolved, with no training, redistribution, publication, external transfer or commercial deployment. This permission did not authorize real-photo annotation or benchmarking and is not full legal clearance. COUNCIL-012 protocol execution and private-photo benchmark authorization remain separate owner decisions.
+
+### COUNCIL-2026-013 — private dataset register reconciliation
+
+Copilot performed the owner-authorized read-only register reconciliation:
+
+- 89 unique image records; 83 marked cleared for the specifically described POC scope; 6 unresolved and excluded.
+- Ten ARW records: nine among the 83 approved records and one among the six excluded records.
+- No duplicate or unmatched IDs/paths were reported in the register.
+- Register SHA-256 was unchanged.
+- The task did not re-enumerate live image directories or compare the register against current filesystem contents. It is not a full filesystem reconciliation.
+- No photographs were opened or processed; no external transfer or Git change occurred.
+- Verdict: PASS WITH CONDITIONS. Formal owner acceptance of COUNCIL-013 was not recorded.
+
+---
+
+## COUNCIL-2026-014 through COUNCIL-2026-019 — synthetic scoring harness and independent audits (2026-12-22)
+
+### COUNCIL-2026-014 — synthetic scoring harness
+
+The owner authorized implementation and synthetic validation of a model-independent scoring harness. The work covers detection matching/scoring, landmark scoring, coordinate conventions and transformations, EXIF orientation, perturbation/determinism metrics, and synthetic known-answer tests.
+
+- COUNCIL-014 initial implementation and correction rounds COUNCIL-015, COUNCIL-016 and COUNCIL-017 produced the current reported implementation.
+- Claude independently audited correction rounds. H1 pixel-centre coordinate mapping was closed; subsequent numeric, regression and documentation findings were corrected or retained as explicitly open limitations.
+- Copilot reported 43 focused tests passed, 0 failed, 0 skipped, with no warnings on Python 3.14.7, NumPy 2.5.5, Pillow 13.0.0 and OpenCV 5.1.0.
+- Claude independently reran the 43-test suite on supplied copies under Python 3.12.3/Linux and performed additional mathematical/property checks. Claude did not verify the Windows execution itself.
+- The 43-test result is COUNCIL-017 historical evidence. It was not rerun in COUNCIL-018, COUNCIL-019 or COUNCIL-020.
+
+### COUNCIL-018 and COUNCIL-019 — documentation corrections
+
+- COUNCIL-018 corrected audit-documentation issues and received Claude's PASS WITH CONDITIONS documentation audit.
+- COUNCIL-019 corrected historical attribution and wording. Claude's independent audit dated 2026-12-22 returned PASS WITH CONDITIONS. E1–E4 were closed.
+- Claude identified G1–G4 as low-severity record-keeping errata: (G1) semantics-report pointer was added in COUNCIL-018, not COUNCIL-019; (G2) COUNCIL-019 also replaced the COUNCIL-017 C2 bullet; (G3) COUNCIL-019 replaced the COUNCIL-018 F1 paragraph in place; and (G4) the COUNCIL-015/EXIF-vs-NME distinction was added after the original COUNCIL-016 report.
+- The owner/coordinator disposition is to record G1–G4 as errata without another correction round. No critical, high or medium findings were reported.
+- M4, M5, C3 and earlier unresolved low-severity findings remain open.
+
+### COUNCIL-014 owner decision — Gate B closed with conditions
+
+On 2026-12-22, the owner explicitly stated: “I formally accept COUNCIL-014 with the conditions listed above.”
+
+**Status: ACCEPTED WITH CONDITIONS; Gate B CLOSED for the synthetic scoring harness only.**
+
+Conditions:
+- M4 remains open: no multi-face landmark-to-face association or aggregation layer.
+- M5 remains open: missing landmarks can be omitted from NME; NME must not be used alone and must be reported with missing-prediction and visible-ground-truth counts.
+- C3 remains open: extreme finite numerical values can overflow during distance aggregation and produce infinite mean displacement/NME.
+- Earlier unresolved low-severity findings remain documented.
+
+This acceptance does not authorize private-photo annotation or benchmarking, model selection/integration, training/fine-tuning, dependency/environment changes, deployment, resale or redistribution. Those activities require separate owner authorization and applicable gates.
+
+---
+
+## COUNCIL-2026-020 — final evidence fingerprint and local Git verification (2026-12-22)
+
+Copilot supplied the following read-only local verification report:
+
+- Branch: `council/2026-006-facial-intelligence-foundation`.
+- HEAD: `1b5610a9128c18e728c6087120c5c6d7edbbe24a`.
+- Status: no staged or tracked modifications; eleven listed paths were untracked (eight Council reports plus the three scoring harness source/test files).
+- Git emitted the existing warning that `C:\Users\Administrator\.config\git\ignore` was inaccessible; status completed successfully.
+- No staging, commit, push, merge, rebase, branch switch, file modification, test execution or private-data access occurred during this read-only verification.
+
+### COUNCIL-014 source/test SHA-256 fingerprints
+
+| File | SHA-256 |
+|---|---|
+| `tests/scoring_harness.py` | `ACD232B366C6D9105FE0F9D28D9BA55DC89FE35402684977B2801CD5813EDAF5` |
+| `tests/test_scoring_harness.py` | `04F4EF4783EF9F10AA4F85A313BEAF07F71F12597EF6A55A31502BD6CE3BC31A` |
+| `tests/test_scoring_coordinates.py` | `8A3E027DF4575C0B9CF70DF720408FD7E305B5EBD47742FA9D22071943E6F6FA` |
+
+### Final report SHA-256 fingerprints
+
+| Report | SHA-256 |
+|---|---|
+| COUNCIL-014 scoring semantics correction | `01736CC5B668655FF9A29FB4AB73BAF6AE697A764722DF3F35F91121484D3629` |
+| COUNCIL-015 implementation | `D288DDA32BC98F3CF7D5FEF72A567B46C9002C77FDBCCAA34A0C02146616BE47` |
+| COUNCIL-016 implementation | `BCBFAC478F6F39FB02AD1910CCB838CDEE67773AA1BCECE0BAECA609604D9031` |
+| COUNCIL-017 implementation | `F975FCA93B198140C7FDE0FDABBAFA1419FC55289BFC7AA02D9A475AD8333102` |
+| COUNCIL-018 implementation | `0BBBC3108D7D6DA0FEB17A65313EFC9A8F8B4BEB26EB66E688EC955B093DFB46` |
+| COUNCIL-019 implementation | `F81AD51F8944F9D6AF8BC4009A7C7E80659FA704FF23968B00768372F17FAADE` |
+
+**Comparison limitation:** COUNCIL-017 did not record earlier SHA-256 values for the source/test files. Exact byte-for-byte comparison with COUNCIL-017 is therefore unavailable. COUNCIL-018 and COUNCIL-019 reports state that source/tests were unchanged in their documentation-only rounds, but the current fingerprints alone cannot prove continuity back to COUNCIL-017.
+
+The report files and scoring harness files remain local/untracked according to the supplied COUNCIL-020 status. This synchronization does not publish those files.
+
+---
+
+## Current authoritative disposition — 2026-12-22
+
+- Gate 0: CLOSED / owner-accepted.
+- Gate A: CLOSED / approved with bounded conditions.
+- COUNCIL-006 foundation: Gate B CLOSED / owner-accepted; committed and pushed on its feature branch, not merged into `main`.
+- COUNCIL-014 synthetic scoring harness: Gate B CLOSED / owner-accepted with conditions.
+- COUNCIL-019 independent documentation audit: PASS WITH CONDITIONS; G1–G4 recorded as errata, no further correction round recommended.
+- COUNCIL-020 evidence fingerprint: completed as a Copilot-supplied local verification report; Git/local facts are not independently executed by ChatGPT.
+- Open findings: M4, M5, C3 and earlier unresolved low-severity findings.
+- No private-photo benchmark, annotation, model selection, model integration, training, deployment, resale or redistribution is authorized by COUNCIL-014 acceptance.
+- The COUNCIL-014 local artifacts are not published to GitHub by this status update.
+- No new engineering task is authorized by this status update. The next milestone requires a separate owner decision and task-specific scope/authorization.
