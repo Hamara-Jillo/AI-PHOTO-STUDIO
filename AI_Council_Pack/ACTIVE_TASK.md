@@ -1,3 +1,29 @@
+# AUTHORITATIVE STATUS ADDENDUM — 2026-12-23
+
+**This addendum supersedes older task-status snapshots below wherever they conflict.** Older entries are retained as historical records.
+
+## Current active coordination position
+
+- **Current workstream:** COUNCIL-031 — scoring-harness corrections (M4, M5, C3; subsequent findings N-1/N-2).
+- **Owner direction:** PAUSE COUNCIL-031 at the current findings. Resume phrase: COUNCIL-031-RESUME.
+- **Implementation:** Step 6 is reported by Codex as implemented locally. This coordinator has not independently inspected the live Windows source.
+- **Tests:** Codex reports 65/65 focused tests passing locally. This remains reported evidence, not independently reproduced here.
+- **Independent review:** Claude Step 5 re-audit was PASS WITH CONDITIONS, but predates Step 6. DeepSeek's Step 6 desk review was consistent with reported corrections but could not inspect complete source or rerun tests. Targeted Claude Step 7 delta audit remains pending.
+- **Outstanding:** N-3, L-1–L-5 and I-1–I-3 remain recorded limitations/findings. N-1/N-2 are addressed in the reported Step 6 correction but have not been independently re-audited after that correction.
+- **Acceptance:** COUNCIL-031 is NOT owner-accepted. No Gate B acceptance has been granted.
+- **Git:** No COUNCIL-031 remote implementation branch exists. No COUNCIL-031 code, local audit ZIP or private material is included in this documentation synchronization.
+- **Publication boundary:** This synchronization is documentation-only. It does not merge, accept, close or publish the COUNCIL-031 implementation branch.
+
+## Next action on resumption
+
+Use the resume phrase above. First choose between (a) a targeted Claude Step 6 delta audit or (b) an explicit owner-approved audit waiver with the limitation recorded. Then reconcile findings and present Gate B acceptance. Any code branch closure, implementation publication or merge requires separate owner authorization.
+
+## Project-wide restrictions remain in force
+
+No model selection or integration, private-dataset inference/benchmarking, dependency/environment change, public deployment, resale or redistribution is authorized by this status synchronization. Existing owner-approved Gate 0, Gate A and earlier bounded Gate B decisions retain only their original scope. Keep private photographs, the rights register and permission evidence outside GitHub and external agents.
+
+---
+
 ## Current agent-access assignment — owner correction (2026-12-22)
 
 - **Qwen:** confirmed by the owner to have GitHub repository access. Assign repository-level implementation, inspection and review tasks to Qwen. Do not attribute local Windows command execution or untracked-file inspection to Qwen unless that evidence is separately supplied.
