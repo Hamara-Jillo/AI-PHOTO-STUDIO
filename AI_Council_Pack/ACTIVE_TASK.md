@@ -1,3 +1,25 @@
+# AUTHORITATIVE STATUS ADDENDUM — 2026-12-24
+
+**This addendum supersedes older task-status snapshots below wherever they conflict. Older entries are retained as historical records.**
+
+## Current active coordination position
+
+- **Immediate workstream:** COUNCIL-032D — dataset governance specification and documentation synchronization.
+- **Owner decision:** COUNCIL-032D dataset policy approved. The owner confirms `input/benchmark 3/` as the primary owner-supplied dataset; Unsplash Lite as secondary internal ML research/training data; synthetic fixtures for controlled testing; Unsplash Full excluded; MIT–Adobe FiveK kept separate as a research-only track; existing COUNCIL-005 POC scope unchanged.
+- **Owner authorization (2026-12-24):** Photograph processing, model training, code changes and publication of project documentation to GitHub are authorized as broad activity categories, subject to dataset-specific permissions and the restrictions recorded in `COUNCIL-2026-032D_DATASET_GOVERNANCE.md`.
+- **Primary-photo rule:** Where the owner personally took the photograph and is its rights holder, no separate per-image photographer copyright-licence check is required by default. Identifiable people, children, client/contractual restrictions, third-party content and uncertain source/rights remain flagged for purpose-specific review.
+- **Unsplash Lite:** Internal ML training/research only under the supplied licence. Commercial deployment of Lite-trained weights remains unresolved and is not authorized by this synchronization.
+- **FiveK:** Separate research-only track; written permission/rights clarification remains pending for product-oriented or commercial use.
+- **Privacy/storage:** Private photos, image-level manifests, hashes, annotations and permission evidence remain outside GitHub and external AI services. The project directory was previously reported OneDrive-synced; do not claim fully local-only handling until sync status is checked.
+- **COUNCIL-031:** Remains PAUSED by owner; not owner-accepted. Resume phrase remains `COUNCIL-031-RESUME`.
+- **Next technical milestone:** COUNCIL-033 Step 1 — reproducible evaluation data/annotation foundation. Its bounded implementation instruction has been issued; implementation evidence has not yet been supplied or accepted.
+
+## Documentation synchronization boundary
+
+This branch contains governance/status documentation only. It does not contain photographs, image-level manifest records, hashes, annotations, permission evidence, model weights or private metadata. It does not perform inventory, inference, annotation, evaluation or training. Review and merge remain separate from owner acceptance of technical implementation.
+
+---
+
 # AUTHORITATIVE STATUS ADDENDUM — 2026-12-23
 
 **This addendum supersedes older task-status snapshots below wherever they conflict.** Older entries are retained as historical records.
