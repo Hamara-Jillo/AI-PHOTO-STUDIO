@@ -209,3 +209,18 @@ Append new decisions below. Do not reuse IDs. Mark older entries `SUPERSEDED` on
   - This decision does not authorize private-photo annotation/benchmarking, model selection/integration, training/fine-tuning, dependency/environment changes, public deployment, resale or redistribution. Separate owner authorization and applicable gates are required.
   - The COUNCIL-014 scoring harness and report artifacts remain local/untracked as of COUNCIL-020; this decision does not publish them.
 - **Supersedes:** Any earlier status stating COUNCIL-014 Gate B acceptance was pending. It does not supersede DEC-2026-012 or authorize work outside the scope above.
+
+
+---
+
+## Owner direction recorded 2026-12-23 — COUNCIL-031 pause
+
+- **Task:** COUNCIL-031 — scoring-harness corrections and audit.
+- **Status:** PAUSED at current findings by explicit owner direction.
+- **Resume phrase:** COUNCIL-031-RESUME.
+- **Evidence at pause:** Codex reports Step 6 implementation and 65 focused tests passing. Claude Step 5 re-audit was PASS WITH CONDITIONS but predates Step 6. DeepSeek's Step 6 desk review was consistent with reported corrections but could not verify complete source or rerun tests. Targeted Claude Step 7 delta audit remains pending.
+- **Outstanding:** N-1/N-2 are provisionally addressed by reported Step 6 changes but not independently re-audited after those changes. N-3, L-1–L-5 and I-1–I-3 remain documented.
+- **Acceptance:** This pause is not Gate B acceptance. COUNCIL-031 remains NOT OWNER ACCEPTED.
+- **Restrictions:** No further implementation, audit, staging, commit, push, merge, publication or branch closure is authorized merely by this pause. On resumption, first decide between targeted Claude delta audit and an explicitly owner-approved audit waiver. Gate B acceptance and any later Git publication/closure remain separate owner decisions.
+
+This entry records the owner's workflow direction; it does not create a new technical acceptance or expand any prior authorization.
