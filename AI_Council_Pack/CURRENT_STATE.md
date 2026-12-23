@@ -1,3 +1,37 @@
+# AUTHORITATIVE PROJECT STATUS ADDENDUM — 2026-12-23
+
+**Read this addendum as the current snapshot.** Older snapshots below are preserved as historical records; several contain superseded task and gate statements.
+
+## Current position
+
+- Project: AI Photography Studio, local-first and non-destructive.
+- Gate 0: CLOSED / OWNER ACCEPTED (2026-12-19).
+- Gate A: CLOSED / OWNER APPROVED WITH BOUNDED CONDITIONS (2026-12-21).
+- COUNCIL-006 model-agnostic facial-analysis foundation: Gate B CLOSED / OWNER ACCEPTED (2026-12-22), limited to that foundation.
+- COUNCIL-014 synthetic scoring harness: Gate B CLOSED / OWNER ACCEPTED (2026-12-22), limited to that harness.
+- COUNCIL-031: PAUSED by owner (2026-12-23); not Gate B accepted. Resume phrase: COUNCIL-031-RESUME.
+- No facial-analysis model has been selected or commercially cleared. No public deployment, resale or redistribution is authorized.
+
+## COUNCIL-031 evidence snapshot
+
+Codex reports Step 6 implemented locally and 65/65 focused tests passing. The final audit package was reported as a 17-entry ZIP with SHA-256 715110f0480089ae46ffcd2ad3291821b1fb91a400d59462a2e59bef55183b09; manifest SHA-256 a75cf9fbf9d105155593b9086320b9a282aabb63526a18d1ca5ad9ce7b6fedf1. These are reported package details, not independently revalidated in this repository synchronization.
+
+Claude's Step 5 re-audit was PASS WITH CONDITIONS and predates Step 6. DeepSeek's subsequent desk review could not verify the full source or rerun tests. Therefore Step 6 changes remain pending targeted independent re-audit. N-1/N-2 are provisionally addressed by the reported correction; N-3, L-1–L-5 and I-1–I-3 remain documented. No owner acceptance has occurred.
+
+## Repository synchronization boundary
+
+This update is a documentation-only Council Pack synchronization. It does not publish source changes, local-only audit ZIPs, private photographs, the private rights register, permission evidence, model assets or credentials. COUNCIL-031 remains paused and separate from this documentation PR.
+
+## Next steps
+
+1. Keep COUNCIL-031 paused until COUNCIL-031-RESUME.
+2. On resumption, obtain a targeted Claude Step 6 delta audit or record an explicit owner-approved waiver.
+3. Reconcile findings and request owner Gate B acceptance.
+4. Obtain separate authorization for any code publication or branch closure.
+5. Continue model provenance and evaluation planning within existing Gate A restrictions; do not select or integrate uncleared models.
+
+---
+
 ## Current agent-access assignment — owner correction (2026-12-22)
 
 - **Qwen:** confirmed by the owner to have GitHub repository access. Assign repository-level implementation, inspection and review tasks to Qwen. Do not attribute local Windows command execution or untracked-file inspection to Qwen unless that evidence is separately supplied.
