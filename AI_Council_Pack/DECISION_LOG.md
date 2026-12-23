@@ -224,3 +224,30 @@ Append new decisions below. Do not reuse IDs. Mark older entries `SUPERSEDED` on
 - **Restrictions:** No further implementation, audit, staging, commit, push, merge, publication or branch closure is authorized merely by this pause. On resumption, first decide between targeted Claude delta audit and an explicitly owner-approved audit waiver. Gate B acceptance and any later Git publication/closure remain separate owner decisions.
 
 This entry records the owner's workflow direction; it does not create a new technical acceptance or expand any prior authorization.
+
+
+---
+
+### DEC-2026-014: COUNCIL-032D dataset governance and activity authorization
+- **Date proposed:** 2026-12-24
+- **Date decided:** 2026-12-24
+- **Status:** APPROVED
+- **Decision owner:** Project owner
+- **Task ID:** COUNCIL-2026-032D
+- **Context/problem:** The project needs explicit dataset roles and handling rules before expanding facial-analysis evaluation and model development. Earlier Council records contain blanket restrictions that predate the owner's current authorization.
+- **Options considered:** (1) Continue treating every dataset as subject to the same per-image photographer copyright checks; (2) use a dataset-specific policy that recognizes the owner's own photographs while retaining separate subject/privacy, contractual and third-party-content safeguards.
+- **AI recommendations:** ChatGPT recommended option 2, with dataset-level provenance for personally taken/owned photographs, explicit review flags for identifiable people and exceptions, and separate restrictions for Unsplash Lite, Unsplash Full, FiveK and the existing POC dataset.
+- **Evidence considered:** Owner confirmation that `input/benchmark 3/` contains personally taken photographs; owner confirmation of Unsplash Lite access and supplied licence wording; the owner's explicit agreement to proceed with the recommendations; and the owner's 2026-12-24 authorization of photograph processing, model training, code changes and GitHub documentation publication.
+- **Owner's decision:** APPROVED. Dataset roles and governance are as recorded in `COUNCIL-2026-032D_DATASET_GOVERNANCE.md`. Where the owner personally took and owns a photograph, no separate per-image photographer copyright-licence check is required by default. Identifiable people, children, client/contractual restrictions, third-party copyrighted content and uncertain rights remain subject to purpose-specific review. The owner authorizes photograph processing, model training, code changes and publication of project documentation to GitHub, within the dataset-specific boundaries.
+- **Reason:** This avoids unnecessary duplicate photographer-licence administration for the owner's own work without conflating copyright ownership with the privacy rights of depicted people or rights in third-party content.
+- **Consequences / follow-up:**
+  - `input/benchmark 3/` is the primary owner-supplied dataset for local processing, annotation, evaluation and internal model training, subject to the stated flags and review conditions.
+  - Unsplash Lite remains secondary and limited to internal ML research/training under its supplied licence; commercial deployment of Lite-trained weights remains unresolved.
+  - Unsplash Full remains excluded.
+  - MIT–Adobe FiveK remains a separate research-only track while written commercial/product permissions are investigated.
+  - Existing COUNCIL-005 approval remains limited to 83 records for local facial analysis and non-publishing annotations; six records remain excluded; no model-training expansion is granted to that POC dataset.
+  - No external transfer, public release or redistribution of private photographs/datasets/annotations is authorized.
+  - The project directory was previously reported OneDrive-synced; do not claim fully local-only processing until sync status is checked.
+  - This decision is not a legal opinion or a commercial model-clearance decision.
+- **Supersedes:** Older blanket statements that photograph processing, model training, code changes or documentation publication were categorically unauthorized. It does not supersede dataset-specific licence restrictions, subject/privacy obligations, model/weight licensing, commercial deployment limits, or the COUNCIL-031 pause.
+

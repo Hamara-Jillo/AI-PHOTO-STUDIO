@@ -1,3 +1,45 @@
+# AUTHORITATIVE PROJECT STATUS ADDENDUM — 2026-12-24
+
+**Read this addendum as the current snapshot.** Older snapshots below are preserved as historical records; superseded restrictions and task states remain historical, not current authorization.
+
+## Current position
+
+- Project: AI Photography Studio, local-first and non-destructive.
+- Gate 0: CLOSED / OWNER ACCEPTED (2026-12-19).
+- Gate A: CLOSED / OWNER APPROVED WITH BOUNDED CONDITIONS (2026-12-21), supplemented by the owner's explicit 2026-12-24 activity authorization below.
+- COUNCIL-006 model-agnostic facial-analysis foundation: Gate B CLOSED / OWNER ACCEPTED, limited to that foundation.
+- COUNCIL-014 synthetic scoring harness: Gate B CLOSED / OWNER ACCEPTED WITH CONDITIONS, limited to that harness.
+- COUNCIL-031: PAUSED by owner; not Gate B accepted. Resume phrase: `COUNCIL-031-RESUME`.
+- COUNCIL-032D: dataset governance policy owner-approved; documentation synchronization in progress on `council/2026-032d-dataset-governance`.
+- COUNCIL-033 Step 1: bounded reproducible evaluation data/annotation foundation instruction issued; implementation not yet evidenced.
+- No facial-analysis model has been selected or commercially cleared.
+
+## Owner-approved dataset policy
+
+- `input/benchmark 3/`: primary owner-supplied photographs. Owner confirms personally taken/owned. Local processing, annotation, evaluation and internal model training authorized subject to subject/privacy, client/contractual and third-party-content flags.
+- Unsplash Lite: secondary dataset; internal ML research/training under supplied licence. Commercial deployment of resulting weights unresolved.
+- Synthetic fixtures: controlled known-answer testing.
+- Unsplash Full: excluded.
+- MIT–Adobe FiveK: separate research-only track; commercial/product permission unresolved.
+- Existing COUNCIL-005 POC data: retain 83 approved for limited local facial analysis and non-publishing annotations; six excluded. No expansion to training.
+
+## Owner authorization — 2026-12-24
+
+The owner explicitly authorized photograph processing, model training, code changes and publication of project documentation to GitHub as broad activity categories. This supersedes older blanket statements that these activity categories were not authorized. It does not supersede dataset-specific restrictions, third-party rights, subject privacy requirements, model licensing or downstream commercial-use restrictions.
+
+## Privacy and storage qualifications
+
+- Keep private photographs, image-level manifests, hashes, annotations, consent/permission evidence and identifying metadata out of GitHub and external AI services.
+- The project directory was previously reported OneDrive-synced. Do not claim fully local-only processing until the current sync state and scope are checked. This documentation sync does not change sync settings.
+- The project is for editing assistance, not identity recognition, identity verification, cross-image face matching, surveillance or profiling. Any such scope change requires separate owner authorization and privacy/legal review.
+- Public documentation contains policy and non-identifying status only.
+
+## Repository synchronization boundary
+
+The COUNCIL-032D branch is documentation-only. No photographs, private manifest rows, hashes, annotations, permission evidence, model weights or local inventory outputs are published. No model inference, training or private-photo inventory is performed by this documentation task. PR review/merge is separate from technical Gate B acceptance.
+
+---
+
 # AUTHORITATIVE PROJECT STATUS ADDENDUM — 2026-12-23
 
 **Read this addendum as the current snapshot.** Older snapshots below are preserved as historical records; several contain superseded task and gate statements.
