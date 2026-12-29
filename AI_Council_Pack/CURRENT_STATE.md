@@ -1,3 +1,55 @@
+# AUTHORITATIVE PROJECT STATUS ADDENDUM — 2026-12-29
+
+**This is the latest project snapshot.** Earlier entries are retained as historical records and are superseded wherever they conflict with this addendum.
+
+## Current position
+
+- Project: AI Photography Studio — local-first, assisted professional editing (Option A), with architecture intended to support future high-automation workflows (Option B).
+- Gate 0: CLOSED / OWNER ACCEPTED.
+- Gate A: CLOSED / OWNER APPROVED WITH BOUNDED CONDITIONS.
+- COUNCIL-006 model-agnostic facial-analysis foundation: Gate B CLOSED / OWNER ACCEPTED, limited to that foundation.
+- COUNCIL-014 synthetic scoring harness: Gate B CLOSED / OWNER ACCEPTED WITH CONDITIONS, limited to that harness.
+- COUNCIL-031: PAUSED by owner; not owner-accepted. Resume phrase: `COUNCIL-031-RESUME`.
+- COUNCIL-033: Step 5A implementation package received and inspected. Step 5A is **NOT OWNER ACCEPTED**. A targeted Step 5A.1 correction is now owner-authorized and pending implementation evidence.
+- No facial-analysis model has been selected or commercially cleared.
+
+## COUNCIL-033 — Step 5A and Step 5A.1 status
+
+### Step 5A package review
+
+- The supplied Step 5A ZIP contained 27 entries; its CRC check passed and all 26 payload entries listed in its SHA-256 manifest matched.
+- Coordinator independently ran the supplied focused test suite on Linux: 105 tests, 100 passed, 1 failed, 5 skipped, 0 errors.
+- The failing test is `test_post_hash_path_and_handle_rechecks_reject_changed_targets`. The test's `Path.resolve` patch interferes with Linux opened-handle path lookup, causing an unexpected safety-error branch.
+- Codex-reported Windows result: 106/106 passed. This was not independently reproduced on Windows by the coordinator.
+- The Linux failure is a test-portability/evidence defect; it is not by itself proof that the production safeguard is defective. It nevertheless contradicts the claim that the portability issue was fully corrected.
+- The real `os.walk` mid-traversal replacement test and separate unreadable/corrupt/unrecognized completion tests passed in the coordinator's Linux run.
+- Step 5A remains implemented/reported but not owner-accepted. No Gate B acceptance is implied.
+
+### Step 5A.1 authorization
+
+On 2026-12-29, the owner authorized a narrowly scoped correction:
+1. Separate the path-change and opened-handle-change test branches without globally patching `Path.resolve` in a way that interferes with handle lookup.
+2. Preserve all production identity, size, containment, post-hash path and post-hash handle checks.
+3. Demonstrate mutation sensitivity for both post-hash safeguards.
+4. Run the complete focused suite on Linux where available and on Windows, reporting exact results separately.
+5. Regenerate the source/test archive and SHA-256 manifest.
+
+**Current Step 5A.1 status:** AUTHORIZED — IMPLEMENTATION EVIDENCE PENDING. No Step 5A.1 result has yet been supplied or verified. Do not report it as implemented or passed.
+
+### Boundaries
+
+- Synthetic fixtures only; no real photographic inventory, private photo access, model inference or training.
+- No dependency changes, storage remediation, file migration, COUNCIL-031 changes, Git staging/commit/push/merge/rebase or source-code publication under Step 5A.1.
+- No real inventory until the binding storage policy is verified and the owner separately accepts and authorizes that activity.
+- The 2026-12-29 owner-approved primary-dataset purposes are local facial analysis, non-publishing annotations, local model evaluation and local model training, subject to stricter image-level restrictions, privacy/subject review, contractual and third-party-content restrictions. This does not authorize external transfer/publication of private data or commercial deployment/redistribution/publication of derived weights.
+- Unsplash Lite and MIT–Adobe FiveK restrictions remain unchanged; Unsplash Full remains excluded.
+
+## Repository synchronization
+
+This branch is a documentation-only progress update. It records non-identifying governance and test status only. It contains no photographs, image-level manifest rows, hashes, annotations, permission evidence, model weights, credentials or local inventory outputs. It does not publish Step 5A/5A.1 source code or archives, and it does not constitute technical acceptance.
+
+---
+
 # AUTHORITATIVE PROJECT STATUS ADDENDUM — 2026-12-24
 
 **Read this addendum as the current snapshot.** Older snapshots below are preserved as historical records; superseded restrictions and task states remain historical, not current authorization.
