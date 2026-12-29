@@ -1,3 +1,50 @@
+# AUTHORITATIVE ACTIVE TASK ADDENDUM — 2026-12-29
+
+**Latest active technical workstream: COUNCIL-033 — Reproducible Facial-Analysis Evaluation Foundation.**
+
+## Current task status
+
+### Step 5A
+- Status: IMPLEMENTATION PACKAGE RECEIVED; COORDINATOR REVIEW FOUND ONE REMAINING LINUX TEST FAILURE; NOT OWNER ACCEPTED.
+- Archive inspection: 27 ZIP entries, CRC clean, 26 payload manifest entries verified.
+- Coordinator Linux execution: 105 tests; 100 passed, 1 failed, 5 skipped, 0 errors.
+- Failure: `test_post_hash_path_and_handle_rechecks_reject_changed_targets`, caused by test patching of `Path.resolve` interfering with Linux opened-handle path lookup.
+- Codex-reported Windows execution: 106/106 passed; not independently reproduced by coordinator.
+- Other checked Step 5A tests, including real `os.walk` replacement and independent unreadable/corrupt/unrecognized completion cases, passed in the coordinator's Linux execution.
+
+### Step 5A.1
+- Status: OWNER AUTHORIZED 2026-12-29 — IMPLEMENTATION EVIDENCE PENDING.
+- Scope is limited to correcting the Linux post-hash test portability issue while preserving production security checks, demonstrating mutation sensitivity for both post-hash checks, running complete focused suites on Linux and Windows where available, and regenerating the evidence archive and manifest.
+- Required command:
+  `python -B -m unittest -v tests.test_face_analysis_dataset tests.test_face_analysis_foundation`
+- Windows command:
+  ` .\.venv\Scripts\python.exe -B -m unittest -v tests.test_face_analysis_dataset tests.test_face_analysis_foundation`
+- Report actual Linux and Windows results separately. Do not infer Linux success from Windows.
+- No further audit, acceptance, publication or implementation is authorized automatically after delivery; coordinator must reconcile evidence and recommend the next gate.
+
+## Owner-approved purpose model
+
+The primary owner-supplied dataset may independently support:
+- `local_facial_analysis`
+- `nonpublishing_annotations`
+- `local_model_evaluation`
+- `local_model_training`
+
+Permissions are represented as a collection of independently granted purposes at dataset-default and image-record levels. Image-level restrictions remain binding and may narrow defaults. Unknown purposes/acquisition classes fail closed. This does not alter existing POC limits, Unsplash Lite/Full or FiveK boundaries, external-transfer/publication restrictions, or separate derived-weight commercial clearance.
+
+## Standing boundaries
+
+- Synthetic fixtures only for Step 5A.1.
+- No real photo inventory or private dataset processing.
+- No model inference/training, downloads or dependency changes.
+- No storage remediation, path migration or file move/copy/rename/delete.
+- No COUNCIL-031 work.
+- No staging, commit, push, merge, rebase or code publication by the Step 5A.1 operator.
+- Storage policy remains binding; verification/remediation remains deferred. Do not claim current storage compliance.
+- COUNCIL-031 remains paused until `COUNCIL-031-RESUME`.
+
+---
+
 # AUTHORITATIVE STATUS ADDENDUM — 2026-12-24
 
 **This addendum supersedes older task-status snapshots below wherever they conflict. Older entries are retained as historical records.**
