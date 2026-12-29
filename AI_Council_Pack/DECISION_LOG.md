@@ -251,3 +251,31 @@ This entry records the owner's workflow direction; it does not create a new tech
   - This decision is not a legal opinion or a commercial model-clearance decision.
 - **Supersedes:** Older blanket statements that photograph processing, model training, code changes or documentation publication were categorically unauthorized. It does not supersede dataset-specific licence restrictions, subject/privacy obligations, model/weight licensing, commercial deployment limits, or the COUNCIL-031 pause.
 
+
+
+---
+
+## DEC-2026-015: Primary owner-supplied dataset multi-purpose permission representation
+- **Date proposed:** 2026-12-29
+- **Date decided:** 2026-12-29
+- **Status:** APPROVED
+- **Decision owner:** Project owner
+- **Task ID:** COUNCIL-2026-033
+- **Context/problem:** The Step 5 permission schema represented each image with one mutually exclusive permission scope, which could not express an image approved for multiple independent local purposes.
+- **Options considered:** (1) retain one scope per record; (2) represent independently granted purposes as a collection on dataset defaults and individual image records.
+- **AI recommendations:** ChatGPT recommended option 2, with per-image restrictions taking precedence and unknown purposes rejected.
+- **Evidence considered:** COUNCIL-033 Step 5 implementation/re-audit findings and the owner's explicit 2026-12-29 decision permitting the primary owner-supplied dataset for local facial analysis, non-publishing annotations, local model evaluation and local model training.
+- **Owner's decision:** APPROVED. Represent permissions as a collection of independently granted purposes, not one mutually exclusive scope. The four approved purposes are `local_facial_analysis`, `nonpublishing_annotations`, `local_model_evaluation` and `local_model_training`.
+- **Reason:** A photo may legitimately be authorized for more than one local purpose; the schema must represent that without broadening the permission boundary.
+- **Consequences / follow-up:**
+  - Dataset defaults and image-level records must use the multi-purpose representation.
+  - Stricter image-level restrictions take precedence; unknown purposes and acquisition classes fail closed.
+  - This decision does not override subject/privacy review, client/contractual restrictions, third-party-content restrictions or existing POC boundaries.
+  - No external transfer, publication or redistribution of private photographs or annotations is authorized.
+  - Commercial deployment, redistribution or publication of derived weights requires separate clearance and owner authorization.
+  - Unsplash Lite, Unsplash Full and MIT–Adobe FiveK restrictions remain unchanged.
+  - Step 5A implementation remains not owner-accepted; Step 5A.1 is separately authorized as a narrow test-portability correction.
+- **Supersedes:** The single-purpose schema design only. It does not supersede dataset-specific restrictions or earlier governance decisions.
+
+---
+
