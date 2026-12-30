@@ -1,3 +1,42 @@
+# AUTHORITATIVE ACTIVE TASK ADDENDUM — 2026-12-30
+
+**Current workstream:** COUNCIL-033 — Reproducible Facial-Analysis Evaluation Foundation.
+
+## Step 5B status
+
+- Implementation: reported complete locally by Codex; archive and evidence were reviewed in Claude's 2026-12-30 audit.
+- Claude verdict: **PASS WITH CONDITIONS**. Step 5B is **NOT OWNER ACCEPTED**.
+- Archive SHA-256: `d80b124dee40445a478ca35dac7e18e402603c7f6f2ea9820da50bc28c0ad992`.
+- Claude Linux execution as supplied: 117 run, 111 passed, 1 failed, 5 skipped, 0 errors.
+- Scratch-only adjustment to the test trigger: 117 run, 112 passed, 0 failed, 5 skipped. This is not a production correction or a clean pass of the submitted suite.
+- Codex-reported Windows direct-Python execution: 117/117 passed; not independently reproduced by Claude.
+
+## Open audit items
+
+1. **R2 — Medium:** Linux post-open identity test is coupled to an `lstat` call count and fails. If a correction cycle is later authorized, trigger on the file having been opened and rerun the actual Linux suite.
+2. **R3 — Low:** add a mutation-sensitive test for the default-acquisition-class guard. The audit showed the mutation can otherwise allow a training record under an approved `synthetic` default.
+3. **R1 — Low residual:** directory delete/recreate can reuse an inode during traversal on Linux; document the race and its limitation.
+4. **R4 — provenance resolved:** owner confirmed the `benchmark_openvino.py` modification is owner-originated, not a Codex/Step5B change. Exact diff, timing and technical impact remain unverified.
+
+## Closed findings
+
+F1 inventory serialization/loader round-trip; F2 demonstrated directory replacement/removal handling; F3 traversal identity/unvisited-folder mutation sensitivity; F4 owner-default eligibility implementation; F5 separate incomplete-status tests; F6 non-UTF-8 path handling and staging cleanup; F8 schema-version rejection. F7 is only partially closed because the post-open test fails on Linux.
+
+## Direction and boundaries
+
+- Do not initiate Step 5C or another correction cycle automatically; the owner has not authorized one.
+- No real inventory or private-photo processing.
+- No model inference, training, downloads or dependency changes.
+- No storage remediation, path migration or file move/copy/rename/delete.
+- No COUNCIL-031 work; it remains paused until `COUNCIL-031-RESUME`.
+- No source publication, implementation branch changes, staging, commit, push or merge as part of this status update.
+- Storage policy remains binding; current compliance is unverified and real inventory remains prohibited pending verification and separate owner authorization.
+- No private photographs, image-level manifest data, private permission evidence or identifying metadata may be published.
+
+This addendum records the current evidence and boundaries; it is not Step 5B owner acceptance or authorization for further implementation.
+
+---
+
 # AUTHORITATIVE ACTIVE TASK ADDENDUM — 2026-12-29
 
 **Latest active technical workstream: COUNCIL-033 — Reproducible Facial-Analysis Evaluation Foundation.**
