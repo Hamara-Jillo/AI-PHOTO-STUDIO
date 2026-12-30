@@ -1,3 +1,63 @@
+# AUTHORITATIVE PROJECT STATUS ADDENDUM — 2026-12-30
+
+**This is the latest project snapshot.** Earlier entries are retained as historical records and are superseded wherever they conflict with this addendum.
+
+## Current position
+
+- COUNCIL-031 remains PAUSED by owner; resume phrase: `COUNCIL-031-RESUME`. It is not owner-accepted.
+- COUNCIL-033 Step 5A remains NOT OWNER ACCEPTED.
+- COUNCIL-033 Step 5A.1 correction was explicitly OWNER ACCEPTED on 2026-12-29, limited to that correction.
+- COUNCIL-033 Step 5B implementation is reported complete locally. Claude's 2026-12-30 independent technical audit returned **PASS WITH CONDITIONS**. Step 5B is **NOT OWNER ACCEPTED**.
+- No facial-analysis model has been selected or commercially cleared.
+
+## COUNCIL-033 — Step 5B audit status (2026-12-30)
+
+### Evidence reviewed by Claude
+
+- Step 5B source/test archive SHA-256: `d80b124dee40445a478ca35dac7e18e402603c7f6f2ea9820da50bc28c0ad992`.
+- Archive: 19 entries; CRC clean; all 18 payload entries listed in `SHA256SUMS.txt` matched.
+- Claude's submitted Linux suite: 117 run, 111 passed, 1 failed, 5 skipped, 0 errors.
+- A scratch-only test adjustment produced 117 run, 112 passed, 0 failed, 5 skipped. This was not a production-source correction or a clean submitted-suite pass.
+- Codex-reported Windows direct-Python result: 117/117 passed. This was not independently reproduced by Claude.
+- Claude verified the reported source changes and performed synthetic-only probes/mutation checks on scratch copies. No real photographs or private inventory were used.
+
+### Findings and disposition
+
+- **F1 CLOSED:** inventory output now round-trips through serialization and the public loader.
+- **F2 CLOSED for demonstrated cases:** directory link swap, removal and replacement cases are detected and fail the inventory.
+- **F3 CLOSED:** the traversal tests detect removal of the relevant identity/unvisited-folder checks.
+- **F4 CLOSED in code:** owner-default eligibility is constrained by the owner's explicit policy decision. A remaining test gap is recorded as R3.
+- **F5 CLOSED:** unreadable and unrecognized conditions are tested separately and affect completion status.
+- **F6 CLOSED:** non-UTF-8/surrogate folder-link handling no longer crashes and staging cleanup was demonstrated.
+- **F7 PARTIALLY CLOSED:** post-hash identity checks are exercised; the post-open identity test still fails on Linux because its trigger relies on an `lstat` call count.
+- **F8 CLOSED:** schema 1 rejects the schema 2 `purposes` field.
+- **R1 LOW — residual race:** deleting and recreating a folder during traversal can reuse the same inode on Linux, allowing a run to report complete with an incomplete record set. Claude recommends documenting this residual race.
+- **R2 MEDIUM — OPEN:** `test_open_inventory_file_post_open_lstat_identity_recheck` fails on Linux because the test trigger counts `lstat` calls. Correct the test trigger to respond to the file having been opened, not a call count, then rerun the actual Linux suite.
+- **R3 LOW — OPEN:** add a regression test proving that removing the default-acquisition-class guard is detected; Claude's mutation probe showed an owner training record could otherwise be accepted under an approved `synthetic` default.
+- **R4 MEDIUM — OWNER ORIGIN CONFIRMED:** the owner clarified on 2026-12-30 that the `benchmark_openvino.py` modification was made by the owner. Do not attribute it to Codex or Step 5B. Its exact diff, timing and technical impact remain unverified; this clarification is not technical acceptance of the file.
+
+### Deferred and residual risks
+
+- Cloud-sync source preflight still fails open for unconfigured OneDrive for Business, Dropbox, Google Drive and iCloud roots.
+- Hard links to outside files can be inventoried.
+- Output check/use and source-walk races remain.
+- Windows junction, fixed-drive and handle behaviour is based on Codex-reported execution, not Claude's independent Windows execution.
+- Current checkout storage compliance has not been verified. The binding storage policy remains in force; verification/remediation is deferred.
+- Real inventory remains prohibited until storage state is verified and separately accepted/authorized by the owner.
+
+### Authorization boundary
+
+- No Step 5C or further Step 5B correction cycle is authorized by this audit. The owner previously directed that no further correction cycle be initiated automatically.
+- No real inventory, private-photo access, model inference/training, storage remediation, file migration, source publication or other Git changes are authorized by this status record.
+- The owner-approved primary-dataset purposes remain local facial analysis, non-publishing annotations, local model evaluation and local model training, subject to stricter per-image, subject/privacy, client/contractual and third-party-content restrictions.
+- No external transfer/publication/redistribution of private photographs or annotations is authorized. Derived-weight commercial deployment, redistribution or publication requires separate clearance and owner authorization.
+
+## Repository synchronization
+
+This is a documentation-only status update. It contains governance and non-identifying technical status only; no private photographs, image-level manifest rows, hashes, annotations, permission evidence, identifying metadata, model weights, credentials, local inventory outputs, source code or audit archives are included. It does not constitute technical acceptance of Step 5B or authorize real inventory.
+
+---
+
 # AUTHORITATIVE PROJECT STATUS ADDENDUM — 2026-12-29
 
 **This is the latest project snapshot.** Earlier entries are retained as historical records and are superseded wherever they conflict with this addendum.

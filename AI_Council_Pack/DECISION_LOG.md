@@ -1,3 +1,31 @@
+### DEC-2026-016: COUNCIL-033 owner-default eligibility and benchmark modification provenance
+
+- **Date proposed:** 2026-12-30
+- **Date decided:** 2026-12-30
+- **Status:** APPROVED
+- **Decision owner:** Project owner
+- **Task ID:** COUNCIL-2026-033
+- **Context/problem:** The Step 5 audit identified a policy gap in determining when an owner-supplied image record may be eligible under dataset defaults. The Step 5B audit also identified an unexplained modification to `benchmark_openvino.py`.
+- **Options considered:** For default eligibility, allow broad record-level purposes or require an explicitly approved owner-supplied default that grants at least one permitted purpose. For the file modification, retain uncertain attribution or record the owner's clarification.
+- **AI recommendations:** ChatGPT recommended fail-closed default eligibility and recording the owner's attribution separately from technical verification.
+- **Evidence considered:** The owner's explicit 2026-12-29 answer approving the default-eligibility rule; the owner's 2026-12-30 clarification that the `benchmark_openvino.py` modification was made by the owner; Claude's COUNCIL-033 Step 5B audit dated 2026-12-30.
+- **Owner's decision:**
+  1. An owner-supplied record is eligible only when its applicable dataset default is explicitly approved and grants at least one permitted purpose.
+  2. The record's purposes must be a subset of the applicable default's purposes.
+  3. Unknown, excluded, synthetic or other non-owner defaults cannot grant owner-supplied eligibility.
+  4. Per-image restrictions remain binding and override broader defaults.
+  5. The owner made the `benchmark_openvino.py` modification. It must not be attributed to Codex or COUNCIL-033 Step 5B.
+- **Reason:** Eligibility must fail closed and remain bounded by explicit owner-approved defaults; provenance records must distinguish owner changes from agent implementation.
+- **Consequences / follow-up:**
+  - The eligibility rule is an owner policy decision; its implementation and test coverage remain subject to technical verification.
+  - The attribution of the `benchmark_openvino.py` modification is resolved. Its exact diff, timing and technical impact remain unverified, and this decision does not technically accept the file.
+  - Claude's Step 5B verdict remains PASS WITH CONDITIONS, not owner acceptance. R2 and R3 remain open; R1 remains a documented residual risk.
+  - No real inventory, private-photo access, model inference/training, storage remediation, source publication or further correction cycle is authorized by this decision.
+  - No private photographs, image-level manifest rows, hashes, annotations, permission evidence or identifying metadata may be published.
+- **Supersedes:** None. This decision records the owner's default-eligibility policy and provenance clarification; it does not supersede dataset-specific restrictions or authorize work outside existing boundaries.
+
+---
+
 # AI Photography Studio — Decision Log
 
 This file records decisions explicitly approved by the project owner. AI proposals remain recommendations until approved. Append new records; do not silently rewrite prior decisions.
