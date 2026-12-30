@@ -1,3 +1,29 @@
+# ACTIVE TASK STATUS ADDENDUM — 2026-12-30 (COUNCIL-033 STEP 5B.1 ACCEPTED)
+
+## Latest owner decision
+
+**COUNCIL-033 Step 5B.1 is OWNER ACCEPTED.** The owner explicitly confirmed acceptance on 2026-12-30 following Claude's independent technical PASS.
+
+- R2 — post-open identity test: technically closed and owner accepted.
+- R3 — default acquisition-class guard: technically closed and owner accepted.
+- Claude's Linux execution: 118 tests, 113 passed, 0 failed, 5 Windows-only skipped; repeated five times as root and non-root.
+- Windows 11 / CPython 3.14.7: 118/118 passed in submitted transcript; not independently run by Claude.
+- Claude verified the true Step 5B baseline test-file hash and established the exact test delta: R2 rewrite plus one R3 test addition, with no other tests removed or weakened.
+- Archive SHA-256: 3dcd723926037595cf919ea1122fc7c3a0b27b8ef0b37b1bcf9a2b76c2f2ee5c.
+
+## Current task boundary
+
+The Step 5B.1 acceptance is limited to R2 and R3. No Step 5C, unrelated fixes, source-code changes, staging/commit/push/merge/rebase, real-photo inventory, private-data processing, model inference/training or storage remediation is authorized by this acceptance.
+
+Outstanding outside-scope items:
+1. R1 low-severity residual traversal race remains documented.
+2. benchmark_openvino.py owner attribution is known; exact diff, timing and impact remain unverified.
+3. Checkout remains under OneDrive; storage-policy compliance is not verified.
+4. Real inventory remains blocked pending storage verification and separate owner authorization.
+
+**Next action:** no further Step 5B.1 correction is required. Any new implementation step requires a separately bounded owner authorization. The owner remains final decision authority.
+
+---
 # AUTHORITATIVE ACTIVE TASK ADDENDUM — 2026-12-30
 
 **Current workstream:** COUNCIL-033 — Reproducible Facial-Analysis Evaluation Foundation.
