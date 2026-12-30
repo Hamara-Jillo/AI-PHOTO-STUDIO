@@ -1,3 +1,31 @@
+# AUTHORITATIVE PROJECT STATUS ADDENDUM — 2026-12-30 (COUNCIL-033 STEP 5B.1 OWNER ACCEPTANCE)
+
+**This addendum supersedes earlier Step 5B.1 status statements wherever they conflict.**
+
+## Owner acceptance
+
+- On 2026-12-30, the owner explicitly accepted COUNCIL-033 Step 5B.1 after Claude's independent review returned an overall technical **PASS**.
+- **R2 — post-open identity test: CLOSED / TECHNICAL PASS / OWNER ACCEPTED.**
+- **R3 — default acquisition-class guard: CLOSED / TECHNICAL PASS / OWNER ACCEPTED.**
+- **COUNCIL-033 Step 5B.1: OWNER ACCEPTED**, limited to the R2/R3 correction scope.
+- Claude independently ran the 118-test focused suite on Linux as root and non-root, repeated five times: 113 passed, 0 failed, 5 Windows-only skipped. The Windows 11 / CPython 3.14.7 result of 118/118 passed remains submitted execution evidence, not Claude's independent Windows run.
+- Claude verified the original Step 5B test-file baseline hash against the recorded pre-change hash and compared it with the Step 5B.1 test file: the R2 test was rewritten and one R3 test added; no other tests were removed or weakened. Supplied production source files were unchanged.
+- The malformed UTF-16/PowerShell step5b1_changes.diff was not relied upon. The Step 5B baseline package resolved the baseline comparison gap for this review.
+- Review archive SHA-256: 3dcd723926037595cf919ea1122fc7c3a0b27b8ef0b37b1bcf9a2b76c2f2ee5c.
+- Claude's review is technical evidence, not a substitute for owner acceptance; owner acceptance is now explicitly recorded above.
+
+## Boundaries and remaining items
+
+- Acceptance is limited to Step 5B.1 R2/R3. It does not accept all of Step 5B, close R1, or authorize Step 5C.
+- R1 remains a documented low-severity residual traversal race.
+- benchmark_openvino.py remains a separately identified modified file; owner attribution is known, but exact diff, timing and technical impact remain unverified.
+- Current checkout storage compliance remains unverified; the checkout path is under OneDrive, contrary to the binding storage policy.
+- Real inventory remains blocked pending storage verification and separate owner authorization.
+- No additional code changes or evidence collection are required to close R2/R3. This status update does not authorize unrelated code changes, real-photo inventory, private-data processing, model inference/training, storage remediation, staging, source publication or other work outside the accepted scope.
+
+## Repository synchronization
+
+Documentation-only Council Pack update. No private photographs, image-level manifest data, hashes, annotations, permission evidence, identifying metadata, model weights, credentials, local inventory outputs or source code are included.
 # AUTHORITATIVE PROJECT STATUS ADDENDUM — 2026-12-30
 
 **This is the latest project snapshot.** Earlier entries are retained as historical records and are superseded wherever they conflict with this addendum.
