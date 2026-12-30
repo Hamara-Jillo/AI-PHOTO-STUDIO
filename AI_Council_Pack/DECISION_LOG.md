@@ -307,3 +307,30 @@ This entry records the owner's workflow direction; it does not create a new tech
 
 ---
 
+
+---
+
+### DEC-2026-016: COUNCIL-033 Step 5B.1 owner acceptance (R2/R3)
+
+- **Date proposed:** 2026-12-30
+- **Date decided:** 2026-12-30
+- **Status:** APPROVED / OWNER ACCEPTED
+- **Decision owner:** Project owner
+- **Task ID:** COUNCIL-2026-033 Step 5B.1
+- **Context/problem:** Step 5B.1 supplied narrowly scoped corrections for the Step 5B audit findings R2 (post-open identity test trigger) and R3 (default acquisition-class guard mutation test). Claude's independent review was required before owner acceptance.
+- **Options considered:** (1) Accept Step 5B.1 based on the independent technical PASS; (2) defer acceptance and request further evidence or corrections.
+- **AI recommendations:** Claude independently reviewed the supplied archive and returned PASS for R2, PASS for R3 and overall PASS. The review verified the intended production guards are exercised, mutation sensitivity, legitimate owner-default training eligibility, Linux portability, and the test-file baseline comparison. No further evidence was considered necessary for R2/R3.
+- **Evidence considered:** Archive COUNCIL-033-STEP5B1-REVIEW-ARCHIVE.zip, SHA-256 3dcd723926037595cf919ea1122fc7c3a0b27b8ef0b37b1bcf9a2b76c2f2ee5c; Claude's independent review dated 2026-12-30; Linux suite executed by Claude as root and non-root, repeated five times (118 run, 113 passed, 0 failed, 5 Windows-only skipped); submitted Windows 11 / CPython 3.14.7 transcript (118/118 passed); verified Step 5B baseline test-file hash and comparison with Step 5B.1 test file.
+- **Owner's decision:** The owner explicitly confirmed: “I confirm.” COUNCIL-033 Step 5B.1 is OWNER ACCEPTED. R2 and R3 are closed within the Step 5B.1 scope.
+- **Reason:** Independent technical review returned PASS for both findings and established that the correction tests trigger the intended safeguards and detect relevant mutations. The evidence limitations around the malformed diff and reconstructed baseline were resolved for this review using the true Step 5B baseline package.
+- **Consequences / follow-up:**
+  - R2 and R3 are TECHNICALLY CLOSED / OWNER ACCEPTED.
+  - No further Step 5B.1 code correction or evidence collection is required.
+  - This decision accepts Step 5B.1 only; it does not constitute blanket acceptance of all Step 5B or close R1.
+  - R1 remains a documented low-severity residual traversal race.
+  - The benchmark_openvino.py modification remains separately unresolved as to exact diff, timing and technical impact; owner attribution is confirmed.
+  - Checkout storage compliance remains unverified; checkout is under OneDrive contrary to the binding storage policy.
+  - Real inventory remains blocked pending storage verification and separate owner authorization.
+  - No Step 5C, unrelated implementation, source publication, private-photo inventory, private-data processing, model inference/training or storage remediation is authorized by this decision.
+- **Supersedes:** The previous status that Step 5B.1 was awaiting owner acceptance and the open R2/R3 status statements. It does not supersede the remaining R1 residual risk, dataset governance restrictions, COUNCIL-031 pause, or other project authorization boundaries.
+
